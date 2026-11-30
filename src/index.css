@@ -715,6 +715,19 @@ input[type="range"].potato-slider::-moz-range-thumb {
   }
 }
 
+/* 팀원 소개 특별 감자 픽셀 아트 및 22학번 궁서체 강조 */
+.pixel-art {
+  image-rendering: pixelated;
+}
+
+.gungseo-22 {
+  font-family: '궁서체', '궁서', 'Gungsuh', 'Gungseo', 'Batang', 'Song Myung', serif;
+  font-weight: 700;
+  font-size: 1.15em;
+  color: #2e1d14;
+  line-height: 1;
+}
+
 /* PC 마우스 환경 전용 감자 커서 (모바일·터치 기기 미적용) */
 @media (pointer: fine) {
   html,

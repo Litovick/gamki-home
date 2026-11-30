@@ -5,13 +5,20 @@ import { Reveal } from './Reveal';
 import { APP_LIVE_URL } from '../utils/potatoLogic';
 import { getRevealDelay } from '../utils/revealLogic';
 
-const TEAM_MEMBERS = [
-  { studentId: '20222594', major: '디지털미디어콘텐츠', name: '황도영' },
-  { studentId: '20221043', major: '철학전공', name: '백승우' },
+interface TeamMember {
+  readonly studentId: string;
+  readonly major: string;
+  readonly name: string;
+  readonly isClass22?: boolean;
+}
+
+const TEAM_MEMBERS: readonly TeamMember[] = [
+  { studentId: '20222594', major: '디지털미디어콘텐츠', name: '황도영', isClass22: true },
+  { studentId: '20221043', major: '철학전공', name: '백승우', isClass22: true },
   { studentId: '20252517', major: '디지털미디어콘텐츠', name: '김서연' },
   { studentId: '20266638', major: '미래융합스쿨', name: '정세영' },
   { studentId: '20269110', major: '자율전공학부', name: '김서진' },
-] as const;
+];
 
 function SproutPotatoBadge() {
   return (
@@ -169,9 +176,19 @@ export function ProjectInfoSection() {
                         className="w-2.5 h-2.5 rounded-full bg-[#E9F3DF] border border-[#3A2A20]/35 mb-2.5 shrink-0"
                       />
 
-                      {/* 48x48 새싹 감자 인라인 SVG */}
-                      <div className="mb-2.5 flex items-center justify-center">
-                        <SproutPotatoBadge />
+                      {/* 48x48 감자 아이콘 (22학번 팀원은 썩은 감자 픽셀 아트) */}
+                      <div className="mb-2.5 w-12 h-12 flex items-center justify-center shrink-0">
+                        {member.isClass22 ? (
+                          <img
+                            src="/rotten_potato.png"
+                            alt=""
+                            aria-hidden="true"
+                            draggable={false}
+                            className="w-12 h-12 object-contain shrink-0 select-none pixel-art"
+                          />
+                        ) : (
+                          <SproutPotatoBadge />
+                        )}
                       </div>
 
                       {/* 이름 */}
@@ -186,7 +203,17 @@ export function ProjectInfoSection() {
 
                       {/* 학번 */}
                       <div className="mt-auto pt-2.5 w-full border-t border-dashed border-[#3A2A20]/18 text-xs text-[#6B584B] tabular-nums">
-                        {member.studentId}
+                        {member.isClass22 ? (
+                          <>
+                            {member.studentId.slice(0, 2)}
+                            <span className="gungseo-22">
+                              {member.studentId.slice(2, 4)}
+                            </span>
+                            {member.studentId.slice(4)}
+                          </>
+                        ) : (
+                          member.studentId
+                        )}
                       </div>
                     </article>
                   </Reveal>
