@@ -2,9 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { IntroVideoSection } from './components/IntroVideoSection';
-import { CoreFeaturesSection } from './components/CoreFeaturesSection';
-import { CareerLinkSection } from './components/CareerLinkSection';
-import { EvolutionSection } from './components/EvolutionSection';
 import { WidgetWatchSection } from './components/WidgetWatchSection';
 import { QuizPromoBanner } from './components/QuizPromoBanner';
 import { ProjectInfoSection } from './components/ProjectInfoSection';
@@ -228,7 +225,8 @@ export default function App() {
         {/* 6. ⑤ 아이디어 (#idea) */}
         <IdeaSlide />
 
-        {/* 7. ⑥ 감자 키우기 시연 (1~7번 → #widget-watch → 8~11번) */}
+        {/* 7. ⑥ 감자 키우기: 40초 소개 영상 → 시연 1~7번 → #widget-watch → 8~11번 */}
+        <IntroVideoSection />
         <DemoSlidesRange
           slides={DEMO_SLIDES_BEFORE_WATCH}
           markFirstAsDemoAnchor
@@ -242,25 +240,7 @@ export default function App() {
         {/* 9. ⑧ 한계, 다음 단계, 마무리 (#next) */}
         <NextSlide />
 
-        {/* 10. 앱 자세히 보기 (질문 받을 때) */}
-        <div
-          id="app-details"
-          data-slide-section="true"
-          className="slide-snap scroll-mt-16 bg-[#FAF6EC] border-t-2 border-[#3A2A20]/15 py-10 sm:py-12"
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-1.5">
-            <p className="font-display text-sm sm:text-base text-[#3D7D47]">
-              참고 자료 · Q&amp;A
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl text-[#3A2A20]">
-              앱 자세히 보기 (질문 받을 때)
-            </h2>
-          </div>
-        </div>
-        <CoreFeaturesSection />
-        <CareerLinkSection />
-        <EvolutionSection />
-        <IntroVideoSection />
+        {/* 10. 유형별 소품 감자 5종 */}
         <QuizPromoBanner onStartQuiz={handleOpenQuiz} />
 
         {/* 11. 프로젝트 정보 (#project) */}

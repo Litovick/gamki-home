@@ -15,6 +15,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
 
   const clipSrc = `/demo/${slide.clip}.mp4`;
   const isAltSurface = slide.number % 2 === 0;
+  const dense = Boolean(slide.details?.length || slide.faces?.length);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -70,7 +71,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
         <Reveal className="lg:col-span-5 flex justify-center">
           <div className="relative rounded-[38px] bg-[#3A2A20] p-2.5 sm:p-3 border-2 border-[#3A2A20] shadow-[0_10px_0_#3A2A20]">
             {/* 크림색 내부 테두리 */}
-            <div className="relative rounded-[30px] border-[5px] border-[#FFFDF7] bg-[#F6F0E1] overflow-hidden aspect-[9/16] w-[248px] sm:w-[290px] lg:w-auto lg:h-[70vh] lg:max-h-[760px]">
+            <div className="relative rounded-[30px] border-[5px] border-[#FFFDF7] bg-[#F6F0E1] overflow-hidden aspect-[9/16] w-[248px] sm:w-[290px] lg:w-auto lg:h-[min(72vh,calc(100vh-11rem))] lg:max-h-[760px]">
               {/* 상단 노치 포인트 */}
               <span
                 aria-hidden="true"
@@ -120,36 +121,104 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
           </div>
         </Reveal>
 
-        {/* 오른쪽: 번호, 기능 이름, 이런 문제에(회색 한 줄), 이렇게 풀었다(진한 한 줄) */}
-        <Reveal delayMs={80} className="lg:col-span-7 space-y-6 sm:space-y-8">
-          <div className="space-y-2.5">
+        {/* 오른쪽: 번호, 기능 이름, 이런 문제에, 이렇게 풀었다, (있으면) 기능 설명 */}
+        <Reveal
+          delayMs={80}
+          className={`lg:col-span-7 ${dense ? 'space-y-4 lg:space-y-5' : 'space-y-6 sm:space-y-8'}`}
+        >
+          <div className="space-y-2">
             <p className="font-display text-base sm:text-lg text-[#3D7D47] tabular-nums">
               ⑥ 감자 키우기 시연 · {String(slide.number).padStart(2, '0')} / 11
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl text-[#3A2A20] leading-[1.15]">
+            <h2
+              className={`font-display text-[#3A2A20] leading-[1.15] ${
+                dense ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-3xl sm:text-5xl lg:text-6xl'
+              }`}
+            >
               {slide.title}
             </h2>
           </div>
 
-          <div className="space-y-5">
-            <div className="rounded-[24px] bg-[#F5EFE0] border-2 border-[#3A2A20]/25 px-6 py-5 space-y-1.5">
+          <div className={dense ? 'space-y-3' : 'space-y-5'}>
+            <div
+              className={`rounded-[24px] bg-[#F5EFE0] border-2 border-[#3A2A20]/25 space-y-1 ${
+                dense ? 'px-5 py-3' : 'px-6 py-5'
+              }`}
+            >
               <p className="font-display text-sm sm:text-base text-[#7A685B]">
                 이런 문제에
               </p>
-              <p className="text-xl sm:text-2xl lg:text-[1.75rem] text-[#6B584B] leading-snug">
+              <p
+                className={`text-[#6B584B] leading-snug ${
+                  dense ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl lg:text-[1.75rem]'
+                }`}
+              >
                 {slide.problem}
               </p>
             </div>
 
-            <div className="rounded-[24px] bg-[#FFFDF7] border-3 border-[#3A2A20] shadow-[0_6px_0_#3A2A20] px-6 py-6 space-y-1.5">
+            <div
+              className={`rounded-[24px] bg-[#FFFDF7] border-3 border-[#3A2A20] shadow-[0_6px_0_#3A2A20] space-y-1 ${
+                dense ? 'px-5 py-4' : 'px-6 py-6'
+              }`}
+            >
               <p className="font-display text-sm sm:text-base text-[#3D7D47]">
                 이렇게 풀었다
               </p>
-              <p className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] text-[#3A2A20] leading-snug">
+              <p
+                className={`font-display text-[#3A2A20] leading-snug ${
+                  dense ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl lg:text-[2.1rem]'
+                }`}
+              >
                 {slide.solution}
               </p>
             </div>
           </div>
+
+          {slide.faces && slide.faces.length > 0 && (
+            <ol
+              aria-label="미접속 일수별 감자 표정"
+              className="grid grid-cols-4 gap-2 sm:gap-3"
+            >
+              {slide.faces.map((face) => (
+                <li
+                  key={face.label}
+                  className="flex flex-col items-center rounded-2xl bg-[#FFFDF7] border-2 border-[#3A2A20]/20 px-2 py-2.5 text-center"
+                >
+                  <img
+                    src={face.src}
+                    alt={`${face.label} 감자`}
+                    className="w-14 h-14 lg:w-16 lg:h-16 object-contain"
+                  />
+                  <span className="font-display text-base text-[#3A2A20]">
+                    {face.label}
+                  </span>
+                  <span className="text-xs sm:text-sm text-[#6B584B] tabular-nums">
+                    {face.caption}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {slide.details && slide.details.length > 0 && (
+            <ul className="space-y-1.5 sm:space-y-2">
+              {slide.details.map((detail, idx) => (
+                <li
+                  key={detail}
+                  className="flex gap-2.5 text-[15px] sm:text-base lg:text-[1.05rem] text-[#3A2A20] leading-snug"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-[#E9F3DF] border-2 border-[#3D7D47]/50 font-display text-xs text-[#2F6B38] flex items-center justify-center tabular-nums"
+                  >
+                    {idx + 1}
+                  </span>
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Reveal>
       </div>
     </section>

@@ -46,15 +46,16 @@ export function IntroVideoSection() {
     <section
       id="intro-video"
       aria-label="감자 키우기 40초 소개 영상"
-      className="scroll-mt-20 py-14 sm:py-20 bg-[#FAF8F2] border-t-2 border-[#3A2A20]/10"
+      data-slide-section="true"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#FAF8F2] border-t-2 border-[#3A2A20]/12"
     >
       <div
         data-testid="intro-video-content"
-        className="max-w-6xl mx-auto px-4 sm:px-6"
+        className="w-full max-w-6xl mx-auto px-4 sm:px-6"
       >
-        <Reveal className="max-w-2xl space-y-2.5 mb-7 sm:mb-9">
-          <p className="text-sm font-medium text-[#3D7D47]">
-            00 · 40초 미리보기
+        <Reveal className="max-w-2xl space-y-2.5 mb-6 sm:mb-7">
+          <p className="font-display text-base sm:text-lg text-[#3D7D47]">
+            ⑥ 감자 키우기 · 먼저 40초 영상으로
           </p>
           <h2 className="font-display text-3xl sm:text-4xl text-[#3A2A20]">
             감자 키우기, 40초로 먼저 만나보기
@@ -64,7 +65,7 @@ export function IntroVideoSection() {
         <Reveal delayMs={80}>
           <div
             data-testid="intro-video-card"
-            className="rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-3 sm:p-5 shadow-[0_6px_0_#3A2A20]"
+            className="mx-auto lg:max-w-[calc((100vh-17rem)*16/9)] rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-3 sm:p-5 shadow-[0_6px_0_#3A2A20]"
           >
             <div
               data-testid="intro-video-player-frame"

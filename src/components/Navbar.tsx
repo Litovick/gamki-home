@@ -7,9 +7,11 @@ import {
 
 const NAV_ITEMS = [
   { id: 'intro', label: '소개' },
-  { id: 'core-features', label: '핵심 기능' },
-  { id: 'career-link', label: '감자와 연결' },
-  { id: 'evolution', label: '감자 변화' },
+  { id: 'stay', label: '문제' },
+  { id: 'idea', label: '아이디어' },
+  { id: 'intro-video', label: '시연' },
+  { id: 'test', label: '테스트' },
+  { id: 'next', label: '다음 단계' },
   { id: 'project', label: '프로젝트 정보' },
 ] as const;
 

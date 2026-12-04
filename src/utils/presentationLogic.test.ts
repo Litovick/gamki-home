@@ -43,7 +43,7 @@ test('maps presentation dropdown items ①~⑧ to the exact section IDs', () => 
       'survey',
       'pov',
       'idea',
-      'demo',
+      'intro-video',
       'test',
       'next',
     ]
