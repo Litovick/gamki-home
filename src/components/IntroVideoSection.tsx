@@ -54,7 +54,7 @@ export function IntroVideoSection() {
         className="w-full max-w-6xl mx-auto px-4 sm:px-6"
       >
         <Reveal className="max-w-2xl space-y-2.5 mb-6 sm:mb-7">
-          <p className="font-display text-base sm:text-lg text-[#3D7D47]">
+          <p className="tape-label">
             ⑥ 감자 키우기
           </p>
           <h2 className="font-display text-3xl sm:text-4xl text-[#3A2A20]">
@@ -65,7 +65,7 @@ export function IntroVideoSection() {
         <Reveal delayMs={80}>
           <div
             data-testid="intro-video-card"
-            className="mx-auto lg:max-w-[calc((100vh-17rem)*16/9)] rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-3 sm:p-5 shadow-[0_6px_0_#3A2A20]"
+            className="mx-auto lg:max-w-[calc((100vh-17rem)*16/9)] rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-3 sm:p-5 shadow-[0_3px_0_#3A2A20]"
           >
             <div
               data-testid="intro-video-player-frame"
@@ -101,12 +101,12 @@ export function IntroVideoSection() {
                   className={`group absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3.5 sm:gap-4 px-4 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-[#3D7D47] ${
                     hasVideoFrame
                       ? 'bg-[#FFFDF7]/50 hover:bg-[#FFFDF7]/35 backdrop-blur-[2px]'
-                      : 'bg-gradient-to-b from-[#FAF5E8] via-[#F7F1E3] to-[#F1E8D4] hover:from-[#F6F0E1] hover:to-[#ECE1C9]'
+                      : 'bg-[#F5EFE0] hover:bg-[#EFE7D5]'
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#3D7D47] group-hover:bg-[#32693B] group-hover:scale-105 group-active:scale-95 text-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_5px_0_#3A2A20] flex items-center justify-center transition-all duration-150"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#3D7D47] group-hover:bg-[#32693B] group-hover:scale-105 group-active:scale-95 text-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] flex items-center justify-center transition-all duration-150"
                   >
                     <Play
                       className="w-7 h-7 sm:w-9 sm:h-9 fill-current translate-x-0.5"

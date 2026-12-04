@@ -49,7 +49,7 @@ export function PotatoEncyclopediaModal({
         aria-modal="true"
         aria-labelledby="potato-dex-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[86vh] overflow-y-auto rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_8px_0_#3A2A20] p-5 sm:p-7 quiz-step-in"
+        className="w-full max-w-2xl max-h-[86vh] overflow-y-auto rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-7 quiz-step-in"
       >
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#3A2A20]/15">
           <div>

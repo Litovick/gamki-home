@@ -220,10 +220,10 @@ export function HeroSection({
                 감자 키우기
               </h1>
               <p
-                className={`max-w-xl text-lg sm:text-xl leading-relaxed rounded-2xl px-4 py-3 border transition-colors duration-300 ${
+                className={`max-w-xl hand-note text-2xl sm:text-[1.7rem] leading-snug transition-colors duration-300 ${
                   palette.isDarkSky
-                    ? 'text-[#FFFDF7] bg-[#1E2A4A]/75 border-[#FFFDF7]/25 backdrop-blur-xs'
-                    : 'text-[#1F1712] bg-[#FFFDF7]/92 border-[#3A2A20]/15 backdrop-blur-[2px]'
+                    ? 'text-[#FFFDF7] drop-shadow-[0_2px_4px_rgba(12,18,36,0.7)]'
+                    : 'text-[#1F1712] drop-shadow-[0_1px_0_rgba(255,253,247,0.9)]'
                 }`}
               >
                 감자를 키우다 보면 졸업할 때 이력서가 채워져 있는 앱
@@ -235,7 +235,7 @@ export function HeroSection({
                 href={APP_LIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-2xl bg-[#3D7D47] hover:bg-[#32693B] active:translate-y-0.5 text-[#FFFDF7] font-display text-lg tracking-wide border-2 border-[#3A2A20] shadow-[0_4px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
+                className="px-6 py-3.5 rounded-2xl bg-[#3D7D47] hover:bg-[#32693B] active:translate-y-0.5 text-[#FFFDF7] font-display text-lg tracking-wide border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
               >
                 앱 체험하러 가기
               </a>
@@ -246,7 +246,7 @@ export function HeroSection({
                   e.preventDefault();
                   scrollToSectionById('stay');
                 }}
-                className="px-6 py-3.5 rounded-2xl bg-[#FFFDF7] hover:bg-[#F5EFE2] active:translate-y-0.5 text-[#3A2A20] font-display text-lg tracking-wide border-2 border-[#3A2A20] shadow-[0_4px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
+                className="px-6 py-3.5 rounded-2xl bg-[#FFFDF7] hover:bg-[#F5EFE2] active:translate-y-0.5 text-[#3A2A20] font-display text-lg tracking-wide border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
               >
                 소개 자세히 보기
               </a>
@@ -260,7 +260,7 @@ export function HeroSection({
             threshold={0.05}
             rootMargin="0px"
           >
-            <div className="bg-[#FFFDF7]/96 border-2 border-[#3A2A20] rounded-[28px] p-6 sm:p-7 shadow-[0_8px_0_#3A2A20]">
+            <div className="bg-[#FFFDF7]/96 border-2 border-[#3A2A20] rounded-[14px] p-6 sm:p-7 shadow-[0_3px_0_#3A2A20]">
               <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#3A2A20]/12">
                 <h2 className="font-display text-xl sm:text-2xl text-[#3A2A20]">
                   미접속 일수별 감자 변화 체험

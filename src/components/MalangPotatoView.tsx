@@ -372,7 +372,7 @@ export function MalangPotatoView({ onGoHome }: MalangPotatoViewProps) {
       <main className="flex-1 w-full px-4 py-8 sm:py-12 grid place-items-center">
         <section
           ref={rootRef}
-          className="gsq w-full max-w-[520px] border-2 border-[#3A2A20] shadow-[0_6px_0_#3A2A20]"
+          className="gsq w-full max-w-[520px] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20]"
           aria-label="말랑 감자 장난감"
         >
           <h2 className="gsq-title">말랑 감자, 만져 보고 가세요</h2>

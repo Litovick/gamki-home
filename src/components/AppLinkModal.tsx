@@ -29,7 +29,7 @@ export function AppLinkModal({ open, onClose }: AppLinkModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="app-link-modal-title"
-        className="w-full max-w-md rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 sm:p-7 shadow-[0_8px_0_#3A2A20] text-center"
+        className="w-full max-w-md rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 sm:p-7 shadow-[0_3px_0_#3A2A20] text-center"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-center mb-2">

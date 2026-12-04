@@ -210,7 +210,7 @@ export function CoreFeaturesSection() {
             role="tabpanel"
             id={`core-panel-${activeFeature.id}`}
             aria-labelledby={`core-tab-${activeFeature.id}`}
-            className="rounded-[28px] bg-[#FAF6EC] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_6px_0_#3A2A20]"
+            className="rounded-[14px] bg-[#FAF6EC] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_3px_0_#3A2A20]"
           >
             <div
               key={activeFeature.id}
@@ -251,7 +251,7 @@ export function CoreFeaturesSection() {
               {/* 우측: 미니 앱 화면 미리보기 */}
               <div className="lg:col-span-7">
                 {activeTab === 'opportunities' && (
-                  <div className="rounded-[24px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-5 sm:p-6 shadow-[0_4px_0_#3A2A20]">
+                  <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-5 sm:p-6 shadow-[0_3px_0_#3A2A20]">
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#3A2A20]/12">
                       <div>
                         <div className="text-xs text-[#3D7D47] font-medium">
@@ -354,7 +354,7 @@ export function CoreFeaturesSection() {
                 )}
 
                 {activeTab === 'roadmap' && (
-                  <div className="rounded-[24px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-5 sm:p-6 shadow-[0_4px_0_#3A2A20]">
+                  <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-5 sm:p-6 shadow-[0_3px_0_#3A2A20]">
                     {/* 상단 학년 연동 감자 + 성장 단계 */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#3A2A20]/12">
                       <div className="flex items-center gap-4">
@@ -458,7 +458,7 @@ export function CoreFeaturesSection() {
                 )}
 
                 {activeTab === 'community' && (
-                  <div className="rounded-[24px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-5 sm:p-6 shadow-[0_4px_0_#3A2A20]">
+                  <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-5 sm:p-6 shadow-[0_3px_0_#3A2A20]">
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#3A2A20]/12">
                       <div>
                         <div className="text-xs text-[#3D7D47] font-medium">

@@ -117,7 +117,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
                   role="menu"
                   data-testid="presentation-dropdown-menu"
                   aria-label="발표 목차 바로가기"
-                  className="absolute right-0 lg:left-0 mt-2 w-64 rounded-2xl bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_6px_0_#3A2A20] p-2 z-50"
+                  className="absolute right-0 lg:left-0 mt-2 w-64 rounded-2xl bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-2 z-50"
                 >
                   {PRESENTATION_NAV_ITEMS.map((item) => (
                     <button

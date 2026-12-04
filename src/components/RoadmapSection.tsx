@@ -31,7 +31,7 @@ export function RoadmapSection() {
 
         {/* 상단 성장 단계 연동 표시 + 학년 전환 탭 */}
         <Reveal delayMs={100}>
-          <div className="rounded-[28px] bg-[#FAF6EC] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_6px_0_#3A2A20]">
+          <div className="rounded-[14px] bg-[#FAF6EC] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_3px_0_#3A2A20]">
           {/* 성장 단계 연동 바 */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#3A2A20]/12">
             <div className="flex items-center gap-5">

@@ -232,7 +232,7 @@ export function CareerLinkSection() {
               delayMs={getRevealDelay(index)}
               className="flex"
             >
-              <article className="w-full flex flex-col justify-between rounded-[24px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 shadow-[0_5px_0_#3A2A20] transition-transform hover:-translate-y-1">
+              <article className="w-full flex flex-col justify-between rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 shadow-[0_3px_0_#3A2A20] transition-transform hover:-translate-y-1">
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="w-20 h-20 rounded-2xl bg-[#F8F5EB] border border-[#3A2A20]/12 flex items-center justify-center shrink-0">
@@ -283,7 +283,7 @@ export function CareerLinkSection() {
 
         {/* 하단 성장 연결 강조 배너 (기록 0 → 3 → 6 → 9 → 12 인터랙티브 미리보기) */}
         <Reveal delayMs={100}>
-          <div className="rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_6px_0_#3A2A20]">
+          <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_3px_0_#3A2A20]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               {/* 좌측 살아 있는 성장 미리보기 마스코트 */}
               <div className="lg:col-span-4 flex flex-col items-center justify-center rounded-2xl bg-[#F4F9EC] border border-[#3A2A20]/12 py-5 px-4">
@@ -348,7 +348,7 @@ export function CareerLinkSection() {
                   className="w-full h-5 rounded-full bg-[#ECE7DC] border-2 border-[#3A2A20] overflow-hidden p-0.5"
                 >
                   <div
-                    className="h-full w-full rounded-full bg-gradient-to-r from-[#87CE7E] via-[#6CC070] to-[#4A9A55] origin-left transition-transform duration-200 ease-out"
+                    className="h-full w-full rounded-full bg-[#5BAE62] origin-left transition-transform duration-200 ease-out"
                     style={{
                       transform: `scaleX(${currentStep.recordsRequired / 12})`,
                     }}
@@ -376,7 +376,7 @@ export function CareerLinkSection() {
                           onClick={() => handleSelectStage(step.stage)}
                           className={`tab-state-item lg:flex-1 rounded-2xl px-3 py-2.5 border-2 text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] ${
                             isSelected
-                              ? 'relative z-10 opacity-100 scale-[1.04] -translate-y-0.5 bg-[#3D7D47] text-[#FFFDF7] border-[#3A2A20] shadow-[0_4px_0_#3A2A20] ring-2 ring-[#3D7D47]/25'
+                              ? 'relative z-10 opacity-100 scale-[1.04] -translate-y-0.5 bg-[#3D7D47] text-[#FFFDF7] border-[#3A2A20] shadow-[0_3px_0_#3A2A20] ring-2 ring-[#3D7D47]/25'
                               : 'opacity-50 scale-[0.96] bg-[#FAF8F2] text-[#3A2A20] border-[#3A2A20]/20 hover:opacity-85 hover:scale-100 hover:border-[#3A2A20] hover:bg-[#EDF5E3]'
                           }`}
                         >

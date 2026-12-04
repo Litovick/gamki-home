@@ -110,7 +110,7 @@ export function ProjectInfoSection() {
 
           {/* [1] 01 · 개요 / 프로젝트 개요 — 가로로 긴 인용구 노트 카드 */}
           <Reveal delayMs={getRevealDelay(0)}>
-            <article className="w-full rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] px-6 py-7 sm:px-10 sm:py-8 shadow-[0_5px_0_#3A2A20]">
+            <article className="w-full rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] px-6 py-7 sm:px-10 sm:py-8 shadow-[0_3px_0_#3A2A20]">
               <div className="text-xs font-medium text-[#3D7D47] mb-1">
                 01 · 개요
               </div>
@@ -164,7 +164,7 @@ export function ProjectInfoSection() {
                   >
                     <article
                       data-testid="team-member-card"
-                      className="w-full h-full rounded-[22px] bg-[#FFFDF7] border-2 border-[#3A2A20] px-3.5 pt-4 pb-5 sm:px-4 sm:pt-5 sm:pb-6 shadow-[0_4px_0_#3A2A20] flex flex-col items-center text-center"
+                      className="w-full h-full rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] px-3.5 pt-4 pb-5 sm:px-4 sm:pt-5 sm:pb-6 shadow-[0_3px_0_#3A2A20] flex flex-col items-center text-center"
                     >
                       {/* 감자밭 이름표 상단 구멍 포인트 */}
                       <span
@@ -222,7 +222,7 @@ export function ProjectInfoSection() {
           <Reveal delayMs={getRevealDelay(1)} className="flex justify-center">
             <article
               data-testid="compact-app-card"
-              className="w-full max-w-[300px] rounded-[22px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-4 sm:p-5 shadow-[0_4px_0_#3A2A20] flex flex-col items-center text-center"
+              className="w-full max-w-[300px] rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-4 sm:p-5 shadow-[0_3px_0_#3A2A20] flex flex-col items-center text-center"
             >
               <div className="text-xs font-medium text-[#3D7D47] mb-0.5">
                 03 · 체험 연결

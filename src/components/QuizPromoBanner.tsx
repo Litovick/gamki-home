@@ -55,7 +55,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] px-5 py-6 sm:px-8 sm:py-7 shadow-[0_5px_0_#3A2A20] space-y-6">
+          <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] px-5 py-6 sm:px-8 sm:py-7 shadow-[0_3px_0_#3A2A20] space-y-6">
             {/* 상단 진입 배너 */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div className="flex items-center gap-4 sm:gap-5 min-w-0">
@@ -104,7 +104,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
               <button
                 type="button"
                 onClick={onStartQuiz}
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#3D7D47] hover:bg-[#32693B] active:translate-y-0.5 text-[#FFFDF7] font-display text-base sm:text-lg border-2 border-[#3A2A20] shadow-[0_4px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
+                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#3D7D47] hover:bg-[#32693B] active:translate-y-0.5 text-[#FFFDF7] font-display text-base sm:text-lg border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
               >
                 <span>나의 감자 유형은?</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

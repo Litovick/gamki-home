@@ -53,7 +53,7 @@ export function EvolutionSection() {
                 className="flex-1 flex"
               >
                 <article
-                  className="w-full flex flex-col items-center text-center rounded-[24px] border-2 border-[#3A2A20] p-6 shadow-[0_5px_0_#3A2A20] transition-transform hover:-translate-y-1"
+                  className="w-full flex flex-col items-center text-center rounded-[14px] border-2 border-[#3A2A20] p-6 shadow-[0_3px_0_#3A2A20] transition-transform hover:-translate-y-1"
                   style={{ backgroundColor: stage.accentBg }}
                 >
                   <div className="text-sm text-[#1F1712] mb-1">
@@ -109,7 +109,7 @@ export function EvolutionSection() {
         <Reveal delayMs={120} className="mt-12 sm:mt-14">
           <div
             data-testid="deadline-nudge-card"
-            className="rounded-[28px] bg-[#FAF8F2] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_5px_0_#3A2A20] space-y-6"
+            className="rounded-[14px] bg-[#FAF8F2] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_3px_0_#3A2A20] space-y-6"
           >
             <div className="max-w-3xl space-y-2">
               <p className="text-sm font-medium text-[#3D7D47]">

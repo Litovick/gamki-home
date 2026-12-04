@@ -69,7 +69,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* 왼쪽: 휴대폰 모양 틀 속 9:16 시연 클립 (데스크톱 화면 높이 70%) */}
         <Reveal className="lg:col-span-5 flex justify-center">
-          <div className="relative rounded-[38px] bg-[#3A2A20] p-2.5 sm:p-3 border-2 border-[#3A2A20] shadow-[0_10px_0_#3A2A20]">
+          <div className="relative rounded-[38px] bg-[#3A2A20] p-2.5 sm:p-3 border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20]">
             {/* 크림색 내부 테두리 */}
             <div className="relative rounded-[30px] border-[5px] border-[#FFFDF7] bg-[#F6F0E1] overflow-hidden aspect-[9/16] w-[248px] sm:w-[290px] lg:w-auto lg:h-[min(72vh,calc(100vh-11rem))] lg:max-h-[760px]">
               {/* 상단 노치 포인트 */}
@@ -101,7 +101,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
 
               {/* 클립 파일 미업로드 시 빈 검은 화면 방지용 크림색 대기 화면 */}
               {(!hasLoadedVideo || videoFailed) && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-gradient-to-b from-[#FAF5E8] to-[#F1E8D4]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#F5EFE0]">
                   <img
                     src="/mascot/happy.webp"
                     alt=""
@@ -127,7 +127,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
           className={`lg:col-span-7 ${dense ? 'space-y-4 lg:space-y-5' : 'space-y-6 sm:space-y-8'}`}
         >
           <div className="space-y-2">
-            <p className="font-display text-base sm:text-lg text-[#3D7D47] tabular-nums">
+            <p className="tape-label">
               ⑥ 감자 키우기 시연 · {String(slide.number).padStart(2, '0')} / 11
             </p>
             <h2
@@ -141,7 +141,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
 
           <div className={dense ? 'space-y-3' : 'space-y-5'}>
             <div
-              className={`rounded-[24px] bg-[#F5EFE0] border-2 border-[#3A2A20]/25 space-y-1 ${
+              className={`rounded-[14px] bg-[#F5EFE0] border-2 border-[#3A2A20]/25 space-y-1 ${
                 dense ? 'px-5 py-3' : 'px-6 py-5'
               }`}
             >
@@ -158,7 +158,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
             </div>
 
             <div
-              className={`rounded-[24px] bg-[#FFFDF7] border-3 border-[#3A2A20] shadow-[0_6px_0_#3A2A20] space-y-1 ${
+              className={`rounded-[14px] bg-[#FFFDF7] border-3 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] space-y-1 ${
                 dense ? 'px-5 py-4' : 'px-6 py-6'
               }`}
             >

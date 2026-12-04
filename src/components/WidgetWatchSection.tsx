@@ -59,7 +59,7 @@ function MagnifierImage({ src, alt }: { src: string; alt: string }) {
         alt={alt}
         referrerPolicy="no-referrer"
         draggable={false}
-        className="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[calc(100vh-19rem)] block mx-auto object-contain rounded-2xl select-none"
+        className="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[calc(100vh-19.5rem)] block mx-auto object-contain rounded-2xl select-none"
       />
       {lens && (
         <div
@@ -115,7 +115,7 @@ export function WidgetWatchSection() {
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="flex flex-wrap lg:flex-nowrap items-end justify-between gap-4 mb-5">
           <div className="min-w-0 lg:flex-1 space-y-2">
-            <p className="font-display text-base sm:text-lg text-[#3D7D47]">
+            <p className="tape-label">
               위젯 · 워치 연동
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-[#3A2A20] leading-[1.15]">
@@ -188,7 +188,7 @@ export function WidgetWatchSection() {
             }}
             tabIndex={0}
             aria-label="위젯과 Apple Watch, 좌우로 넘겨 보기"
-            className="flex overflow-x-auto snap-x snap-mandatory overscroll-x-contain rounded-[28px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+            className="flex overflow-x-auto snap-x snap-mandatory overscroll-x-contain rounded-[14px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
           >
             {MOCKUP_ITEMS.map((item) => (
               <article
@@ -196,7 +196,7 @@ export function WidgetWatchSection() {
                 className="snap-start shrink-0 w-full px-0.5 pb-2"
                 aria-label={item.alt}
               >
-                <div className="h-full rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-3 sm:p-4 shadow-[0_6px_0_#3A2A20] flex items-center justify-center">
+                <div className="h-full rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-3 sm:p-4 shadow-[0_3px_0_#3A2A20] flex items-center justify-center">
                   <MagnifierImage src={item.src} alt={item.alt} />
                 </div>
               </article>

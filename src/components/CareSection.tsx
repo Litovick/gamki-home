@@ -228,7 +228,7 @@ export function CareSection() {
 
         {/* 상단: 지금 내 감자 기운 게이지 + 성장 마스코트 미리보기 */}
         <Reveal delayMs={80} className="mb-8">
-          <div className="rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_6px_0_#3A2A20]">
+          <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 sm:p-8 shadow-[0_3px_0_#3A2A20]">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             {/* 마스코트 성장 미리보기 */}
             <div className="md:col-span-4 flex flex-col items-center justify-center rounded-2xl bg-[#F4F9EC] border border-[#3A2A20]/12 py-5 px-4">
@@ -292,7 +292,7 @@ export function CareSection() {
                 className="w-full h-6 rounded-full bg-[#ECE7DC] border-2 border-[#3A2A20] overflow-hidden p-0.5"
               >
                 <div
-                  className="h-full w-full rounded-full bg-gradient-to-r from-[#87CE7E] via-[#6CC070] to-[#4A9A55] origin-left transition-transform duration-200 ease-out"
+                  className="h-full w-full rounded-full bg-[#5BAE62] origin-left transition-transform duration-200 ease-out"
                   style={{ transform: `scaleX(${energy / 100})` }}
                 />
               </div>
@@ -338,7 +338,7 @@ export function CareSection() {
             return (
               <Reveal key={action.id} delayMs={getRevealDelay(index)} className="flex">
                 <article
-                  className={`w-full flex flex-col justify-between rounded-[24px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 shadow-[0_5px_0_#3A2A20] transition-transform hover:-translate-y-1 ${
+                  className={`w-full flex flex-col justify-between rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-6 shadow-[0_3px_0_#3A2A20] transition-transform hover:-translate-y-1 ${
                     isRecent ? 'ring-3 ring-[#6CC070]/60' : ''
                   }`}
                 >
