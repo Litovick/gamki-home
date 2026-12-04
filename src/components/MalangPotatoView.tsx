@@ -172,9 +172,11 @@ export function MalangPotatoView({ onGoHome }: MalangPotatoViewProps) {
       pressed = false;
       count += 1;
       blush = Math.min(1, blush + 0.16);
-      // 놓으면 띠용: 목표는 제자리, 반대 방향으로 힘을 준다
-      S.sy[1] += (1 - S.sy[0]) * 9;
-      S.sx[1] += (1 - S.sx[0]) * 9;
+      // 놓으면 띠용: 목표는 제자리, 반대 방향으로 힘을 준다.
+      // 길게 늘였다 놓을수록 제자리로 돌아오며 납작하게 한 번 더 눌렸다가 출렁출렁(탱글탱글) 잦아든다
+      const stretch = Math.min(1, Math.hypot(S.px[0], S.py[0]) / 150);
+      S.sy[1] += (1 - S.sy[0]) * 13 - stretch * 3.2;
+      S.sx[1] += (1 - S.sx[0]) * 13 + stretch * 2.6;
       S.sx[2] = 1;
       S.sy[2] = 1;
       S.px[2] = 0;
@@ -274,8 +276,14 @@ export function MalangPotatoView({ onGoHome }: MalangPotatoViewProps) {
       for (const key in S) {
         const v = S[key];
         const stiff = key[0] === 'f' ? STIFF * 0.6 : STIFF;
-        // 늘어난 건 놓으면 반대쪽으로 튕겨 늘어나지 않게 거의 바로 멈춘다 (출렁임은 납작·통통으로만)
-        const damp = key[0] === 'p' ? 2 * Math.sqrt(stiff) * 0.9 : DAMP;
+        // 놓은 뒤에는 덜 붙잡아서 여러 번 출렁인다: 납작·통통은 크게, 늘어난 쪽은 반대로 살짝 한 번 넘어갔다 온다
+        const loose = !pressed && !calm;
+        const damp =
+          key[0] === 'p'
+            ? 2 * Math.sqrt(stiff) * (loose ? 0.45 : 0.9)
+            : key[0] === 's' && loose
+              ? 5
+              : DAMP;
         const acc = stiff * (v[2] - v[0]) - damp * v[1];
         v[1] += acc * dt;
         v[0] += v[1] * dt;

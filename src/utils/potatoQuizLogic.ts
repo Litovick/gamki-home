@@ -125,217 +125,97 @@ export const POTATO_RESULTS: Record<PotatoTypeId, PotatoResultProfile> = {
   },
 };
 
+/* 문항과 답: 앱(gamja-kiugi src/lib/potatoType.js)의 12/2 수정본과 같게. 답 다섯 개는 늘 차분·활발·탐구·창의·든든 순서 */
 export const QUIZ_QUESTIONS: readonly QuizQuestion[] = [
   {
     id: 1,
-    question: '새 학기 첫 조별과제 단톡방, 내가 가장 먼저 하는 행동은?',
+    question: "처음 보는 사람들과 조별과제 첫 모임, 나는?",
     choices: [
-      {
-        text: '모두의 의견을 다 들어본 뒤 빠진 부분만 조용히 짚어준다',
-        type: 'calm',
-      },
-      {
-        text: '"안녕하세요!! 오늘 점심 같이 드실 분?" 분위기부터 띄운다',
-        type: 'cheerful',
-      },
-      {
-        text: '주제와 관련된 자료·레퍼런스 링크를 먼저 찾아 모아둔다',
-        type: 'searching',
-      },
-      {
-        text: '남들 다 하는 뻔한 PPT 말고 색다른 발표 컨셉을 던져본다',
-        type: 'creative',
-      },
-      {
-        text: '회의 일정표랑 역할 분담 체크리스트부터 정리해 올린다',
-        type: 'dependable',
-      },
+      { text: "일단 분위기를 살피며 다른 사람 이야기를 먼저 듣는다", type: 'calm' },
+      { text: "먼저 인사하고 농담도 던지며 어색함부터 깬다", type: 'cheerful' },
+      { text: "과제가 정확히 뭘 묻는 건지 주제부터 파고든다", type: 'searching' },
+      { text: "\"이렇게 해 보면 어때?\" 엉뚱한 아이디어부터 꺼낸다", type: 'creative' },
+      { text: "누가 뭘 맡고 언제까지 할지부터 정해 둔다", type: 'dependable' },
     ],
   },
   {
     id: 2,
-    question: '수업 사이 공강이 3시간이나 생겼다! 나의 선택은?',
+    question: "수업 사이 공강이 3시간이나 생겼다! 나의 선택은?",
     choices: [
-      {
-        text: '조용한 카페 구석에서 따뜻한 차 마시며 밀린 생각을 정리한다',
-        type: 'calm',
-      },
-      {
-        text: '공강 겹치는 친구들한테 바로 연락해서 같이 밥 먹고 수다 떤다',
-        type: 'cheerful',
-      },
-      {
-        text: '도서관이나 유튜브에서 요즘 꽂힌 분야를 끝까지 파고든다',
-        type: 'searching',
-      },
-      {
-        text: '문득 떠오른 아이디어를 메모장이나 노트에 끄적이며 구상한다',
-        type: 'creative',
-      },
-      {
-        text: '이번 주 할 일 목록을 꺼내서 과제 하나를 미리 끝내버린다',
-        type: 'dependable',
-      },
+      { text: "조용한 곳에서 이어폰 끼고 혼자만의 시간을 보낸다", type: 'calm' },
+      { text: "공강 겹치는 친구를 찾아 같이 밥 먹고 수다 떤다", type: 'cheerful' },
+      { text: "요즘 꽂힌 주제의 영상이나 글을 끝까지 찾아본다", type: 'searching' },
+      { text: "노트에 끄적이거나 사진을 찍으며 뭔가를 만든다", type: 'creative' },
+      { text: "다음 수업 과제를 미리 해 두고 할 일 목록을 지운다", type: 'dependable' },
     ],
   },
   {
     id: 3,
-    question: '"춘천에는 할 게 없다"는 친구의 말에 내 속마음은?',
+    question: "처음 가 보는 식당, 메뉴판 앞에서 나는?",
     choices: [
-      {
-        text: "'일단 내가 뭘 하고 싶은지부터 차근차근 정리해 봐야겠는데'",
-        type: 'calm',
-      },
-      {
-        text: "'에이, 동아리나 축제 서포터즈 같이 해보면 재밌을 텐데!'",
-        type: 'cheerful',
-      },
-      {
-        text: "'진짜 없나? 온라인이랑 지역 공고부터 싹 다 검색해 봐야지'",
-        type: 'searching',
-      },
-      {
-        text: "'없으면 우리가 재밌는 프로젝트 하나 만들어 버리면 되지!'",
-        type: 'creative',
-      },
-      {
-        text: "'지금 학년에 꼭 해야 할 것부터 하나씩 챙겨 두는 게 먼저야'",
-        type: 'dependable',
-      },
+      { text: "천천히 끝까지 읽어 보고 마음이 가는 걸 고른다", type: 'calm' },
+      { text: "\"나눠 먹자!\" 친구들이랑 여러 개 시켜서 같이 먹는다", type: 'cheerful' },
+      { text: "리뷰와 인기 메뉴를 검색해서 평이 제일 좋은 걸 고른다", type: 'searching' },
+      { text: "처음 보는 이름이나 특이한 조합의 메뉴에 도전한다", type: 'creative' },
+      { text: "늘 먹던 익숙한 메뉴로 실패 없이 간다", type: 'dependable' },
     ],
   },
   {
     id: 4,
-    question: '마음에 드는 공모전 공고를 발견했을 때 나는?',
+    question: "새 학기, 처음 들어간 동아리에서 나는?",
     choices: [
-      {
-        text: '자격 요건, 심사 기준, 마감일까지 꼼꼼히 읽고 지원 여부를 결정한다',
-        type: 'calm',
-      },
-      {
-        text: '같이 나갈 팀원부터 신나게 모집해서 브레인스토밍을 시작한다',
-        type: 'cheerful',
-      },
-      {
-        text: '역대 수상작들을 전부 찾아보며 어떤 포인트가 먹히는지 분석한다',
-        type: 'searching',
-      },
-      {
-        text: '공고 주제를 보자마자 머릿속에 떠오르는 독특한 기획안부터 적는다',
-        type: 'creative',
-      },
-      {
-        text: '마감일까지 역산해서 주차별 작업 스케줄표부터 짠다',
-        type: 'dependable',
-      },
+      { text: "한동안 지켜보며 분위기에 천천히 스며든다", type: 'calm' },
+      { text: "첫날부터 사람들 이름 외우고 뒤풀이까지 함께한다", type: 'cheerful' },
+      { text: "동아리가 지금까지 뭘 해 왔는지 기록부터 찾아본다", type: 'searching' },
+      { text: "\"이런 활동도 해 보면 어때요?\" 새 판을 제안한다", type: 'creative' },
+      { text: "맡은 일이 생기면 빠지지 않고 꼬박꼬박 나간다", type: 'dependable' },
     ],
   },
   {
     id: 5,
-    question: '발표 하루 전, 갑자기 기획 일부를 수정해야 한다면?',
+    question: "일이 꼬여서 스트레스가 확 쌓였을 때 나는?",
     choices: [
-      {
-        text: '당황하지 않고 침착하게 어디부터 고쳐야 안전할지 우선순위를 정한다',
-        type: 'calm',
-      },
-      {
-        text: '"우리 할 수 있어!" 지친 팀원들 텐션을 끌어올리며 함께 해결한다',
-        type: 'cheerful',
-      },
-      {
-        text: '왜 문제가 생겼는지 원인을 정확히 파악해서 논리적인 대안을 찾는다',
-        type: 'searching',
-      },
-      {
-        text: '위기를 기회로 삼아 아예 더 임팩트 있는 반전 아이디어를 낸다',
-        type: 'creative',
-      },
-      {
-        text: '밤을 새우더라도 맡은 파트는 완성도 있게 끝까지 책임지고 마감한다',
-        type: 'dependable',
-      },
+      { text: "혼자 걷거나 쉬면서 마음이 가라앉을 때까지 기다린다", type: 'calm' },
+      { text: "친구를 만나 실컷 수다 떨고 웃으면서 털어낸다", type: 'cheerful' },
+      { text: "왜 꼬였는지 원인을 찾아 해결 방법을 알아본다", type: 'searching' },
+      { text: "그림, 음악, 글처럼 뭔가로 표현하면서 풀어낸다", type: 'creative' },
+      { text: "할 일을 다시 정리하고 하나씩 처리하며 안정을 찾는다", type: 'dependable' },
     ],
   },
   {
     id: 6,
-    question: '축제 부스나 학과 행사를 준비할 때 맡고 싶은 역할은?',
+    question: "친구와 의견이 부딪혔을 때 나는?",
     choices: [
-      {
-        text: '전체 동선과 안전, 예산 등을 꼼꼼하게 점검하는 운영 매니저',
-        type: 'calm',
-      },
-      {
-        text: '부스 앞에서 지나가는 사람들 시선을 끄는 홍보·MC 담당',
-        type: 'cheerful',
-      },
-      {
-        text: '사람들이 뭘 좋아하는지 사전 설문과 트렌드를 조사하는 리서처',
-        type: 'searching',
-      },
-      {
-        text: '포스터, 굿즈, 부스 컨셉을 톡톡 튀게 꾸미는 아트·기획 디렉터',
-        type: 'creative',
-      },
-      {
-        text: '물품 발주부터 당일 타임테이블까지 빈틈없이 챙기는 총괄 팀장',
-        type: 'dependable',
-      },
+      { text: "바로 말하기보다 한 템포 쉬고 감정이 가라앉은 뒤 얘기한다", type: 'calm' },
+      { text: "맛있는 거 먹으면서 웃으며 툭 털어놓고 푼다", type: 'cheerful' },
+      { text: "서로 왜 그렇게 생각했는지 이유를 하나씩 들어 본다", type: 'searching' },
+      { text: "둘 다 만족할 만한 제3의 방법을 새로 떠올린다", type: 'creative' },
+      { text: "같은 일이 다시 안 생기게 서로 지킬 약속을 정한다", type: 'dependable' },
     ],
   },
   {
     id: 7,
-    question: '나만의 스펙과 이력서를 채워가는 스타일은?',
+    question: "친구들과 여행을 간다면 나는 어떤 스타일?",
     choices: [
-      {
-        text: '남들 속도 신경 쓰지 않고 내 페이스로 신중하게 알짜배기만 고른다',
-        type: 'calm',
-      },
-      {
-        text: '다양한 대외활동과 네트워킹으로 사람들과 부딪히며 경험을 쌓는다',
-        type: 'cheerful',
-      },
-      {
-        text: '관심 직무와 전공 지식을 깊이 파서 전문성 있는 기록을 남긴다',
-        type: 'searching',
-      },
-      {
-        text: '나만의 색깔이 드러나는 포트폴리오와 독창적인 결과물로 승부한다',
-        type: 'creative',
-      },
-      {
-        text: '1학년부터 4학년까지 학년별 할 일을 빠짐없이 성실하게 쌓아간다',
-        type: 'dependable',
-      },
+      { text: "한 곳에 오래 머물며 풍경 보고 쉬는 느긋한 여행", type: 'calm' },
+      { text: "북적이는 곳을 찾아다니며 현지 사람들과도 어울리는 여행", type: 'cheerful' },
+      { text: "그 지역의 역사와 숨은 명소를 미리 공부해 가는 여행", type: 'searching' },
+      { text: "발길 닿는 대로 골목을 걷다 사진과 기록을 남기는 여행", type: 'creative' },
+      { text: "시간표와 예산을 짜고 일정대로 빠짐없이 도는 여행", type: 'dependable' },
     ],
   },
   {
     id: 8,
-    question: '졸업할 때 내 감자가 어떤 모습이었으면 좋겠어?',
+    question: "들었을 때 가장 기분 좋은 칭찬은?",
     choices: [
-      {
-        text: '흔들리지 않는 단단한 내면을 가진 여유로운 감자',
-        type: 'calm',
-      },
-      {
-        text: '어디서든 사랑받고 좋은 인연이 가득한 인싸 감자',
-        type: 'cheerful',
-      },
-      {
-        text: '자기 분야에 대해서라면 누구보다 잘 아는 박학다식 감자',
-        type: 'searching',
-      },
-      {
-        text: '세상에 없던 나만의 무기를 만들어낸 반짝이는 감자',
-        type: 'creative',
-      },
-      {
-        text: '어떤 자리든 믿고 맡길 수 있는 프로페셔널한 감자',
-        type: 'dependable',
-      },
+      { text: "\"너는 어떤 상황에서도 흔들리지 않더라\"", type: 'calm' },
+      { text: "\"너랑 있으면 진짜 즐거워\"", type: 'cheerful' },
+      { text: "\"어떻게 그런 것까지 알아?\"", type: 'searching' },
+      { text: "\"그런 생각은 대체 어떻게 한 거야?\"", type: 'creative' },
+      { text: "\"역시 너한테 맡기길 잘했어\"", type: 'dependable' },
     ],
   },
-];
-
+] as const;
 export function isPotatoTypeId(value: string | null | undefined): value is PotatoTypeId {
   if (!value) return false;
   return (POTATO_TYPE_ORDER as readonly string[]).includes(value);
