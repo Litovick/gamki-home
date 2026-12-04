@@ -8,19 +8,19 @@ import { getRevealDelay } from '../../utils/revealLogic';
 
 const HMW_CARDS = [
   {
-    text: '어떻게 하면 졸업하기 전에, 춘천에서 내 전공으로 일할 수 있는지 직접 알아보게 할 수 있을까?',
+    text: '어떻게 하면 졸업 전에, 춘천에서 내 전공으로 일할 수 있는지 직접 알아보게 할까?',
     highlighted: true,
   },
   {
-    text: '어떻게 하면 진로를 고를 때 춘천도 수도권이랑 같은 후보에 올라가게 할 수 있을까?',
+    text: '어떻게 하면 진로를 고를 때 춘천도 수도권과 나란히 후보에 오르게 할까?',
     highlighted: false,
   },
   {
-    text: '어떻게 하면 "아직 준비 단계"라고 미루는 학생이 한 번쯤 춘천에 대해 찾아보게 할 수 있을까?',
+    text: '어떻게 하면 "아직 준비 단계"라며 미루는 학생이 춘천 공고를 한 번이라도 찾아보게 할까?',
     highlighted: true,
   },
   {
-    text: '어떻게 하면 춘천에 원하는 일자리나 대학원이 없다고 느끼는 학생이 남을 수 있는 길을 만날 수 있을까?',
+    text: '어떻게 하면 "춘천엔 원하는 일자리도 대학원도 없다"는 학생도 남을 길을 찾게 할까?',
     highlighted: false,
   },
 ] as const;
@@ -88,9 +88,9 @@ export function PovSlide() {
           </p>
           <blockquote className="m-0 rounded-[28px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_7px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9">
             <p className="font-display text-xl sm:text-3xl lg:text-[2.1rem] leading-[1.45]">
-              &ldquo;졸업 후 진로를 고민하는 춘천 대학생은 졸업하기 전에 춘천에서 내
-              전공으로 일할 수 있는지 직접 확인해 볼 수 있어야 한다. 확인해 보기도
-              전에 수도권이 기본 선택지가 되어 버리기 때문이다.&rdquo;
+              &ldquo;춘천 대학생은 졸업 전에, 춘천에서 내 전공으로 일할 수 있는지
+              직접 확인해 볼 수 있어야 한다. 지금은 확인해 보기도 전에 &lsquo;취업은
+              수도권&rsquo;으로 정해 버리기 때문이다.&rdquo;
             </p>
           </blockquote>
         </Reveal>
@@ -111,7 +111,7 @@ export function PovSlide() {
                 >
                   {card.highlighted && (
                     <span className="font-display text-sm text-[#3D7D47]">
-                      감자 키우기가 붙잡은 질문
+                      감자 키우기가 고른 질문
                     </span>
                   )}
                   <p
@@ -187,8 +187,8 @@ export function IdeaSlide() {
             </table>
           </div>
           <p className="text-sm sm:text-base text-[#574539] px-1">
-            춘천시도 정보 통합 플랫폼 C-HUB를 계획 중이라, 모아 주는 것만으로는
-            차이가 없다
+            춘천시도 공고를 한곳에 모으는 C-HUB를 준비하고 있어서, 모아 주기만
+            해서는 다를 게 없다
           </p>
         </Reveal>
 
@@ -263,7 +263,7 @@ export function TestSlide() {
             ⑦ 테스트하고 바꾼 것
           </p>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
-            써 보게 하고 바꾼 것
+            직접 써 보게 하고 바꾼 것
           </h2>
         </Reveal>
 

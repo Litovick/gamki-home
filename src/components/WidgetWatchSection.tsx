@@ -119,7 +119,7 @@ export function WidgetWatchSection() {
               위젯 · 워치 연동
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-[#3A2A20] leading-[1.15]">
-              앱을 안 열어도, 감자는 보고 있어요.
+              앱을 안 열어도 위젯과 워치에서 감자가 보여요.
             </h2>
             <p className="text-base lg:text-lg text-[#1F1712] leading-relaxed">
               iPhone 홈 화면 위젯과 Apple Watch에서도 감자 표정이 마지막

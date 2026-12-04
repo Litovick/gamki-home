@@ -127,7 +127,7 @@ export function RevolvingSlide() {
             춘천 회전문
           </h2>
           <p className="text-lg sm:text-2xl text-[#574539]">
-            입학하며 들어오고, 졸업하면 그대로 나간다
+            대학 때문에 춘천에 왔다가, 졸업하면 그대로 떠난다
           </p>
         </Reveal>
 
@@ -344,7 +344,7 @@ export function RevolvingSlide() {
                 </div>
                 <div className="space-y-1">
                   <p className="font-display text-lg sm:text-xl text-[#1F1712]">
-                    강원도에 살고 싶지 않은 이유 1위, 일자리 부족
+                    강원도에 살고 싶지 않은 이유 1위는 일자리 부족
                   </p>
                   <p className="text-xs text-[#6B584B]">
                     2025 강원 청년 실태조사
@@ -451,7 +451,7 @@ export function InterviewSlide() {
             ③-1 인터뷰
           </p>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
-            싫어서 떠난 사람은 없었다
+            춘천이 싫어서 떠나는 사람은 없었다
           </h2>
           <p className="text-lg sm:text-2xl text-[#574539]">
             춘천 대학생 인터뷰 11명 (4학년 9명, 3학년 2명)
@@ -470,7 +470,7 @@ export function InterviewSlide() {
                   ))}
                 </div>
                 <span className="font-display text-sm sm:text-base text-[#A85316]">
-                  없어서 못 남는다
+                  일자리가 없어서 못 남는다
                 </span>
               </div>
 
@@ -482,7 +482,7 @@ export function InterviewSlide() {
                   ))}
                 </div>
                 <span className="font-display text-sm sm:text-base text-[#1E6296]">
-                  안 보여서 못 남는다
+                  있어도 안 보여서 못 남는다
                 </span>
               </div>
 
@@ -507,13 +507,13 @@ export function InterviewSlide() {
           <Reveal delayMs={100} className="md:col-span-5 flex">
             <article className="w-full rounded-[26px] bg-[#FAF6EC]/85 border-2 border-[#3A2A20]/45 p-6 sm:p-7 flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <p className="font-display text-sm text-[#A85316]">갈래 1</p>
+                <p className="font-display text-sm text-[#A85316]">이유 1</p>
                 <h3 className="font-display text-2xl sm:text-3xl text-[#3A2A20]/85">
-                  없어서 못 남는다 (4명)
+                  일자리가 없어서 못 남는다 (4명)
                 </h3>
               </div>
               <p className="text-lg sm:text-xl text-[#4A3B31] leading-relaxed">
-                원하는 분야 공고가 없고, 대학원이 없다
+                원하는 분야의 공고도, 갈 대학원도 춘천에 없다
               </p>
             </article>
           </Reveal>
@@ -526,7 +526,7 @@ export function InterviewSlide() {
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-2xl sm:text-3xl text-[#1A4B73]">
-                  안 보여서 못 남는다 (4명)
+                  있어도 안 보여서 못 남는다 (4명)
                 </h3>
                 <span className="font-display text-sm sm:text-base text-[#3D7D47]">
                   감자 키우기가 푸는 문제
@@ -683,7 +683,7 @@ export function SurveySlide() {
         <Reveal delayMs={160}>
           <div className="rounded-2xl bg-[#3D7D47] text-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_5px_0_#3A2A20] px-6 py-4 text-center">
             <p className="font-display text-xl sm:text-2xl lg:text-3xl leading-snug">
-              일자리가 없는 건 못 바꿔도, 안 보이는 건 풀 수 있다
+              일자리를 만들 수는 없지만, 있는 기회가 안 보이는 건 앱으로 풀 수 있다
             </p>
           </div>
         </Reveal>
