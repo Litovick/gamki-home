@@ -55,10 +55,10 @@ export function IntroVideoSection() {
       >
         <Reveal className="max-w-2xl space-y-2.5 mb-6 sm:mb-7">
           <p className="font-display text-base sm:text-lg text-[#3D7D47]">
-            ⑥ 감자 키우기 · 먼저 40초 영상으로
+            ⑥ 감자 키우기
           </p>
           <h2 className="font-display text-3xl sm:text-4xl text-[#3A2A20]">
-            감자 키우기, 40초로 먼저 만나보기
+            40초 소개 영상
           </h2>
         </Reveal>
 

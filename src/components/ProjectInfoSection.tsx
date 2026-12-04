@@ -106,10 +106,6 @@ export function ProjectInfoSection() {
             <h2 className="font-display text-3xl sm:text-4xl text-[#3A2A20]">
               프로젝트 정보
             </h2>
-            <p className="text-base text-[#1F1712] leading-relaxed">
-              감자 키우기 앱의 기획 배경, 함께 만든 팀원, 그리고 앱 바로가기
-              정보를 확인해 보세요.
-            </p>
           </Reveal>
 
           {/* [1] 01 · 개요 / 프로젝트 개요 — 가로로 긴 인용구 노트 카드 */}

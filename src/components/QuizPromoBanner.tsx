@@ -12,35 +12,35 @@ const TYPE_OPPORTUNITY_MATCHES = [
     typeName: '차분한 감자',
     imagePath: '/calm%20potato.png',
     opportunity: '인턴 · 프로젝트',
-    reason: '조건을 꼼꼼히 따져 고른 한 곳에서 오래 배우는 경험이 잘 맞아요.',
+    reason: '조건을 따져 고른 한 곳에서 오래 배우는 편이라 인턴과 프로젝트가 맞아요.',
     chipBg: '#E9F3DF',
   },
   {
     typeName: '활발한 감자',
     imagePath: '/cheerful%20potato.png',
     opportunity: '서포터즈',
-    reason: '사람을 만나고 현장을 뛰는 서포터즈에서 제일 빛나요.',
+    reason: '사람 만나고 현장 다니는 걸 좋아해서 서포터즈가 맞아요.',
     chipBg: '#FFF2CC',
   },
   {
     typeName: '탐구하는 감자',
     imagePath: '/searching%20potato.png',
     opportunity: '프로젝트 · 현장실습',
-    reason: '한 주제를 깊게 파 보는 프로젝트·현장실습이 잘 맞아요.',
+    reason: '한 주제를 오래 파고드는 편이라 프로젝트와 현장실습이 맞아요.',
     chipBg: '#E6F1F8',
   },
   {
     typeName: '창의적인 감자',
     imagePath: '/creative%20potato.png',
     opportunity: '공모전',
-    reason: '아이디어 하나로 승부하는 공모전에서 실력이 드러나요.',
+    reason: '떠오른 아이디어를 바로 내 보는 공모전이 맞아요.',
     chipBg: '#F1EBFF',
   },
   {
     typeName: '든든한 감자',
     imagePath: '/dependable%20potato.png',
     opportunity: '현장실습 · 취업',
-    reason: '맡은 일을 끝까지 해내는 힘은 현장실습과 채용에서 바로 보여요.',
+    reason: '맡은 일을 끝까지 하는 편이라 현장실습과 채용 공고가 맞아요.',
     chipBg: '#F8ECD8',
   },
 ] as const;
@@ -92,12 +92,11 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                     미니 테스트 · 감자 유형 찾기
                   </div>
                   <p className="font-display text-lg sm:text-[22px] text-[#3A2A20] leading-snug">
-                    잠깐! 나는 어떤 감자일까? — 8개 질문으로 알아보는 나의 캠퍼스
-                    감자 유형
+                    나는 어떤 감자일까? 8문항으로 알아보는 감자 유형
                   </p>
                   <p className="text-sm text-[#1F1712] leading-relaxed">
                     앱에서 테스트하면 내 감자가 유형 소품을 쓰고, 유형에 맞는
-                    춘천 기회를 바로 추천해 줘요.
+                    춘천 기회가 추천돼요.
                   </p>
                 </div>
               </div>
