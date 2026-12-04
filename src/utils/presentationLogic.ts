@@ -40,7 +40,7 @@ export const DEMO_SLIDES: readonly DemoSlideItem[] = [
     clip: '1-welcome',
     title: '첫 화면',
     problem: '커리어 앱은 열기부터 부담스럽다',
-    solution: '감자가 먼저 인사하고, 누르면 말랑하게 반응한다',
+    solution: '감자가 먼저 인사하고, 누르면 하는 말이 바뀐다',
   },
   {
     number: 2,
@@ -54,7 +54,7 @@ export const DEMO_SLIDES: readonly DemoSlideItem[] = [
     clip: '2-opps',
     title: '기회 찾기',
     problem: '정보가 흩어져 있고 내 직무 공고가 안 보인다',
-    solution: '춘천·온라인 기회 51개를 24개 직무, 내 학년에 맞춰 보여 준다',
+    solution: '춘천·온라인 기회를 내 직무와 학년에 맞춰 보여 준다',
     details: [
       '마감 지난 공고는 숨기고, 마감 임박 → 모집 중 → 곧 열려요 → 수시·정기 순으로 보여 줘요',
       '유형으로 거르고 키워드로 찾을 수 있고, 온라인과 우리 학교 전용 기회는 따로 표시돼요',

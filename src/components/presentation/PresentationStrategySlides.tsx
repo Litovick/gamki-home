@@ -46,7 +46,7 @@ const COMPARISON_ROWS = [
 const DUOLINGO_STEPS = [
   '캐릭터가 기다린다',
   '안 오면 조른다',
-  '앱 밖(아이콘·위젯)에서도 표정이 바뀐다',
+  '앱 아이콘 표정이 바뀐다',
 ] as const;
 
 const TEST_CHANGES = [
@@ -105,18 +105,18 @@ export function PovSlide() {
                 <article
                   className={`relative h-full rounded-[14px] p-5 sm:p-6 flex flex-col justify-center gap-3 ${
                     card.highlighted
-                      ? 'bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#0F172D]'
-                      : 'bg-transparent text-[#FFFDF7]/55 border-2 border-dashed border-[#FFFDF7]/22'
+                      ? 'bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#0F172D] pr-24 sm:pr-28'
+                      : 'bg-[#FFFDF7]/[0.06] text-[#FFFDF7]/85 border-2 border-dashed border-[#FFFDF7]/50'
                   }`}
                 >
                   {card.highlighted && (
-                    <span className="stamp stamp-in absolute -top-3 right-4 bg-[#FFFDF7] text-sm sm:text-base">
+                    <span className="stamp stamp-in absolute top-3 right-3 bg-[#FFFDF7] text-sm sm:text-base">
                       이걸로!
                     </span>
                   )}
                   <p
                     className={`font-display text-lg sm:text-xl lg:text-2xl leading-snug ${
-                      card.highlighted ? 'text-[#3A2A20]' : 'text-[#FFFDF7]/60'
+                      card.highlighted ? 'text-[#3A2A20]' : 'text-[#FFFDF7]/90'
                     }`}
                   >
                     {card.text}
@@ -142,7 +142,7 @@ export function IdeaSlide() {
       aria-label="⑤ 아이디어"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-5">
         <Reveal className="space-y-2">
           <p className="tape-label">
             ⑤ 아이디어
@@ -158,13 +158,13 @@ export function IdeaSlide() {
             <table className="w-full min-w-[540px] border-collapse text-left">
               <thead>
                 <tr className="border-b-2 border-[#3A2A20]/20 bg-[#F5EFE0] font-display text-base sm:text-xl">
-                  <th className="py-3.5 px-4 sm:px-6 text-[#6B584B] w-[22%]">
+                  <th className="py-3 px-4 sm:px-6 text-[#6B584B] w-[22%]">
                     구분
                   </th>
-                  <th className="py-3.5 px-4 sm:px-6 text-[#574539] w-[36%]">
+                  <th className="py-3 px-4 sm:px-6 text-[#574539] w-[36%]">
                     링커리어·잡코리아
                   </th>
-                  <th className="py-3.5 px-4 sm:px-6 text-[#3A2A20] w-[42%]">
+                  <th className="py-3 px-4 sm:px-6 text-[#3A2A20] w-[42%]">
                     <span className="marker">감자 키우기</span>
                   </th>
                 </tr>
@@ -172,13 +172,13 @@ export function IdeaSlide() {
               <tbody className="divide-y divide-[#3A2A20]/12 text-base sm:text-lg">
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.aspect}>
-                    <th className="py-3.5 px-4 sm:px-6 font-display text-[#3A2A20] align-middle">
+                    <th className="py-3 px-4 sm:px-6 font-display text-[#3A2A20] align-middle">
                       {row.aspect}
                     </th>
-                    <td className="py-3.5 px-4 sm:px-6 text-[#574539] align-middle">
+                    <td className="py-3 px-4 sm:px-6 text-[#574539] align-middle">
                       {row.existing}
                     </td>
-                    <td className="py-3.5 px-4 sm:px-6 font-display text-[#1F1712] align-middle">
+                    <td className="py-3 px-4 sm:px-6 font-display text-[#1F1712] align-middle">
                       {row.ours}
                     </td>
                   </tr>
@@ -222,7 +222,7 @@ export function IdeaSlide() {
               </div>
             ))}
 
-            {/* 화살표 끝: 웃는 감자 + 말풍선 + B급 감성 */}
+            {/* 화살표 끝: 웃는 감자 + 말풍선 */}
             <div className="rounded-[14px] bg-[#E9F3DF] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-5 py-4 flex items-center justify-center gap-4 shrink-0">
               <img
                 src="/mascot/happy.webp"
@@ -231,13 +231,10 @@ export function IdeaSlide() {
                 draggable={false}
                 className="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0 select-none"
               />
-              <div className="space-y-1.5 text-left">
+              <div className="text-left">
                 <div className="rounded-2xl bg-[#FFFDF7] border-2 border-[#3A2A20] px-4 py-2.5 font-display text-base sm:text-lg text-[#3A2A20] whitespace-nowrap">
                   &ldquo;할 게 없다며? 여기 있는데.&rdquo;
                 </div>
-                <span className="inline-block font-display text-xs sm:text-sm text-[#3D7D47] pl-1">
-                  B급 감성
-                </span>
               </div>
             </div>
           </div>
@@ -327,7 +324,7 @@ export function NextSlide() {
       aria-label="⑧ 한계, 다음 단계, 마무리"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#1F2D52] text-[#FFFDF7] border-t-2 border-[#3A2A20]/25"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-5">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-3.5">
         <Reveal className="space-y-1.5">
           <p className="tape-label">
             ⑧ 한계 · 다음 단계 · 마무리
@@ -339,16 +336,16 @@ export function NextSlide() {
           <Reveal delayMs={40} className="lg:col-span-6 flex flex-col gap-3">
             <h3 className="font-display text-xl text-[#E8C284]">한계</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
-              <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 p-5 space-y-2.5">
+              <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-4 space-y-2">
                 <p className="font-display text-lg sm:text-xl text-[#FFFDF7] leading-snug">
                   없어서 못 남는 문제(일자리 자체)는 풀지 못한다
                 </p>
-                <p className="text-[15px] sm:text-base text-[#FFFDF7]/80 leading-relaxed border-t border-dashed border-[#FFFDF7]/25 pt-2.5">
+                <p className="text-base sm:text-lg text-[#FFFDF7]/85 leading-snug border-t border-dashed border-[#FFFDF7]/25 pt-2.5">
                   대신 학생들이 고른 직무와 춘천 기회 수를 나란히 두면 빈 곳이
                   보인다. 강원도·춘천시에 내밀 근거는 될 수 있다.
                 </p>
               </article>
-              <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-4 flex items-center">
+              <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-3 flex items-center">
                 <p className="font-display text-lg sm:text-xl text-[#FFFDF7] leading-snug">
                   설문이 한림대·1~3학년 중심이다
                 </p>
@@ -368,7 +365,7 @@ export function NextSlide() {
 
         {/* 마무리 문장 + QR + 꽃 핀 감자 */}
         <Reveal delayMs={120}>
-          <div className="rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_8px_0_#0F172D] p-6 sm:p-8 lg:px-10 lg:py-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-5 items-center">
+          <div className="rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] p-6 sm:p-8 lg:px-10 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-5 items-center">
             <div className="lg:col-span-7 space-y-5 lg:space-y-3 text-center lg:text-left">
               <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.3rem] leading-[1.28] text-[#3A2A20]">
                 떠나더라도, 춘천에서 뭘 할 수 있는지 한 번은 보고 정했으면
@@ -376,7 +373,7 @@ export function NextSlide() {
               </h2>
 
               <div className="flex justify-center lg:justify-start">
-                <Mascot mood="happy" grow={4} size={112} animate />
+                <Mascot mood="happy" grow={4} size={84} animate />
               </div>
             </div>
 

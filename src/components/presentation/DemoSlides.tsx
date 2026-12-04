@@ -190,10 +190,10 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
                     alt={`${face.label} 감자`}
                     className="w-14 h-14 lg:w-16 lg:h-16 object-contain"
                   />
-                  <span className="font-display text-base text-[#3A2A20]">
+                  <span className="font-display text-lg text-[#3A2A20]">
                     {face.label}
                   </span>
-                  <span className="text-xs sm:text-sm text-[#6B584B] tabular-nums">
+                  <span className="text-sm sm:text-base text-[#574539] tabular-nums">
                     {face.caption}
                   </span>
                 </li>
@@ -202,15 +202,15 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
           )}
 
           {slide.details && slide.details.length > 0 && (
-            <ul className="space-y-1.5 sm:space-y-2">
+            <ul className="space-y-2 sm:space-y-2.5">
               {slide.details.map((detail, idx) => (
                 <li
                   key={detail}
-                  className="flex gap-2.5 text-[15px] sm:text-base lg:text-[1.05rem] text-[#3A2A20] leading-snug"
+                  className="flex gap-3 text-lg sm:text-xl lg:text-[1.35rem] text-[#3A2A20] leading-snug"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-[#E9F3DF] border-2 border-[#3D7D47]/50 font-display text-xs text-[#2F6B38] flex items-center justify-center tabular-nums"
+                    className="mt-0.5 shrink-0 w-7 h-7 rounded-full bg-[#E9F3DF] border-2 border-[#3D7D47]/50 font-display text-sm text-[#2F6B38] flex items-center justify-center tabular-nums"
                   >
                     {idx + 1}
                   </span>
