@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { Reveal } from './Reveal';
 
 const MOCKUP_ITEMS = [
@@ -18,6 +18,70 @@ const MOCKUP_ITEMS = [
     alt: 'Apple Watch 앱과 컴플리케이션 · 미접속 일수별 4단계',
   },
 ] as const;
+
+const LENS_SIZE = 260;
+const LENS_ZOOM = 2.4;
+
+interface LensState {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** 마우스를 올리면 커서 자리를 둥근 돋보기로 확대해 보여 주는 그림 */
+function MagnifierImage({ src, alt }: { src: string; alt: string }) {
+  const [lens, setLens] = useState<LensState | null>(null);
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const img = e.currentTarget.querySelector('img');
+    if (!img) return;
+    const rect = img.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+      setLens(null);
+      return;
+    }
+    setLens({ x, y, width: rect.width, height: rect.height });
+  };
+
+  return (
+    <div
+      className="relative inline-block max-w-full"
+      style={{ cursor: lens ? 'none' : 'zoom-in' }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setLens(null)}
+    >
+      <img
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        draggable={false}
+        className="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[calc(100vh-19rem)] block mx-auto object-contain rounded-2xl select-none"
+      />
+      {lens && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute z-20 rounded-full border-[3px] border-[#3A2A20] shadow-[0_8px_0_rgba(58,42,32,0.85),0_18px_40px_rgba(58,42,32,0.25)] bg-[#FFFDF7] bg-no-repeat"
+          style={{
+            width: LENS_SIZE,
+            height: LENS_SIZE,
+            left: lens.x - LENS_SIZE / 2,
+            top: lens.y - LENS_SIZE / 2,
+            backgroundImage: `url("${src}")`,
+            backgroundSize: `${lens.width * LENS_ZOOM}px ${lens.height * LENS_ZOOM}px`,
+            backgroundPosition: `${-(lens.x * LENS_ZOOM - LENS_SIZE / 2)}px ${-(lens.y * LENS_ZOOM - LENS_SIZE / 2)}px`,
+          }}
+        >
+          {/* 돋보기 손잡이 */}
+          <span className="absolute -right-9 -bottom-9 w-14 h-4 rounded-full bg-[#3A2A20] rotate-45 origin-left" />
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function WidgetWatchSection() {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -49,12 +113,12 @@ export function WidgetWatchSection() {
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-6 bg-[#FAF6EC] border-t-2 border-[#3A2A20]/10"
     >
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
-        <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-5">
-          <div className="max-w-3xl space-y-2">
+        <Reveal className="flex flex-wrap lg:flex-nowrap items-end justify-between gap-4 mb-5">
+          <div className="min-w-0 lg:flex-1 space-y-2">
             <p className="font-display text-base sm:text-lg text-[#3D7D47]">
               위젯 · 워치 연동
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#3A2A20] leading-[1.15]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-[#3A2A20] leading-[1.15]">
               앱을 안 열어도, 감자는 보고 있어요.
             </h2>
             <p className="text-base lg:text-lg text-[#1F1712] leading-relaxed">
@@ -64,6 +128,7 @@ export function WidgetWatchSection() {
           </div>
 
           {/* 발표자용: 위젯 ↔ 워치 넘기기 */}
+          <div className="flex flex-col items-end gap-2 shrink-0">
           <div className="flex items-center gap-2" role="tablist" aria-label="위젯과 워치 보기">
             <button
               type="button"
@@ -100,6 +165,11 @@ export function WidgetWatchSection() {
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
+          <p className="hidden lg:flex items-center gap-1 text-sm text-[#6B584B]">
+            <ZoomIn className="w-4 h-4" aria-hidden="true" />
+            그림에 마우스를 올리면 크게 보여요
+          </p>
+          </div>
         </Reveal>
 
         {/* 위젯 한 장, 워치 한 장. 좌우로 밀어서 넘김 */}
@@ -127,13 +197,7 @@ export function WidgetWatchSection() {
                 aria-label={item.alt}
               >
                 <div className="h-full rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-3 sm:p-4 shadow-[0_6px_0_#3A2A20] flex items-center justify-center">
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    referrerPolicy="no-referrer"
-                    draggable={false}
-                    className="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[calc(100vh-19rem)] block mx-auto object-contain rounded-2xl"
-                  />
+                  <MagnifierImage src={item.src} alt={item.alt} />
                 </div>
               </article>
             ))}
