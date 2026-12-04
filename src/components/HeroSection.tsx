@@ -26,6 +26,7 @@ import {
   TapStreakState,
   advanceEasterEggTapCount,
 } from '../utils/malangLogic';
+import { scrollToSectionById } from '../utils/presentationLogic';
 
 interface HeroSectionProps {
   savedPotatoType?: PotatoTypeId | null;
@@ -189,7 +190,8 @@ export function HeroSection({
   return (
     <section
       id="intro"
-      className="relative pt-24 pb-20 sm:pt-28 sm:pb-24 overflow-hidden"
+      data-slide-section="true"
+      className="slide-snap relative pt-24 pb-20 sm:pt-28 sm:pb-24 lg:min-h-screen flex items-center overflow-hidden"
     >
       {/* 현재 시각 + 춘천 실제 날씨로 자동 변화하는 배경 일러스트 */}
       <ChuncheonBackdrop
@@ -239,49 +241,10 @@ export function HeroSection({
               </a>
 
               <a
-                href="#intro-video"
+                href="#stay"
                 onClick={(e) => {
                   e.preventDefault();
-                  const section = document.getElementById('intro-video');
-                  const contentEl = section?.querySelector<HTMLElement>(
-                    '[data-testid="intro-video-content"]'
-                  );
-                  const cardEl = section?.querySelector<HTMLElement>(
-                    '[data-testid="intro-video-card"]'
-                  );
-                  if (!section || !contentEl || !cardEl) {
-                    section?.scrollIntoView({
-                      behavior: 'smooth',
-                      block: 'center',
-                    });
-                    return;
-                  }
-
-                  const headerHeight =
-                    document
-                      .querySelector('header')
-                      ?.getBoundingClientRect().height ?? 64;
-                  const availableHeight = window.innerHeight - headerHeight;
-                  const contentTop =
-                    window.scrollY + contentEl.getBoundingClientRect().top;
-                  const cardRect = cardEl.getBoundingClientRect();
-                  const cardTop = window.scrollY + cardRect.top;
-                  const cardBottom = window.scrollY + cardRect.bottom;
-                  const totalBlockHeight = cardBottom - contentTop;
-
-                  const targetTop =
-                    totalBlockHeight + 24 <= availableHeight
-                      ? contentTop -
-                        headerHeight -
-                        Math.max(16, (availableHeight - totalBlockHeight) / 2)
-                      : cardTop -
-                        headerHeight -
-                        Math.max(12, (availableHeight - cardRect.height) / 2);
-
-                  window.scrollTo({
-                    top: Math.max(0, Math.round(targetTop)),
-                    behavior: 'smooth',
-                  });
+                  scrollToSectionById('stay');
                 }}
                 className="px-6 py-3.5 rounded-2xl bg-[#FFFDF7] hover:bg-[#F5EFE2] active:translate-y-0.5 text-[#3A2A20] font-display text-lg tracking-wide border-2 border-[#3A2A20] shadow-[0_4px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
               >

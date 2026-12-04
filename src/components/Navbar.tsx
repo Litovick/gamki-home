@@ -1,12 +1,16 @@
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import {
+  PRESENTATION_NAV_ITEMS,
+  scrollToSectionById,
+} from '../utils/presentationLogic';
 
 const NAV_ITEMS = [
-  { href: '#intro', label: '소개' },
-  { href: '#core-features', label: '핵심 기능' },
-  { href: '#career-link', label: '감자와 연결' },
-  { href: '#evolution', label: '감자 변화' },
-  { href: '#project', label: '프로젝트 정보' },
+  { id: 'intro', label: '소개' },
+  { id: 'core-features', label: '핵심 기능' },
+  { id: 'career-link', label: '감자와 연결' },
+  { id: 'evolution', label: '감자 변화' },
+  { id: 'project', label: '프로젝트 정보' },
 ] as const;
 
 interface NavbarProps {
@@ -15,22 +19,57 @@ interface NavbarProps {
 
 export function Navbar({ onOpenQuiz }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [presentationOpen, setPresentationOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
-  const handleLinkClick = () => {
+  useEffect(() => {
+    if (!presentationOpen) return;
+
+    const handlePointerDown = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setPresentationOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPresentationOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [presentationOpen]);
+
+  const handleJumpSection = (sectionId: string) => {
     setMenuOpen(false);
+    setPresentationOpen(false);
+    scrollToSectionById(sectionId);
   };
 
   const handleQuizClick = () => {
     setMenuOpen(false);
+    setPresentationOpen(false);
     onOpenQuiz();
   };
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-[#FFFDF7]/92 backdrop-blur-md border-b-2 border-[#3A2A20]/15">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-5">
         {/* 좌측 로고 */}
         <a
           href="#intro"
+          onClick={(e) => {
+            e.preventDefault();
+            handleJumpSection('intro');
+          }}
           className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-xl py-1 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
         >
           <span className="inline-flex items-center justify-center w-9 h-10 shrink-0">
@@ -46,16 +85,64 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
           </span>
         </a>
 
-        {/* 우측 데스크톱 메뉴 + 감자 유형 테스트 알약 버튼 */}
-        <div className="hidden md:flex items-center gap-5 lg:gap-7">
+        {/* 우측 데스크톱 메뉴 + 발표 드롭다운 + 감자 유형 테스트 알약 버튼 */}
+        <div className="hidden md:flex items-center gap-4 lg:gap-6">
           <nav
             aria-label="주요 메뉴"
-            className="flex items-center gap-5 lg:gap-7 text-[16.5px] text-[#1F1712]"
+            className="flex items-center gap-4 lg:gap-6 text-[16px] text-[#1F1712]"
           >
+            {/* 발표 ①~⑧ 드롭다운 */}
+            <div ref={dropdownRef} className="relative">
+              <button
+                type="button"
+                data-testid="presentation-dropdown-btn"
+                aria-expanded={presentationOpen}
+                aria-haspopup="menu"
+                onClick={() => setPresentationOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1.5 px-2.5 rounded-xl bg-[#E9F3DF] hover:bg-[#DCECCB] border-2 border-[#3A2A20]/25 hover:border-[#3A2A20] font-display text-[15.5px] text-[#3A2A20] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+              >
+                <span>발표</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`w-4 h-4 text-[#3D7D47] transition-transform duration-150 ${
+                    presentationOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {presentationOpen && (
+                <div
+                  role="menu"
+                  data-testid="presentation-dropdown-menu"
+                  aria-label="발표 목차 바로가기"
+                  className="absolute right-0 lg:left-0 mt-2 w-64 rounded-2xl bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_6px_0_#3A2A20] p-2 z-50"
+                >
+                  {PRESENTATION_NAV_ITEMS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleJumpSection(item.id)}
+                      className="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#3A2A20] hover:bg-[#E9F3DF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+                    >
+                      <span className="font-display text-[#3D7D47] w-7 shrink-0">
+                        {item.badge}
+                      </span>
+                      <span className="font-display truncate">{item.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {NAV_ITEMS.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleJumpSection(item.id);
+                }}
                 className="whitespace-nowrap shrink-0 py-1.5 border-b-2 border-transparent hover:border-[#3D7D47] hover:text-[#3A2A20] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] rounded-sm"
               >
                 {item.label}
@@ -100,18 +187,39 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
         <nav
           id="mobile-nav-menu"
           aria-label="모바일 주요 메뉴"
-          className="md:hidden border-t border-[#3A2A20]/10 bg-[#FFFDF7] px-4 py-3 shadow-md"
+          className="md:hidden border-t border-[#3A2A20]/10 bg-[#FFFDF7] px-4 py-3 shadow-md max-h-[80vh] overflow-y-auto"
         >
+          <div className="pb-2.5 mb-2.5 border-b border-dashed border-[#3A2A20]/18">
+            <p className="px-3 pb-1.5 font-display text-xs text-[#3D7D47]">
+              발표 목차 (①~⑧)
+            </p>
+            <div className="grid grid-cols-2 gap-1">
+              {PRESENTATION_NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleJumpSection(item.id)}
+                  className="text-left flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm text-[#3A2A20] hover:bg-[#EDF5E3] transition-colors cursor-pointer"
+                >
+                  <span className="font-display text-[#3D7D47] shrink-0">
+                    {item.badge}
+                  </span>
+                  <span className="truncate">{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={handleLinkClick}
-                  className="block px-3 py-2.5 rounded-xl text-base text-[#3A2A20] hover:bg-[#EDF5E3] transition-colors"
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => handleJumpSection(item.id)}
+                  className="w-full text-left block px-3 py-2.5 rounded-xl text-base text-[#3A2A20] hover:bg-[#EDF5E3] transition-colors cursor-pointer"
                 >
                   {item.label}
-                </a>
+                </button>
               </li>
             ))}
           </ul>

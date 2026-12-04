@@ -22,7 +22,8 @@ export function WidgetWatchSection() {
   return (
     <section
       id="widget-watch"
-      className="scroll-mt-16 py-20 sm:py-24 bg-[#FAF6EC] border-t-2 border-[#3A2A20]/10"
+      data-slide-section="true"
+      className="slide-snap scroll-mt-16 py-20 sm:py-24 bg-[#FAF6EC] border-t-2 border-[#3A2A20]/10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="max-w-3xl space-y-3 mb-12">

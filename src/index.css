@@ -728,6 +728,17 @@ input[type="range"].potato-slider::-moz-range-thumb {
   line-height: 1;
 }
 
+/* 데스크톱 발표 모드 전용 섹션 단위 스크롤 스냅 */
+@media (min-width: 1024px) {
+  html.presentation-snap {
+    scroll-snap-type: y proximity;
+  }
+
+  .slide-snap {
+    scroll-snap-align: start;
+  }
+}
+
 /* PC 마우스 환경 전용 감자 커서 (모바일·터치 기기 미적용) */
 @media (pointer: fine) {
   html,
