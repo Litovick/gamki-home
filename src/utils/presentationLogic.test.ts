@@ -33,7 +33,7 @@ test('defines all 11 demo slides in exact presentation order split cleanly aroun
   assert.equal(DEMO_SLIDES_AFTER_WATCH[0].title, '마감 조르기');
 });
 
-test('maps presentation dropdown items ①~⑧ to the exact section IDs', () => {
+test('maps presentation dropdown items ①~⑦ to the exact section IDs', () => {
   assert.deepEqual(
     PRESENTATION_NAV_ITEMS.map((item) => item.id),
     [
@@ -44,7 +44,6 @@ test('maps presentation dropdown items ①~⑧ to the exact section IDs', () => 
       'pov',
       'idea',
       'intro-video',
-      'test',
       'next',
     ]
   );

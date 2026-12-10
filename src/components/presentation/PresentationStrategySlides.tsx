@@ -49,24 +49,6 @@ const DUOLINGO_STEPS = [
   '앱 아이콘 표정이 바뀐다',
 ] as const;
 
-const TEST_CHANGES = [
-  {
-    heard: '"보고 끝날 것 같다"',
-    changed: '"지원했어요" 버튼과 마감 조르기 추가',
-    isPlaceholder: false,
-  },
-  {
-    heard: '[팀이 채우기]',
-    changed: '[팀이 채우기]',
-    isPlaceholder: true,
-  },
-  {
-    heard: '[팀이 채우기]',
-    changed: '[팀이 채우기]',
-    isPlaceholder: true,
-  },
-] as const;
-
 const QR_IMAGE_URL =
   'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://gamja-kiugi.vercel.app/';
 
@@ -245,74 +227,7 @@ export function IdeaSlide() {
 }
 
 /**
- * ⑦ 테스트하고 바꾼 것 (#test)
- */
-export function TestSlide() {
-  return (
-    <section
-      id="test"
-      data-slide-section="true"
-      aria-label="⑦ 테스트하고 바꾼 것"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
-    >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
-        <Reveal className="space-y-2">
-          <p className="tape-label">
-            ⑦ 테스트하고 바꾼 것
-          </p>
-          <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
-            직접 써 보게 하고 바꾼 것
-          </h2>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-          {TEST_CHANGES.map((item, idx) => (
-            <Reveal key={idx} delayMs={getRevealDelay(idx)} className="flex">
-              <article
-                className={`relative w-full p-6 sm:p-7 flex flex-col justify-between gap-6 ${
-                  item.isPlaceholder
-                    ? 'rounded-[14px] border-2 bg-[#FFFDF7]/75 border-dashed border-[#3A2A20]/45'
-                    : 'sticky-note'
-                }`}
-                style={item.isPlaceholder ? undefined : { transform: `rotate(${[-1.6, 1.2, -0.8][idx % 3]}deg)` }}
-              >
-                {!item.isPlaceholder && <span aria-hidden="true" className="sticky-tape" />}
-                <div className="space-y-2">
-                  <span className="hand-note text-[#5B493E]">
-                    들은 말
-                  </span>
-                  <p
-                    className={`font-display text-xl sm:text-2xl leading-snug ${
-                      item.isPlaceholder ? 'text-[#8A796D]' : 'text-[#3A2A20]'
-                    }`}
-                  >
-                    {item.heard}
-                  </p>
-                </div>
-
-                <div className="pt-5 border-t-2 border-dashed border-[#3A2A20]/15 space-y-2">
-                  <span className="hand-note text-[#3D7D47]">
-                    그래서 바꾼 것
-                  </span>
-                  <p
-                    className={`font-display text-xl sm:text-2xl leading-snug ${
-                      item.isPlaceholder ? 'text-[#8A796D]' : 'text-[#3D7D47]'
-                    }`}
-                  >
-                    {item.changed}
-                  </p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
- * ⑧ 한계, 다음 단계, 마무리 (#next)
+ * ⑦ 한계, 다음 단계, 마무리 (#next)
  */
 export function NextSlide() {
   const [qrImgFailed, setQrImgFailed] = useState(false);
@@ -321,13 +236,13 @@ export function NextSlide() {
     <section
       id="next"
       data-slide-section="true"
-      aria-label="⑧ 한계, 다음 단계, 마무리"
+      aria-label="⑦ 한계, 다음 단계, 마무리"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#1F2D52] text-[#FFFDF7] border-t-2 border-[#3A2A20]/25"
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-3.5">
         <Reveal className="space-y-1.5">
           <p className="tape-label">
-            ⑧ 한계 · 다음 단계 · 마무리
+            ⑦ 한계 · 다음 단계 · 마무리
           </p>
         </Reveal>
 

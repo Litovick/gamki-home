@@ -30,8 +30,7 @@ export const PRESENTATION_NAV_ITEMS: readonly PresentationNavItem[] = [
   { id: 'pov', badge: '④', label: '문제 정의' },
   { id: 'idea', badge: '⑤', label: '아이디어' },
   { id: 'intro-video', badge: '⑥', label: '감자 키우기 (영상 · 시연)' },
-  { id: 'test', badge: '⑦', label: '테스트하고 바꾼 것' },
-  { id: 'next', badge: '⑧', label: '한계 · 다음 단계 · 마무리' },
+  { id: 'next', badge: '⑦', label: '한계 · 다음 단계 · 마무리' },
 ] as const;
 
 export const DEMO_SLIDES: readonly DemoSlideItem[] = [
