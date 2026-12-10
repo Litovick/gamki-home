@@ -34,7 +34,7 @@ const TYPE_OPPORTUNITY_MATCHES = [
     imagePath: '/creative%20potato.png',
     opportunity: '공모전',
     reason: '떠오른 아이디어를 바로 내 보는 공모전이 맞아요.',
-    chipBg: '#F1EBFF',
+    chipBg: '#F3ECDD',
   },
   {
     typeName: '든든한 감자',
@@ -51,7 +51,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
   return (
     <section
       aria-label="감자 유형 테스트 안내"
-      className="py-10 sm:py-14 bg-[#FAF8F2] border-t-2 border-[#3A2A20]/10"
+      className="py-10 sm:py-14 bg-[#FAF6EC] border-t-2 border-[#3A2A20]/10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
@@ -78,7 +78,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                       className="w-full h-full object-contain"
                     />
                   </span>
-                  <span className="w-12 h-12 rounded-2xl bg-[#F1EBFF] border-2 border-[#3A2A20] flex items-center justify-center p-1 shadow-[0_2px_0_#3A2A20]">
+                  <span className="w-12 h-12 rounded-2xl bg-[#F3ECDD] border-2 border-[#3A2A20] flex items-center justify-center p-1 shadow-[0_2px_0_#3A2A20]">
                     <img
                       src="/creative%20potato.png"
                       alt=""
@@ -88,13 +88,13 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                 </div>
 
                 <div className="space-y-1.5 min-w-0">
-                  <div className="text-xs font-medium text-[#3D7D47]">
-                    미니 테스트 · 감자 유형 찾기
+                  <div className="text-xs font-medium text-[#5B493E]">
+                    8문항 미니 테스트
                   </div>
                   <p className="font-display text-lg sm:text-[22px] text-[#3A2A20] leading-snug">
-                    나는 어떤 감자일까? 8문항으로 알아보는 감자 유형
+                    나는 어떤 감자일까
                   </p>
-                  <p className="text-sm text-[#1F1712] leading-relaxed">
+                  <p className="text-sm text-[#3A2A20] leading-relaxed">
                     앱에서 테스트하면 내 감자가 유형 소품을 쓰고, 유형에 맞는
                     춘천 기회가 추천돼요.
                   </p>
@@ -106,7 +106,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                 onClick={onStartQuiz}
                 className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#3D7D47] hover:bg-[#32693B] active:translate-y-0.5 text-[#FFFDF7] font-display text-base sm:text-lg border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
               >
-                <span>나의 감자 유형은?</span>
+                <span>테스트 시작</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
@@ -120,7 +120,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                 <h3 className="font-display text-lg sm:text-xl text-[#3A2A20]">
                   유형별 소품 감자 5종
                 </h3>
-                <span className="text-xs text-[#332720]">
+                <span className="text-xs text-[#3A2A20]">
                   테스트 결과에 따라 내 감자가 유형 소품을 써요
                 </span>
               </div>
@@ -135,12 +135,12 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                   />
                 </div>
               ) : (
-                <div className="rounded-2xl bg-[#FAF8F2] border-2 border-dashed border-[#3A2A20]/20 px-4 py-5 text-center space-y-1">
+                <div className="rounded-2xl bg-[#FAF6EC] border-2 border-dashed border-[#3A2A20]/20 px-4 py-5 text-center space-y-1">
                   <p className="font-display text-sm sm:text-base text-[#3A2A20]">
                     활발한 감자 · 차분한 감자 · 탐구하는 감자 · 창의적인 감자 ·
                     든든한 감자
                   </p>
-                  <p className="text-xs text-[#332720]">
+                  <p className="text-xs text-[#3A2A20]">
                     소품 감자 5종 이미지(<code>/potato-props.jpg</code>)가
                     업로드되면 이곳에 표시돼요.
                   </p>
@@ -157,13 +157,13 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                 <h3 className="font-display text-xl text-[#3A2A20]">
                   유형별 잘 맞는 기회
                 </h3>
-                <span className="text-xs text-[#332720]">
+                <span className="text-xs text-[#3A2A20]">
                   감자 유형에 따라 춘천·온라인 추천 기회가 달라져요
                 </span>
               </div>
 
               {/* 데스크톱·태블릿 표 */}
-              <div className="hidden md:block overflow-hidden rounded-2xl border-2 border-[#3A2A20]/20 bg-[#FAF8F2]">
+              <div className="hidden md:block overflow-hidden rounded-2xl border-2 border-[#3A2A20]/20 bg-[#FAF6EC]">
                 <table className="w-full border-collapse text-left">
                   <thead>
                     <tr className="bg-[#EEF5E4] border-b-2 border-[#3A2A20]/15 text-xs font-display text-[#3A2A20]">
@@ -208,7 +208,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                             {row.opportunity}
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-sm text-[#1F1712] leading-relaxed">
+                        <td className="py-3 px-4 text-sm text-[#3A2A20] leading-relaxed">
                           {row.reason}
                         </td>
                       </tr>
@@ -222,7 +222,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                 {TYPE_OPPORTUNITY_MATCHES.map((row) => (
                   <li
                     key={row.typeName}
-                    className="rounded-2xl bg-[#FAF8F2] border border-[#3A2A20]/18 p-3.5 space-y-2"
+                    className="rounded-2xl bg-[#FAF6EC] border border-[#3A2A20]/18 p-3.5 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="inline-flex items-center gap-2 min-w-0">
@@ -248,7 +248,7 @@ export function QuizPromoBanner({ onStartQuiz }: QuizPromoBannerProps) {
                         {row.opportunity}
                       </span>
                     </div>
-                    <p className="text-sm text-[#1F1712] leading-relaxed">
+                    <p className="text-sm text-[#3A2A20] leading-relaxed">
                       {row.reason}
                     </p>
                   </li>

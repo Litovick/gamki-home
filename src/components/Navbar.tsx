@@ -91,7 +91,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
         <div className="hidden md:flex items-center gap-4 lg:gap-6">
           <nav
             aria-label="주요 메뉴"
-            className="flex items-center gap-4 lg:gap-6 text-[16px] text-[#1F1712]"
+            className="flex items-center gap-4 lg:gap-6 text-[16px] text-[#3A2A20]"
           >
             {/* 발표 ①~⑧ 드롭다운 */}
             <div ref={dropdownRef} className="relative">
@@ -125,9 +125,9 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
                       type="button"
                       role="menuitem"
                       onClick={() => handleJumpSection(item.id)}
-                      className="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#3A2A20] hover:bg-[#E9F3DF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+                      className="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#3A2A20] hover:bg-[#F3ECDD] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
                     >
-                      <span className="font-display text-[#3D7D47] w-7 shrink-0">
+                      <span className="font-display text-[#8A796D] w-7 shrink-0">
                         {item.badge}
                       </span>
                       <span className="font-display truncate">{item.label}</span>
@@ -157,7 +157,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
             onClick={handleQuizClick}
             className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#3D7D47] hover:bg-[#32693B] active:translate-y-0.5 text-[#FFFDF7] font-display text-sm border-2 border-[#3A2A20] shadow-[0_2px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-1"
           >
-            나의 감자 유형은?
+            감자 테스트
           </button>
         </div>
 
@@ -192,7 +192,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
           className="md:hidden border-t border-[#3A2A20]/10 bg-[#FFFDF7] px-4 py-3 shadow-md max-h-[80vh] overflow-y-auto"
         >
           <div className="pb-2.5 mb-2.5 border-b border-dashed border-[#3A2A20]/18">
-            <p className="px-3 pb-1.5 font-display text-xs text-[#3D7D47]">
+            <p className="px-3 pb-1.5 font-display text-xs text-[#5B493E]">
               발표 목차 (①~⑧)
             </p>
             <div className="grid grid-cols-2 gap-1">
@@ -201,9 +201,9 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
                   key={item.id}
                   type="button"
                   onClick={() => handleJumpSection(item.id)}
-                  className="text-left flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm text-[#3A2A20] hover:bg-[#EDF5E3] transition-colors cursor-pointer"
+                  className="text-left flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm text-[#3A2A20] hover:bg-[#F3ECDD] transition-colors cursor-pointer"
                 >
-                  <span className="font-display text-[#3D7D47] shrink-0">
+                  <span className="font-display text-[#8A796D] shrink-0">
                     {item.badge}
                   </span>
                   <span className="truncate">{item.label}</span>
@@ -218,7 +218,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
                 <button
                   type="button"
                   onClick={() => handleJumpSection(item.id)}
-                  className="w-full text-left block px-3 py-2.5 rounded-xl text-base text-[#3A2A20] hover:bg-[#EDF5E3] transition-colors cursor-pointer"
+                  className="w-full text-left block px-3 py-2.5 rounded-xl text-base text-[#3A2A20] hover:bg-[#F3ECDD] transition-colors cursor-pointer"
                 >
                   {item.label}
                 </button>

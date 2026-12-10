@@ -13,7 +13,7 @@ import {
 test('maps absent days to the exact 4 mood images and stages', () => {
   assert.equal(getMoodByAbsentDays(0).mood, 'happy');
   assert.equal(getMoodByAbsentDays(1).imageSrc, '/mascot/happy.webp');
-  assert.equal(getMoodByAbsentDays(0).speechPlaceholder, '감자가 오늘도 성장 중!');
+  assert.equal(getMoodByAbsentDays(0).speechPlaceholder, '감자가 오늘도 성장 중');
   assert.equal(
     getMoodByAbsentDays(0).descriptionPlaceholder,
     '매일 들르면 감자가 환하게 웃어요. 하루 한 번 앱을 열면 물도 한 개 생겨요.'

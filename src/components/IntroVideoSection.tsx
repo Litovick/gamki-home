@@ -47,7 +47,7 @@ export function IntroVideoSection() {
       id="intro-video"
       aria-label="감자 키우기 40초 소개 영상"
       data-slide-section="true"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#FAF8F2] border-t-2 border-[#3A2A20]/12"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] border-t-2 border-[#3A2A20]/12"
     >
       <div
         data-testid="intro-video-content"
@@ -69,7 +69,7 @@ export function IntroVideoSection() {
           >
             <div
               data-testid="intro-video-player-frame"
-              className="relative aspect-video w-full overflow-hidden rounded-2xl border-2 border-[#3A2A20]/20 bg-[#F7F1E3]"
+              className="relative aspect-video w-full overflow-hidden rounded-2xl border-2 border-[#3A2A20]/20 bg-[#FAF6EC]"
             >
               <video
                 ref={videoRef}
@@ -86,7 +86,7 @@ export function IntroVideoSection() {
                   setVideoLoadFailed(true);
                 }}
                 onEnded={handleVideoEnded}
-                className={`w-full h-full object-contain bg-[#F7F1E3] transition-opacity duration-200 ${
+                className={`w-full h-full object-contain bg-[#FAF6EC] transition-opacity duration-200 ${
                   hasVideoFrame || isPlaying ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -101,7 +101,7 @@ export function IntroVideoSection() {
                   className={`group absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3.5 sm:gap-4 px-4 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-[#3D7D47] ${
                     hasVideoFrame
                       ? 'bg-[#FFFDF7]/50 hover:bg-[#FFFDF7]/35 backdrop-blur-[2px]'
-                      : 'bg-[#F5EFE0] hover:bg-[#EFE7D5]'
+                      : 'bg-[#F3ECDD] hover:bg-[#EFE7D5]'
                   }`}
                 >
                   <span
@@ -122,11 +122,11 @@ export function IntroVideoSection() {
 
               {/* 영상 파일 미업로드 상태에서 재생 버튼 클릭 시 검은 화면 대신 따뜻한 안내 표시 */}
               {isPlaying && videoLoadFailed && (
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#F7F1E3]/95 px-4 text-center">
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#FAF6EC]/95 px-4 text-center">
                   <p className="font-display text-base sm:text-lg text-[#3A2A20]">
                     소개 영상을 불러오고 있어요
                   </p>
-                  <p className="text-xs sm:text-sm text-[#332720]">
+                  <p className="text-xs sm:text-sm text-[#3A2A20]">
                     영상 파일(<code>/gamki video.mp4</code>)이 준비되면 바로
                     재생돼요.
                   </p>

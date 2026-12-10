@@ -35,10 +35,10 @@ interface HeroSectionProps {
 }
 
 const POKE_REACTIONS: Record<string, string> = {
-  happy: '말랑말랑! 감자가 기분 좋게 방긋 웃어요.',
-  neutral: '톡톡! 심심했던 감자가 눈을 깜빡여요.',
-  annoyed: '톡톡! 조금 뾰로통하지만 반가워해요.',
-  angry: '톡톡! 얼른 놀아달라고 발을 동동 굴러요!',
+  happy: '말랑말랑, 감자가 기분 좋게 방긋 웃어요.',
+  neutral: '톡톡, 심심했던 감자가 눈을 깜빡여요.',
+  annoyed: '톡톡, 조금 뾰로통하지만 반가워해요.',
+  angry: '톡톡, 얼른 놀아달라고 발을 동동 굴러요.',
 };
 
 export function HeroSection({
@@ -213,7 +213,7 @@ export function HeroSection({
               <h1
                 className={`font-display text-5xl sm:text-6xl leading-[1.12] tracking-tight transition-colors duration-300 ${
                   palette.isDarkSky
-                    ? 'text-[#FFFDF7] drop-shadow-[0_2px_6px_rgba(20,28,52,0.55)]'
+                    ? 'text-[#FFFDF7] drop-shadow-[0_2px_0_rgba(20,28,52,0.55)]'
                     : 'text-[#3A2A20]'
                 }`}
               >
@@ -222,15 +222,15 @@ export function HeroSection({
               <p
                 className={`max-w-xl hand-note text-2xl sm:text-[1.7rem] leading-snug transition-colors duration-300 ${
                   palette.isDarkSky
-                    ? 'text-[#FFFDF7] drop-shadow-[0_2px_4px_rgba(12,18,36,0.7)]'
-                    : 'text-[#1F1712] drop-shadow-[0_1px_0_rgba(255,253,247,0.9)]'
+                    ? 'text-[#FFFDF7] drop-shadow-[0_2px_0_rgba(12,18,36,0.6)]'
+                    : 'text-[#3A2A20] drop-shadow-[0_1px_0_rgba(255,253,247,0.9)]'
                 }`}
               >
                 감자를 키우다 보면 졸업할 때 이력서가 채워져 있는 앱
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={APP_LIVE_URL}
                 target="_blank"
@@ -246,7 +246,7 @@ export function HeroSection({
                   e.preventDefault();
                   scrollToSectionById('stay');
                 }}
-                className="px-6 py-3.5 rounded-2xl bg-[#FFFDF7] hover:bg-[#F5EFE2] active:translate-y-0.5 text-[#3A2A20] font-display text-lg tracking-wide border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
+                className="px-6 py-3.5 rounded-2xl bg-[#FFFDF7] hover:bg-[#F3ECDD] active:translate-y-0.5 text-[#3A2A20] font-display text-lg tracking-wide border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-2"
               >
                 소개 자세히 보기
               </a>
@@ -265,7 +265,7 @@ export function HeroSection({
                 <h2 className="font-display text-xl sm:text-2xl text-[#3A2A20]">
                   미접속 일수별 감자 변화 체험
                 </h2>
-                <span className="text-sm text-[#1F1712] whitespace-nowrap shrink-0 tabular-nums">
+                <span className="text-sm text-[#3A2A20] whitespace-nowrap shrink-0 tabular-nums">
                   {absentDays}일 · {currentMood.label}
                 </span>
               </div>
@@ -333,9 +333,9 @@ export function HeroSection({
 
                 <p
                   data-testid="hero-malang-hint"
-                  className="mt-1 text-xs font-display text-[#3D7D47]"
+                  className="mt-1 text-xs font-display text-[#5B493E]"
                 >
-                  감자를 연속으로 눌러보세요!
+                  여러 번 연달아 눌러 보세요
                 </p>
 
                 {isPropMascotActive && savedPotatoMeta && onResetPotatoType && (
@@ -343,7 +343,7 @@ export function HeroSection({
                     type="button"
                     data-testid="reset-default-potato-btn"
                     onClick={onResetPotatoType}
-                    className="mt-1 mb-1 max-w-full inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#FFFDF7] hover:bg-[#F5EFE2] active:translate-y-0.5 border-2 border-[#3A2A20]/35 hover:border-[#3A2A20] text-[11px] sm:text-xs font-display text-[#3A2A20] shadow-[0_2px_0_rgba(58,42,32,0.18)] transition-all whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+                    className="mt-1 mb-1 max-w-full inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#FFFDF7] hover:bg-[#F3ECDD] active:translate-y-0.5 border-2 border-[#3A2A20]/35 hover:border-[#3A2A20] text-[11px] sm:text-xs font-display text-[#3A2A20] shadow-[0_2px_0_rgba(58,42,32,0.18)] transition-all whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
                   >
                     <span className="text-[#3D7D47]">
                       내 감자: {savedPotatoMeta.name}
@@ -355,20 +355,23 @@ export function HeroSection({
                   </button>
                 )}
 
-                <p className="mt-1 text-xs text-[#332720]">
-                  감자를 직접 눌러보면 톡톡 반응해요
+                <p className="mt-1 text-xs text-[#3A2A20]">
+                  누를 때마다 반응이 달라져요
                   {pokeCount > 0 ? ` · 쓰다듬은 횟수 ${pokeCount}번` : ''}
                 </p>
               </div>
 
               {/* 0일~10일 슬라이더 */}
               <div className="mt-5 space-y-2.5">
-                <div className="flex items-center justify-between text-sm text-[#1F1712]">
+                <div className="flex items-center justify-between text-sm text-[#3A2A20]">
                   <label htmlFor="absent-days-slider" className="font-medium">
                     미접속 일수 조절
                   </label>
                   <span className="font-display text-base text-[#3A2A20] tabular-nums">
-                    {absentDays}일 미접속 ({currentMood.dayRangeLabel})
+                    {absentDays}일 미접속{' '}
+                    <span className="text-sm text-[#8A796D]">
+                      {currentMood.dayRangeLabel.replace(/^.*\((.*)\)$/, '$1')} 구간
+                    </span>
                   </span>
                 </div>
                 <input
@@ -381,7 +384,7 @@ export function HeroSection({
                   onChange={(e) => handleDaysChange(Number(e.target.value))}
                   className="w-full potato-slider"
                 />
-                <div className="flex justify-between text-xs text-[#332720] tabular-nums px-0.5">
+                <div className="flex justify-between text-xs text-[#3A2A20] tabular-nums px-0.5">
                   <span>0일</span>
                   <span>2일</span>
                   <span>4일</span>
@@ -407,7 +410,7 @@ export function HeroSection({
                       className={`py-2.5 px-2 rounded-xl border-2 text-sm font-display transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] ${
                         isActive
                           ? 'bg-[#3A2A20] text-[#FFFDF7] border-[#3A2A20] shadow-[0_2px_0_#1f1610]'
-                          : 'bg-[#FFFDF7] text-[#3A2A20] border-[#3A2A20]/30 hover:border-[#3A2A20] hover:bg-[#F7F1E4]'
+                          : 'bg-[#FFFDF7] text-[#3A2A20] border-[#3A2A20]/30 hover:border-[#3A2A20] hover:bg-[#FAF6EC]'
                       }`}
                     >
                       {stage.shortButtonLabel}

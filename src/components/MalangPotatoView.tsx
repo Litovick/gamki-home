@@ -349,7 +349,7 @@ export function MalangPotatoView({ onGoHome }: MalangPotatoViewProps) {
   return (
     <div
       data-testid="malang-page"
-      className="min-h-screen bg-[#efe5d0] text-[#2e1d14] flex flex-col"
+      className="min-h-screen bg-[#efe5d0] text-[#3A2A20] flex flex-col"
     >
       {/* 상단 고정 미니 헤더 (퀴즈 페이지와 동일 스타일) */}
       <header className="sticky top-0 z-40 bg-[#FFFDF7]/94 backdrop-blur-md border-b-2 border-[#3A2A20]/15">
@@ -363,7 +363,7 @@ export function MalangPotatoView({ onGoHome }: MalangPotatoViewProps) {
             <span>홈으로 돌아가기</span>
           </button>
 
-          <span className="font-display text-base sm:text-lg text-[#3D7D47] truncate">
+          <span className="font-display text-base sm:text-lg text-[#3A2A20] truncate">
             말랑 감자
           </span>
         </div>

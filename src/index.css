@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* 노트북처럼 세로가 짧은 화면(높이 800 이하)에서 발표 장 간격만 줄임 */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 800px));
+
 @theme {
   --font-display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-hand: "Gaegu", "Gowun Dodum", sans-serif;

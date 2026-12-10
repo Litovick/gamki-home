@@ -121,7 +121,7 @@ export function WidgetWatchSection() {
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-[#3A2A20] leading-[1.15]">
               앱을 안 열어도 위젯과 워치에서 감자가 보여요.
             </h2>
-            <p className="text-base lg:text-lg text-[#1F1712] leading-relaxed">
+            <p className="text-base lg:text-lg text-[#3A2A20] leading-relaxed">
               iPhone 홈 화면 위젯과 Apple Watch에서도 감자 표정이 마지막
               접속일에 따라 바뀝니다.
             </p>
@@ -165,7 +165,7 @@ export function WidgetWatchSection() {
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
-          <p className="hidden lg:flex items-center gap-1 text-sm text-[#6B584B]">
+          <p className="hidden lg:flex items-center gap-1 text-sm text-[#5B493E]">
             <ZoomIn className="w-4 h-4" aria-hidden="true" />
             그림에 마우스를 올리면 크게 보여요
           </p>

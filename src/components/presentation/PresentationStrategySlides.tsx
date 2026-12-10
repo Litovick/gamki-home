@@ -79,14 +79,14 @@ export function PovSlide() {
       id="pov"
       data-slide-section="true"
       aria-label="④ 문제 정의"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#1A2747] text-[#FFFDF7] border-t-2 border-[#3A2A20]/20"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#1A2747] text-[#FFFDF7] border-t-2 border-[#3A2A20]/20"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
         <Reveal className="space-y-4">
           <p className="tape-label">
             ④ 문제 정의
           </p>
-          <blockquote className="m-0 rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9">
+          <blockquote className="m-0 rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9 short:py-5!">
             <p className="font-display text-xl sm:text-3xl lg:text-[2.1rem] leading-[1.45]">
               &ldquo;춘천 대학생은 졸업 전에, 춘천에서 내 전공으로 일할 수 있는지
               직접 확인해 볼 수 있어야 한다. 지금은 확인해 보기도 전에 &lsquo;취업은
@@ -140,7 +140,7 @@ export function IdeaSlide() {
       id="idea"
       data-slide-section="true"
       aria-label="⑤ 아이디어"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-5">
         <Reveal className="space-y-2">
@@ -157,11 +157,11 @@ export function IdeaSlide() {
           <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] overflow-x-auto">
             <table className="w-full min-w-[540px] border-collapse text-left">
               <thead>
-                <tr className="border-b-2 border-[#3A2A20]/20 bg-[#F5EFE0] font-display text-base sm:text-xl">
-                  <th className="py-3 px-4 sm:px-6 text-[#6B584B] w-[22%]">
+                <tr className="border-b-2 border-[#3A2A20]/20 bg-[#F3ECDD] font-display text-base sm:text-xl">
+                  <th className="py-3 px-4 sm:px-6 text-[#5B493E] w-[22%]">
                     구분
                   </th>
-                  <th className="py-3 px-4 sm:px-6 text-[#574539] w-[36%]">
+                  <th className="py-3 px-4 sm:px-6 text-[#5B493E] w-[36%]">
                     링커리어·잡코리아
                   </th>
                   <th className="py-3 px-4 sm:px-6 text-[#3A2A20] w-[42%]">
@@ -175,10 +175,10 @@ export function IdeaSlide() {
                     <th className="py-3 px-4 sm:px-6 font-display text-[#3A2A20] align-middle">
                       {row.aspect}
                     </th>
-                    <td className="py-3 px-4 sm:px-6 text-[#574539] align-middle">
+                    <td className="py-3 px-4 sm:px-6 text-[#5B493E] align-middle">
                       {row.existing}
                     </td>
-                    <td className="py-3 px-4 sm:px-6 font-display text-[#1F1712] align-middle">
+                    <td className="py-3 px-4 sm:px-6 font-display text-[#3A2A20] align-middle">
                       {row.ours}
                     </td>
                   </tr>
@@ -186,7 +186,7 @@ export function IdeaSlide() {
               </tbody>
             </table>
           </div>
-          <p className="text-sm sm:text-base text-[#574539] px-1">
+          <p className="text-sm sm:text-base text-[#5B493E] px-1">
             춘천시도 공고를 한곳에 모으는 C-HUB를 준비하고 있어서, 모아 주기만
             해서는 다를 게 없다
           </p>
@@ -253,7 +253,7 @@ export function TestSlide() {
       id="test"
       data-slide-section="true"
       aria-label="⑦ 테스트하고 바꾼 것"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
         <Reveal className="space-y-2">
@@ -278,12 +278,12 @@ export function TestSlide() {
               >
                 {!item.isPlaceholder && <span aria-hidden="true" className="sticky-tape" />}
                 <div className="space-y-2">
-                  <span className="hand-note text-[#6B584B]">
+                  <span className="hand-note text-[#5B493E]">
                     들은 말
                   </span>
                   <p
                     className={`font-display text-xl sm:text-2xl leading-snug ${
-                      item.isPlaceholder ? 'text-[#8C7A6B]' : 'text-[#3A2A20]'
+                      item.isPlaceholder ? 'text-[#8A796D]' : 'text-[#3A2A20]'
                     }`}
                   >
                     {item.heard}
@@ -296,7 +296,7 @@ export function TestSlide() {
                   </span>
                   <p
                     className={`font-display text-xl sm:text-2xl leading-snug ${
-                      item.isPlaceholder ? 'text-[#8C7A6B]' : 'text-[#3D7D47]'
+                      item.isPlaceholder ? 'text-[#8A796D]' : 'text-[#3D7D47]'
                     }`}
                   >
                     {item.changed}
@@ -322,7 +322,7 @@ export function NextSlide() {
       id="next"
       data-slide-section="true"
       aria-label="⑧ 한계, 다음 단계, 마무리"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#1F2D52] text-[#FFFDF7] border-t-2 border-[#3A2A20]/25"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#1F2D52] text-[#FFFDF7] border-t-2 border-[#3A2A20]/25"
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-3.5">
         <Reveal className="space-y-1.5">

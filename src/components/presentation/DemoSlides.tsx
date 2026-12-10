@@ -62,7 +62,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
       data-slide-section="true"
       data-demo-number={slide.number}
       aria-label={`⑥ 감자 키우기 시연 ${slide.number}번 ${slide.title}`}
-      className={`slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 border-t-2 border-[#3A2A20]/12 ${
+      className={`slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! border-t-2 border-[#3A2A20]/12 ${
         isAltSurface ? 'bg-[#FAF6EC]' : 'bg-[#FFFDF7]'
       }`}
     >
@@ -101,7 +101,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
 
               {/* 클립 파일 미업로드 시 빈 검은 화면 방지용 크림색 대기 화면 */}
               {(!hasLoadedVideo || videoFailed) && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#F5EFE0]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#F3ECDD]">
                   <img
                     src="/mascot/happy.webp"
                     alt=""
@@ -112,7 +112,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
                   <span className="font-display text-lg text-[#3A2A20]">
                     {slide.title}
                   </span>
-                  <span className="text-xs text-[#6B584B] tabular-nums">
+                  <span className="text-xs text-[#5B493E] tabular-nums">
                     /demo/{slide.clip}.mp4
                   </span>
                 </div>
@@ -141,7 +141,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
 
           <div className={dense ? 'space-y-3' : 'space-y-5'}>
             <div
-              className={`rounded-[14px] bg-[#F5EFE0] border-2 border-[#3A2A20]/25 space-y-1 ${
+              className={`rounded-[14px] bg-[#F3ECDD] border-2 border-[#3A2A20]/25 space-y-1 ${
                 dense ? 'px-5 py-3' : 'px-6 py-5'
               }`}
             >
@@ -149,7 +149,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
                 이런 문제에
               </p>
               <p
-                className={`text-[#6B584B] leading-snug ${
+                className={`text-[#5B493E] leading-snug ${
                   dense ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl lg:text-[1.75rem]'
                 }`}
               >
@@ -162,7 +162,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
                 dense ? 'px-5 py-4' : 'px-6 py-6'
               }`}
             >
-              <p className="font-display text-sm sm:text-base text-[#3D7D47]">
+              <p className="font-display text-sm sm:text-base text-[#5B493E]">
                 이렇게 풀었다
               </p>
               <p
@@ -193,7 +193,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
                   <span className="font-display text-lg text-[#3A2A20]">
                     {face.label}
                   </span>
-                  <span className="text-sm sm:text-base text-[#574539] tabular-nums">
+                  <span className="text-sm sm:text-base text-[#5B493E] tabular-nums">
                     {face.caption}
                   </span>
                 </li>

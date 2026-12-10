@@ -54,7 +54,7 @@ export const MOOD_STAGES: readonly MoodInfo[] = [
     shortButtonLabel: '오늘',
     quickDayValue: 0,
     imageSrc: '/mascot/happy.webp',
-    speechPlaceholder: '감자가 오늘도 성장 중!',
+    speechPlaceholder: '감자가 오늘도 성장 중',
     descriptionPlaceholder:
       '매일 들르면 감자가 환하게 웃어요. 하루 한 번 앱을 열면 물도 한 개 생겨요.',
     accentBg: '#F4F9EC',

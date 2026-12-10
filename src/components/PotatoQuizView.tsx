@@ -268,7 +268,7 @@ export function PotatoQuizView({
   const trackPos = `calc(6px + (100% - 12px) * ${trackRatio})`;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F2] text-[#3A2A20] flex flex-col">
+    <div className="min-h-screen bg-[#FAF6EC] text-[#3A2A20] flex flex-col">
       {/* 상단 고정 미니 헤더: 언제든 홈으로 돌아가기 */}
       <header className="sticky top-0 z-40 bg-[#FFFDF7]/94 backdrop-blur-md border-b-2 border-[#3A2A20]/15">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
@@ -281,7 +281,7 @@ export function PotatoQuizView({
             <span>홈으로 돌아가기</span>
           </button>
 
-          <span className="font-display text-base sm:text-lg text-[#3D7D47] truncate">
+          <span className="font-display text-base sm:text-lg text-[#3A2A20] truncate">
             감자 유형 테스트
           </span>
         </div>
@@ -301,7 +301,7 @@ export function PotatoQuizView({
               <h1 className="font-display text-4xl sm:text-5xl text-[#3A2A20] leading-tight">
                 나는 어떤 감자일까?
               </h1>
-              <p className="text-base sm:text-lg text-[#1F1712] leading-relaxed">
+              <p className="text-base sm:text-lg text-[#3A2A20] leading-relaxed">
                 춘천 캠퍼스 생활로 알아보는 나의 감자 유형 테스트
               </p>
             </div>
@@ -330,7 +330,7 @@ export function PotatoQuizView({
                       </div>
                       <span
                         className={`text-xs font-display transition-colors duration-300 whitespace-nowrap ${
-                          isSpotlit ? 'text-[#3D7D47]' : 'text-[#332720]'
+                          isSpotlit ? 'text-[#3D7D47]' : 'text-[#3A2A20]'
                         }`}
                       >
                         {profile.name.replace(' 감자', '')}
@@ -340,7 +340,7 @@ export function PotatoQuizView({
                 })}
               </div>
 
-              <p className="text-xs sm:text-sm text-[#332720]">
+              <p className="text-xs sm:text-sm text-[#3A2A20]">
                 차분 · 활발 · 탐구 · 창의 · 든든 중 나는 어떤 캠퍼스 감자일까요?
               </p>
             </div>
@@ -466,8 +466,8 @@ export function PotatoQuizView({
                         isFlashing
                           ? 'translate-y-0.5 bg-[#3D7D47] text-[#FFFDF7] border-[#3A2A20] shadow-[0_1px_0_#3A2A20]'
                           : wasPreviouslyPicked
-                            ? 'bg-[#EDF6E3] text-[#1F1712] border-[#3D7D47] shadow-[0_3px_0_#3D7D47]'
-                            : 'bg-[#FFFDF7] hover:bg-[#F1F6E8] active:translate-y-0.5 text-[#1F1712] border-[#3A2A20]/25 hover:border-[#3A2A20]'
+                            ? 'bg-[#EDF6E3] text-[#3A2A20] border-[#3D7D47] shadow-[0_3px_0_#3D7D47]'
+                            : 'bg-[#FFFDF7] hover:bg-[#F1F6E8] active:translate-y-0.5 text-[#3A2A20] border-[#3A2A20]/25 hover:border-[#3A2A20]'
                       }`}
                     >
                       <span
@@ -514,7 +514,7 @@ export function PotatoQuizView({
               <h2 className="font-display text-2xl sm:text-3xl text-[#3A2A20]">
                 춘천 감자밭에서 당신을 캐는 중...
               </h2>
-              <p className="text-sm sm:text-base text-[#332720]">
+              <p className="text-sm sm:text-base text-[#3A2A20]">
                 8가지 답변을 모아 딱 맞는 감자를 찾고 있어요
               </p>
             </div>
@@ -549,7 +549,7 @@ export function PotatoQuizView({
                 <h1 className="font-display text-3xl sm:text-4xl text-[#3A2A20] pt-0.5">
                   {currentResult.name}
                 </h1>
-                <p className="text-base sm:text-lg text-[#1F1712] leading-relaxed max-w-md mx-auto">
+                <p className="text-base sm:text-lg text-[#3A2A20] leading-relaxed max-w-md mx-auto">
                   {currentResult.oneLiner}
                 </p>
               </div>
@@ -563,7 +563,7 @@ export function PotatoQuizView({
                   {currentResult.traits.map((trait, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2.5 text-sm sm:text-base text-[#1F1712] leading-relaxed"
+                      className="flex items-start gap-2.5 text-sm sm:text-base text-[#3A2A20] leading-relaxed"
                     >
                       <span className="font-display text-[#3D7D47] shrink-0">
                         {CIRCLED_NUMBERS[idx]}
@@ -583,7 +583,7 @@ export function PotatoQuizView({
                   <div className="font-display text-xl sm:text-2xl text-[#3A2A20]">
                     {currentResult.partnerName}
                   </div>
-                  <p className="text-xs sm:text-sm text-[#332720]">
+                  <p className="text-xs sm:text-sm text-[#3A2A20]">
                     {partnerProfile.oneLiner}
                   </p>
                 </div>
@@ -601,7 +601,7 @@ export function PotatoQuizView({
 
               {/* 하단 액션 버튼 영역 */}
               <div className="pt-2 space-y-3">
-                <p className="text-center text-xs sm:text-sm text-[#332720] leading-relaxed">
+                <p className="text-center text-xs sm:text-sm text-[#3A2A20] leading-relaxed">
                   앱에서 테스트하면 내 감자가 유형 소품을 쓰고, 유형에 맞는 춘천
                   기회를 바로 추천해 줘요.
                 </p>
@@ -622,7 +622,7 @@ export function PotatoQuizView({
                   <button
                     type="button"
                     onClick={handleCopyResultLink}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#FFFDF7] hover:bg-[#F5EFE2] text-[#3A2A20] font-display text-base border-2 border-[#3A2A20]/40 hover:border-[#3A2A20] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#FFFDF7] hover:bg-[#F3ECDD] text-[#3A2A20] font-display text-base border-2 border-[#3A2A20]/40 hover:border-[#3A2A20] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
                   >
                     {copyToastVisible ? (
                       <>
@@ -643,7 +643,7 @@ export function PotatoQuizView({
                   <button
                     type="button"
                     onClick={() => setDexOpen(true)}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#FFFDF7] hover:bg-[#F5EFE2] text-[#3A2A20] font-display text-base border-2 border-[#3A2A20]/40 hover:border-[#3A2A20] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#FFFDF7] hover:bg-[#F3ECDD] text-[#3A2A20] font-display text-base border-2 border-[#3A2A20]/40 hover:border-[#3A2A20] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
                   >
                     <BookOpen className="w-4 h-4" aria-hidden="true" />
                     <span>5종 감자 도감 보기</span>
@@ -655,7 +655,7 @@ export function PotatoQuizView({
                   <button
                     type="button"
                     onClick={handleRestart}
-                    className="inline-flex items-center gap-1.5 py-1.5 px-1 text-[#574539] hover:text-[#3A2A20] font-display text-sm sm:text-base underline underline-offset-4 decoration-[#3A2A20]/25 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+                    className="inline-flex items-center gap-1.5 py-1.5 px-1 text-[#5B493E] hover:text-[#3A2A20] font-display text-sm sm:text-base underline underline-offset-4 decoration-[#3A2A20]/25 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
                   >
                     <RotateCcw className="w-4 h-4" aria-hidden="true" />
                     <span>다시 하기</span>
@@ -664,7 +664,7 @@ export function PotatoQuizView({
                   <button
                     type="button"
                     onClick={onGoHome}
-                    className="inline-flex items-center gap-1.5 py-1.5 px-1 text-[#574539] hover:text-[#3A2A20] font-display text-sm sm:text-base underline underline-offset-4 decoration-[#3A2A20]/25 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+                    className="inline-flex items-center gap-1.5 py-1.5 px-1 text-[#5B493E] hover:text-[#3A2A20] font-display text-sm sm:text-base underline underline-offset-4 decoration-[#3A2A20]/25 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
                   >
                     <Home className="w-4 h-4" aria-hidden="true" />
                     <span>홈페이지로 돌아가기</span>

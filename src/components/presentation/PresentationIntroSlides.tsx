@@ -31,7 +31,7 @@ export function StaySlide() {
       id="stay"
       data-slide-section="true"
       aria-label="① 오프닝"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] relative overflow-hidden flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#1F2D52] text-[#FFFDF7] border-t-2 border-[#3A2A20]/25"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] relative overflow-hidden flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#1F2D52] text-[#FFFDF7] border-t-2 border-[#3A2A20]/25"
     >
       {/* 반짝이 별 */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
@@ -125,15 +125,15 @@ export function RevolvingSlide() {
       id="revolving"
       data-slide-section="true"
       aria-label="② 춘천 회전문"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6">
-        <Reveal className="space-y-2 mb-8 sm:mb-10">
+        <Reveal className="space-y-2 mb-8 sm:mb-10 short:mb-5!">
           <p className="tape-label">
             ② 춘천 회전문
           </p>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
-            대학 때문에 춘천에 왔다가, 졸업하면 그대로 떠난다
+            춘천 내 대학에 입학한 후, 졸업 후 떠남
           </h2>
         </Reveal>
 
@@ -314,7 +314,7 @@ export function RevolvingSlide() {
                     <div className="flex items-baseline justify-between gap-2 text-base sm:text-lg font-display">
                       <span>
                         강원에 남음{' '}
-                        <span className="text-sm sm:text-base font-normal text-[#6B584B]">
+                        <span className="text-sm sm:text-base font-normal text-[#5B493E]">
                           (전국 최저 수준)
                         </span>
                       </span>
@@ -332,10 +332,10 @@ export function RevolvingSlide() {
                 </div>
 
                 <div className="pt-1 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                  <p className="text-sm sm:text-base text-[#1F1712]">
+                  <p className="text-sm sm:text-base text-[#3A2A20]">
                     도내 일반대 졸업 취업자 기준
                   </p>
-                  <p className="text-xs text-[#6B584B]">
+                  <p className="text-xs text-[#5B493E]">
                     2021년 졸업자, KEDI 분석, 강원일보 2024.1.17
                   </p>
                 </div>
@@ -349,10 +349,10 @@ export function RevolvingSlide() {
                   68.5%
                 </div>
                 <div className="space-y-1">
-                  <p className="font-display text-lg sm:text-xl text-[#1F1712]">
+                  <p className="font-display text-lg sm:text-xl text-[#3A2A20]">
                     강원도에 살고 싶지 않은 이유 1위는 일자리 부족
                   </p>
-                  <p className="text-xs text-[#6B584B]">
+                  <p className="text-xs text-[#5B493E]">
                     2025 강원 청년 실태조사
                   </p>
                 </div>
@@ -366,13 +366,13 @@ export function RevolvingSlide() {
                   <span className="font-display text-4xl sm:text-5xl text-[#3A2A20] tabular-nums shrink-0 marker">
                     43.6%
                   </span>
-                  <p className="font-display text-lg sm:text-xl text-[#1F1712]">
+                  <p className="font-display text-lg sm:text-xl text-[#3A2A20]">
                     강원 비정규직 비율 전국 1위
                   </p>
                 </div>
 
                 <div className="pt-2 border-t border-dashed border-[#3A2A20]/20 space-y-2">
-                  <p className="text-xs font-medium text-[#6B584B]">평균임금</p>
+                  <p className="text-xs font-medium text-[#5B493E]">평균임금</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <div className="flex justify-between text-sm font-display">
@@ -449,9 +449,9 @@ export function InterviewSlide() {
       id="interview"
       data-slide-section="true"
       aria-label="③-1 인터뷰"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#FFFDF7] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FFFDF7] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
         <Reveal className="space-y-2">
           <p className="tape-label">
             ③-1 인터뷰
@@ -459,7 +459,7 @@ export function InterviewSlide() {
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
             춘천이 싫어서 떠나는 사람은 없었다
           </h2>
-          <p className="text-lg sm:text-2xl text-[#574539]">
+          <p className="text-lg sm:text-2xl text-[#5B493E]">
             춘천 대학생 인터뷰 11명 (4학년 9명, 3학년 2명)
           </p>
         </Reveal>
@@ -534,7 +534,7 @@ export function InterviewSlide() {
                 <h3 className="font-display text-2xl sm:text-3xl text-[#1A4B73]">
                   있어도 안 보여서 못 남는다 (4명)
                 </h3>
-                <span className="font-display text-sm sm:text-base text-[#3D7D47]">
+                <span className="font-display text-sm sm:text-base text-[#5B493E]">
                   감자 키우기가 푸는 문제
                 </span>
               </div>
@@ -568,9 +568,9 @@ export function SurveySlide() {
       id="survey"
       data-slide-section="true"
       aria-label="③-2 설문"
-      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 bg-[#F5F7F0] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-3!">
         <Reveal className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <p className="tape-label">
@@ -580,7 +580,7 @@ export function SurveySlide() {
               설문 41명
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#574539]">
+          <p className="text-sm sm:text-base text-[#5B493E]">
             졸업 후 춘천에 남을 생각 · 평균 3.0/5
           </p>
         </Reveal>
@@ -590,7 +590,7 @@ export function SurveySlide() {
           <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6 space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm sm:text-base font-display">
               <span className="text-[#3D7D47]">그렇다 41%</span>
-              <span className="text-[#6B584B]">보통 17% (평균 3.0/5)</span>
+              <span className="text-[#5B493E]">보통 17% (평균 3.0/5)</span>
               <span className="text-[#C45C3B]">아니다 41%</span>
             </div>
             <div className="flex h-9 sm:h-10 w-full rounded-2xl overflow-hidden border-2 border-[#3A2A20] tabular-nums font-display text-sm sm:text-base">
@@ -626,7 +626,7 @@ export function SurveySlide() {
               <p className="font-display text-2xl sm:text-3xl lg:text-4xl leading-snug text-[#3A2A20]">
                 최근 6개월 동안 춘천·강원 공고를 한 번도 찾아본 적 없다
               </p>
-              <p className="text-base sm:text-lg text-[#6B584B]">
+              <p className="text-base sm:text-lg text-[#5B493E]">
                 (41명 중 30명)
               </p>
             </div>
@@ -667,7 +667,7 @@ export function SurveySlide() {
           </div>
 
           <div className="lg:col-span-5 rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6 flex flex-col justify-center gap-3">
-            <p className="text-sm font-medium text-[#6B584B]">안 찾은 이유 순위</p>
+            <p className="text-sm font-medium text-[#5B493E]">안 찾은 이유 순위</p>
             <ol className="space-y-2.5 font-display text-lg sm:text-xl text-[#3A2A20]">
               <li className="flex items-center gap-3">
                 <span className="w-8 h-8 rounded-xl bg-[#3D7D47] text-[#FFFDF7] border-2 border-[#3A2A20] flex items-center justify-center text-sm shrink-0">

@@ -53,7 +53,7 @@ export function PotatoEncyclopediaModal({
       >
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#3A2A20]/15">
           <div>
-            <p className="text-xs font-medium text-[#3D7D47]">
+            <p className="text-xs font-medium text-[#5B493E]">
               춘천 캠퍼스 감자 도감
             </p>
             <h2
@@ -68,7 +68,7 @@ export function PotatoEncyclopediaModal({
             type="button"
             onClick={onClose}
             aria-label="감자 도감 닫기"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-xl border-2 border-[#3A2A20]/25 bg-[#FAF8F2] hover:bg-[#EFE8D8] text-[#3A2A20] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl border-2 border-[#3A2A20]/25 bg-[#FAF6EC] hover:bg-[#EFE8D8] text-[#3A2A20] transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -85,7 +85,7 @@ export function PotatoEncyclopediaModal({
                 className={`rounded-2xl border-2 p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 ${
                   isMine
                     ? 'bg-[#F2F9EB] border-[#3D7D47]'
-                    : 'bg-[#FAF8F2] border-[#3A2A20]/18'
+                    : 'bg-[#FAF6EC] border-[#3A2A20]/18'
                 }`}
               >
                 <div
@@ -110,10 +110,10 @@ export function PotatoEncyclopediaModal({
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-[#1F1712] leading-snug">
+                  <p className="text-sm text-[#3A2A20] leading-snug">
                     {profile.oneLiner}
                   </p>
-                  <p className="text-xs text-[#332720]">
+                  <p className="text-xs text-[#3A2A20]">
                     환상의 팀플 파트너: {profile.partnerName}
                   </p>
                 </div>
