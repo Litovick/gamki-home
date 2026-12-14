@@ -144,7 +144,10 @@ export function IdeaSlide() {
                     구분
                   </th>
                   <th className="py-3 px-4 sm:px-6 text-[#5B493E] w-[36%]">
-                    링커리어·잡코리아
+                    링커리어·잡코리아{' '}
+                    <span className="text-sm sm:text-base whitespace-nowrap">
+                      (대외활동·채용 앱)
+                    </span>
                   </th>
                   <th className="py-3 px-4 sm:px-6 text-[#3A2A20] w-[42%]">
                     <span className="marker">감자 키우기</span>
@@ -177,7 +180,7 @@ export function IdeaSlide() {
         {/* 듀오링고에서 가져온 것 + 웃는 감자 */}
         <Reveal delayMs={120} className="space-y-3">
           <p className="font-display text-lg sm:text-xl text-[#3A2A20]">
-            듀오링고에서 가져온 것
+            듀오링고(외국어 학습 앱)에서 가져온 것
           </p>
 
           <div className="flex flex-col lg:flex-row items-stretch gap-3">
@@ -272,7 +275,10 @@ export function NextSlide() {
             <h3 className="font-display text-xl text-[#9BE09E]">다음 단계</h3>
             <ul className="rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 p-5 space-y-2.5 flex-1 flex flex-col justify-center font-display text-lg sm:text-xl text-[#FFFDF7]">
               <li>1. 기회 데이터 매주 새로 모으기</li>
-              <li>2. 비어 있는 직무를 C-HUB·대학일자리플러스센터에 전하기</li>
+              <li>
+                2. 비어 있는 직무를 C-HUB(춘천시 공고 플랫폼)·대학일자리플러스센터(학교
+                취업 지원 센터)에 전하기
+              </li>
               <li>3. 앱스토어 정식 출시</li>
             </ul>
           </Reveal>

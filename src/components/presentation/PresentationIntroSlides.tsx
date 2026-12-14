@@ -290,10 +290,10 @@ export function RevolvingSlide() {
           </Reveal>
 
           {/* 오른쪽: 숫자 카드 3장 */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-4 rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-5 py-4 sm:px-7 sm:py-5 notebook-lines">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-4 short:gap-2! rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-5 py-4 sm:px-7 sm:py-5 short:py-3! notebook-lines">
             {/* 카드 1: 수도권 취업 vs 강원에 남음 */}
             <Reveal delayMs={getRevealDelay(1)}>
-              <article className="pb-4 border-b-2 border-dashed border-[#3A2A20]/20 space-y-3">
+              <article className="pb-4 short:pb-2! border-b-2 border-dashed border-[#3A2A20]/20 space-y-3">
                 <div className="space-y-2.5">
                   <div>
                     <div className="flex items-baseline justify-between gap-2 text-base sm:text-lg font-display">
@@ -331,12 +331,12 @@ export function RevolvingSlide() {
                   </div>
                 </div>
 
-                <div className="pt-1 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <div className="pt-1 space-y-0.5">
                   <p className="text-sm sm:text-base text-[#3A2A20]">
                     도내 일반대 졸업 취업자 기준
                   </p>
                   <p className="text-xs text-[#5B493E]">
-                    2021년 졸업자, KEDI 분석, 강원일보 2024.1.17
+                    2021년 졸업자, KEDI(한국교육개발원) 분석, 강원일보 2024.1.17
                   </p>
                 </div>
               </article>
@@ -344,7 +344,7 @@ export function RevolvingSlide() {
 
             {/* 카드 2: 68.5% */}
             <Reveal delayMs={getRevealDelay(2)}>
-              <article className="pb-4 border-b-2 border-dashed border-[#3A2A20]/20 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+              <article className="pb-4 short:pb-2! border-b-2 border-dashed border-[#3A2A20]/20 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
                 <div className="font-display text-4xl sm:text-5xl text-[#3A2A20] tabular-nums shrink-0 marker">
                   68.5%
                 </div>
