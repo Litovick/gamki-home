@@ -51,9 +51,9 @@ export function IntroVideoSection() {
     >
       <div
         data-testid="intro-video-content"
-        className="w-full max-w-6xl mx-auto px-4 sm:px-6"
+        className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:flex lg:items-center lg:justify-center lg:gap-20"
       >
-        <Reveal className="max-w-2xl space-y-2.5 mb-6 sm:mb-7">
+        <Reveal className="max-w-2xl space-y-2.5 mb-6 sm:mb-7 lg:mb-0 lg:shrink-0">
           <p className="tape-label">
             ⑥ 감자 키우기
           </p>
@@ -62,14 +62,14 @@ export function IntroVideoSection() {
           </h2>
         </Reveal>
 
-        <Reveal delayMs={80}>
+        <Reveal delayMs={80} className="lg:shrink-0">
           <div
             data-testid="intro-video-card"
-            className="mx-auto lg:max-w-[calc((100vh-17rem)*16/9)] rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-3 sm:p-5 shadow-[0_3px_0_#3A2A20]"
+            className="mx-auto w-full max-w-[20rem] lg:w-[calc((100vh-10rem)*9/16)] lg:max-w-none rounded-[28px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-2.5 shadow-[0_3px_0_#3A2A20]"
           >
             <div
               data-testid="intro-video-player-frame"
-              className="relative aspect-video w-full overflow-hidden rounded-2xl border-2 border-[#3A2A20]/20 bg-[#FAF6EC]"
+              className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border-2 border-[#3A2A20]/20 bg-[#FAF6EC]"
             >
               <video
                 ref={videoRef}
