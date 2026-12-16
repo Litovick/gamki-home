@@ -34,6 +34,7 @@ export const PRESENTATION_NAV_ITEMS: readonly PresentationNavItem[] = [
   { id: 'survey', badge: '③-2', label: '설문', stage: '공감화' },
   { id: 'safari', badge: '③-3', label: '직접 찾아보기', stage: '공감화' },
   { id: 'persona', badge: '③-4', label: '하늘 (페르소나)', stage: '공감화' },
+  { id: 'empathy', badge: '③-5', label: '하늘의 공감 지도', stage: '공감화' },
   { id: 'pov', badge: '④', label: '문제 정의', stage: '정의' },
   { id: 'ideate', badge: '⑤-1', label: '아이디어 내기', stage: '발상' },
   { id: 'idea', badge: '⑤-2', label: '다른 앱과 비교', stage: '발상' },

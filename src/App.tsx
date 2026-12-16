@@ -19,6 +19,7 @@ import {
   PovSlide,
 } from './components/presentation/PresentationStrategySlides';
 import {
+  EmpathyMapSlide,
   IdeateSlide,
   PersonaSlide,
   SafariSlide,
@@ -226,6 +227,7 @@ export default function App() {
         {/* ③-3 직접 찾아보기 (#safari), ③-4 하늘 (#persona) */}
         <SafariSlide />
         <PersonaSlide />
+        <EmpathyMapSlide />
 
         {/* 5. ④ 문제 정의 (#pov) */}
         <PovSlide />
