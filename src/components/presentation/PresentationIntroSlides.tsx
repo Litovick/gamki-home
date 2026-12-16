@@ -1,5 +1,6 @@
 import { Reveal } from '../Reveal';
 import { getRevealDelay } from '../../utils/revealLogic';
+import StageTrail from './StageTrail';
 
 /** 오프닝 하늘에 흩어 둔 반짝이 별 (x%, y%, 크기px, 늦게 시작 s) */
 const OPENING_STARS = [
@@ -129,9 +130,12 @@ export function RevolvingSlide() {
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6">
         <Reveal className="space-y-2 mb-8 sm:mb-10 short:mb-5!">
-          <p className="tape-label">
-            ② 춘천 회전문
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <p className="tape-label">
+              ② 춘천 회전문
+            </p>
+            <StageTrail stage="공감화" detail="배경 조사" />
+          </div>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
             춘천 내 대학에 입학한 후, 졸업 후 떠남
           </h2>
@@ -453,9 +457,12 @@ export function InterviewSlide() {
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
         <Reveal className="space-y-2">
-          <p className="tape-label">
-            ③-1 인터뷰
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <p className="tape-label">
+              ③-1 인터뷰
+            </p>
+            <StageTrail stage="공감화" detail="사용자 조사" />
+          </div>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
             춘천이 싫어서 떠나는 사람은 없었다
           </h2>
@@ -573,9 +580,12 @@ export function SurveySlide() {
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-3!">
         <Reveal className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="tape-label">
-              ③-2 설문
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <p className="tape-label">
+                ③-2 설문
+              </p>
+              <StageTrail stage="공감화" detail="사용자 조사" />
+            </div>
             <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
               설문 41명
             </h2>

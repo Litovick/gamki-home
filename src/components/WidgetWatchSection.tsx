@@ -1,6 +1,7 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { Reveal } from './Reveal';
+import StageTrail from './presentation/StageTrail';
 
 const MOCKUP_ITEMS = [
   {
@@ -115,9 +116,12 @@ export function WidgetWatchSection() {
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="flex flex-wrap lg:flex-nowrap items-end justify-between gap-4 mb-5">
           <div className="min-w-0 lg:flex-1 space-y-2">
-            <p className="tape-label">
-              위젯 · 워치 연동
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <p className="tape-label">
+                위젯 · 워치 연동
+              </p>
+              <StageTrail stage="프로토타입" />
+            </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-[#3A2A20] leading-[1.15]">
               앱을 안 열어도 위젯과 워치에서 감자가 보여요.
             </h2>

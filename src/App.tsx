@@ -18,6 +18,11 @@ import {
   NextSlide,
   PovSlide,
 } from './components/presentation/PresentationStrategySlides';
+import {
+  IdeateSlide,
+  PersonaSlide,
+  SafariSlide,
+} from './components/presentation/PresentationResearchSlides';
 import { DemoSlidesRange } from './components/presentation/DemoSlides';
 import { applyCustomPotatoCursors } from './utils/customCursor';
 import { PotatoTypeId, buildQuizHash } from './utils/potatoQuizLogic';
@@ -218,10 +223,15 @@ export default function App() {
         {/* 4. ③-2 설문 (#survey) */}
         <SurveySlide />
 
+        {/* ③-3 직접 찾아보기 (#safari), ③-4 하늘 (#persona) */}
+        <SafariSlide />
+        <PersonaSlide />
+
         {/* 5. ④ 문제 정의 (#pov) */}
         <PovSlide />
 
-        {/* 6. ⑤ 아이디어 (#idea) */}
+        {/* 6. ⑤-1 아이디어 내기 (#ideate), ⑤-2 다른 앱과 비교 (#idea) */}
+        <IdeateSlide />
         <IdeaSlide />
 
         {/* 7. ⑥ 감자 키우기: 40초 소개 영상 → 시연 1~7번 → #widget-watch → 8~11번 */}

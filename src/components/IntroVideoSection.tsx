@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { Reveal } from './Reveal';
+import StageTrail from './presentation/StageTrail';
 
 export const INTRO_VIDEO_SRC = '/gamki%20video.mp4';
 
@@ -54,9 +55,12 @@ export function IntroVideoSection() {
         className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:flex lg:items-center lg:justify-center lg:gap-20"
       >
         <Reveal className="max-w-2xl space-y-2.5 mb-6 sm:mb-7 lg:mb-0 lg:shrink-0">
-          <p className="tape-label">
-            ⑥ 감자 키우기
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <p className="tape-label">
+              ⑥ 감자 키우기
+            </p>
+            <StageTrail stage="프로토타입" />
+          </div>
           <h2 className="font-display text-3xl sm:text-4xl text-[#3A2A20]">
             40초 소개 영상
           </h2>

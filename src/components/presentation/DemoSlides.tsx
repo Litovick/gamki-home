@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Reveal } from '../Reveal';
 import { DemoSlideItem } from '../../utils/presentationLogic';
+import StageTrail from './StageTrail';
 
 interface DemoSlideCardProps {
   slide: DemoSlideItem;
@@ -127,9 +128,12 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
           className={`lg:col-span-7 ${dense ? 'space-y-4 lg:space-y-5' : 'space-y-6 sm:space-y-8'}`}
         >
           <div className="space-y-2">
-            <p className="tape-label">
-              ⑥ 감자 키우기 시연 · {String(slide.number).padStart(2, '0')} / 11
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <p className="tape-label">
+                ⑥ 감자 키우기 시연 · {String(slide.number).padStart(2, '0')} / 11
+              </p>
+              <StageTrail stage="프로토타입" />
+            </div>
             <h2
               className={`font-display text-[#3A2A20] leading-[1.15] ${
                 dense ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-3xl sm:text-5xl lg:text-6xl'

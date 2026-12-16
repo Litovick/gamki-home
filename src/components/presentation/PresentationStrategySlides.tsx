@@ -5,6 +5,7 @@ import { Mascot } from '../Mascot';
 import { Reveal } from '../Reveal';
 import { APP_LIVE_URL } from '../../utils/potatoLogic';
 import { getRevealDelay } from '../../utils/revealLogic';
+import StageTrail from './StageTrail';
 
 const HMW_CARDS = [
   {
@@ -65,9 +66,12 @@ export function PovSlide() {
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
         <Reveal className="space-y-4">
-          <p className="tape-label">
-            ④ 문제 정의
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <p className="tape-label">
+              ④ 문제 정의
+            </p>
+            <StageTrail stage="정의" tone="dark" />
+          </div>
           <blockquote className="m-0 rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9 short:py-5!">
             <p className="font-display text-xl sm:text-3xl lg:text-[2.1rem] leading-[1.45]">
               &ldquo;춘천 대학생은 졸업 전에, 춘천에서 내 전공으로 일할 수 있는지
@@ -114,21 +118,24 @@ export function PovSlide() {
 }
 
 /**
- * ⑤ 아이디어 (#idea)
+ * ⑤-2 다른 앱과 비교 (#idea)
  */
 export function IdeaSlide() {
   return (
     <section
       id="idea"
       data-slide-section="true"
-      aria-label="⑤ 아이디어"
+      aria-label="⑤-2 다른 앱과 비교"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-5">
         <Reveal className="space-y-2">
-          <p className="tape-label">
-            ⑤ 아이디어
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <p className="tape-label">
+              ⑤-2 다른 앱과 비교
+            </p>
+            <StageTrail stage="발상" />
+          </div>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
             처음엔 춘천판 커리어 앱을 생각했다
           </h2>

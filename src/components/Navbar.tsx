@@ -116,7 +116,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
                   role="menu"
                   data-testid="presentation-dropdown-menu"
                   aria-label="발표 목차 바로가기"
-                  className="absolute right-0 lg:left-0 mt-2 w-64 rounded-2xl bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-2 z-50"
+                  className="absolute right-0 lg:left-0 mt-2 w-80 rounded-2xl bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-2 z-50"
                 >
                   {PRESENTATION_NAV_ITEMS.map((item) => (
                     <button
@@ -126,10 +126,15 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
                       onClick={() => handleJumpSection(item.id)}
                       className="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#3A2A20] hover:bg-[#F3ECDD] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
                     >
-                      <span className="font-display text-[#8A796D] w-7 shrink-0">
+                      <span className="font-display text-[#8A796D] w-9 shrink-0 whitespace-nowrap">
                         {item.badge}
                       </span>
                       <span className="font-display truncate">{item.label}</span>
+                      {item.stage && (
+                        <span className="ml-auto shrink-0 text-xs text-[#8A796D]">
+                          {item.stage}
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>

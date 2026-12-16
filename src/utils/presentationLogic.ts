@@ -1,7 +1,12 @@
+/** 수업(d.school 5 Elements)의 다섯 모드. 평가(Test)는 아직 못 해서 어느 장에도 표시하지 않음 */
+export const DESIGN_STAGES = ['공감화', '정의', '발상', '프로토타입', '평가'] as const;
+export type DesignStage = (typeof DESIGN_STAGES)[number];
+
 export interface PresentationNavItem {
   readonly id: string;
   readonly badge: string;
   readonly label: string;
+  readonly stage?: DesignStage;
 }
 
 export interface DemoSlideItem {
@@ -24,12 +29,15 @@ export interface DemoSlideFace {
 
 export const PRESENTATION_NAV_ITEMS: readonly PresentationNavItem[] = [
   { id: 'stay', badge: '①', label: '오프닝' },
-  { id: 'revolving', badge: '②', label: '춘천 회전문' },
-  { id: 'interview', badge: '③-1', label: '인터뷰' },
-  { id: 'survey', badge: '③-2', label: '설문' },
-  { id: 'pov', badge: '④', label: '문제 정의' },
-  { id: 'idea', badge: '⑤', label: '아이디어' },
-  { id: 'intro-video', badge: '⑥', label: '감자 키우기 (영상 · 시연)' },
+  { id: 'revolving', badge: '②', label: '춘천 회전문', stage: '공감화' },
+  { id: 'interview', badge: '③-1', label: '인터뷰', stage: '공감화' },
+  { id: 'survey', badge: '③-2', label: '설문', stage: '공감화' },
+  { id: 'safari', badge: '③-3', label: '직접 찾아보기', stage: '공감화' },
+  { id: 'persona', badge: '③-4', label: '하늘 (공감 지도)', stage: '공감화' },
+  { id: 'pov', badge: '④', label: '문제 정의', stage: '정의' },
+  { id: 'ideate', badge: '⑤-1', label: '아이디어 내기', stage: '발상' },
+  { id: 'idea', badge: '⑤-2', label: '다른 앱과 비교', stage: '발상' },
+  { id: 'intro-video', badge: '⑥', label: '감자 키우기 (영상 · 시연)', stage: '프로토타입' },
   { id: 'next', badge: '⑦', label: '한계 · 다음 단계 · 마무리' },
 ] as const;
 
