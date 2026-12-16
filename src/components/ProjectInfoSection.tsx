@@ -5,14 +5,14 @@ import { Reveal } from './Reveal';
 import { APP_LIVE_URL } from '../utils/potatoLogic';
 import { getRevealDelay } from '../utils/revealLogic';
 
-interface TeamMember {
+export interface TeamMember {
   readonly studentId: string;
   readonly major: string;
   readonly name: string;
   readonly isClass22?: boolean;
 }
 
-const TEAM_MEMBERS: readonly TeamMember[] = [
+export const TEAM_MEMBERS: readonly TeamMember[] = [
   { studentId: '20222594', major: '디지털미디어콘텐츠', name: '황도영', isClass22: true },
   { studentId: '20221043', major: '철학전공', name: '백승우', isClass22: true },
   { studentId: '20252517', major: '디지털미디어콘텐츠', name: '김서연' },

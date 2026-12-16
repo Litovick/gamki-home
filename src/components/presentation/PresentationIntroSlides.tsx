@@ -1,6 +1,7 @@
 import { Reveal } from '../Reveal';
 import { getRevealDelay } from '../../utils/revealLogic';
 import StageTrail from './StageTrail';
+import { TEAM_MEMBERS } from '../ProjectInfoSection';
 
 /** 오프닝 하늘에 흩어 둔 반짝이 별 (x%, y%, 크기px, 늦게 시작 s) */
 const OPENING_STARS = [
@@ -14,7 +15,7 @@ const OPENING_STARS = [
   [36, 84, 10, 2.3],
 ] as const;
 
-/** 아래에 줄 서서 인사하는 유형 감자 다섯 */
+/** 팀원 이름표 위에서 하나씩 인사하는 유형 감자 다섯 (팀원 순서대로) */
 const OPENING_FRIENDS = [
   ['calm', '차분한 감자'],
   ['cheerful', '활발한 감자'],
@@ -54,62 +55,86 @@ export function StaySlide() {
       </div>
 
       <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-        <Reveal className="space-y-2 sm:space-y-3">
-          <p className="tape-label">
-            ① 오프닝
-          </p>
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.1] text-[#FFFDF7] drop-shadow-[0_3px_0_rgba(20,28,52,0.45)]">
-            4조 시향하고가세요
-          </h2>
+        <Reveal>
+          <p className="tape-label">① 오프닝</p>
         </Reveal>
 
-        {/* 말풍선 + 통통 튀는 감자 */}
-        <Reveal delayMs={80} className="mt-5 sm:mt-6 flex flex-col items-center">
-          <div className="opening-bubble relative mb-1 rounded-full bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-5 py-1.5 font-display text-lg sm:text-xl">
-            안녕하세요!
-            <span
-              aria-hidden="true"
-              className="absolute left-1/2 -bottom-[9px] -translate-x-1/2 w-4 h-4 rotate-45 bg-[#FFFDF7] border-r-2 border-b-2 border-[#3A2A20]"
-            />
-          </div>
+        {/* 팀 주제: 인사하는 감자 + 앱 이름 */}
+        <Reveal
+          delayMs={60}
+          className="mt-4 sm:mt-5 flex flex-col lg:flex-row items-center justify-center gap-3 lg:gap-8"
+        >
           <div className="relative flex flex-col items-center">
+            <div className="opening-bubble relative mb-1 rounded-full bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-4 py-1 font-display text-base sm:text-lg">
+              안녕하세요!
+              <span
+                aria-hidden="true"
+                className="absolute left-1/2 -bottom-[9px] -translate-x-1/2 w-4 h-4 rotate-45 bg-[#FFFDF7] border-r-2 border-b-2 border-[#3A2A20]"
+              />
+            </div>
             <img
               src="/mascot/happy.webp"
               alt="인사하는 감자"
               draggable={false}
-              className="opening-hop w-32 h-32 sm:w-40 sm:h-40 object-contain select-none"
+              className="opening-hop w-24 h-24 sm:w-28 sm:h-28 lg:w-[clamp(7rem,15vh,10rem)] lg:h-[clamp(7rem,15vh,10rem)] object-contain select-none"
             />
             <span
               aria-hidden="true"
-              className="opening-hop-shadow -mt-2 w-20 sm:w-24 h-3 rounded-[50%] bg-[#0C1224]/45"
+              className="opening-hop-shadow -mt-2 w-16 sm:w-20 h-3 rounded-[50%] bg-[#0C1224]/45"
             />
+          </div>
+          <div className="flex flex-col items-center lg:items-start">
+            <h2 className="font-display text-5xl sm:text-7xl lg:text-[clamp(4.5rem,10vh,7.5rem)] leading-[1.05] text-[#FFFDF7] drop-shadow-[0_3px_0_rgba(20,28,52,0.45)]">
+              감자 키우기
+            </h2>
+            <p className="mt-2 text-lg sm:text-xl lg:text-[clamp(1.25rem,2.6vh,1.75rem)] text-[#FFFDF7]/85">
+              춘천 대학생 진로 기록 앱
+            </p>
           </div>
         </Reveal>
 
-        <Reveal delayMs={140} className="mt-4 sm:mt-5 flex flex-col items-center">
-          <span className="inline-block -rotate-2 rounded-2xl bg-[#F4C95D] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-5 py-1.5 font-display text-2xl sm:text-3xl">
-            감자 키우기
-          </span>
-          <p className="mt-3 text-base sm:text-lg text-[#FFFDF7]/80">
-            춘천 대학생 진로 기록 앱
+        {/* 팀 정보: 팀 번호 · 팀 이름 */}
+        <Reveal delayMs={120} className="mt-6 sm:mt-8 lg:mt-[clamp(1.5rem,4vh,3rem)]">
+          <p className="inline-flex items-center gap-3 -rotate-1 rounded-2xl bg-[#F4C95D] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-5 py-1.5 font-display text-2xl sm:text-3xl lg:text-[clamp(1.75rem,3.6vh,2.5rem)]">
+            <span>4조</span>
+            <span aria-hidden="true" className="w-px self-stretch bg-[#3A2A20]/30" />
+            <span>시향하고가세요</span>
           </p>
         </Reveal>
 
-        {/* 유형 감자 친구들이 줄 서서 같이 인사 */}
-        <Reveal delayMs={200} className="mt-5 sm:mt-6">
-          <ul className="flex items-end justify-center gap-3 sm:gap-5" aria-label="감자 친구들">
-            {OPENING_FRIENDS.map(([id, label], i) => (
-              <li key={id}>
-                <img
-                  src={`/${id}%20potato.png`}
-                  alt={label}
-                  loading="lazy"
-                  draggable={false}
-                  className="opening-wave w-11 h-11 sm:w-14 sm:h-14 object-contain select-none"
-                  style={{ animationDelay: `${i * 0.18}s` }}
-                />
-              </li>
-            ))}
+        {/* 팀원 이름표: 유형 감자가 하나씩 들고 인사 */}
+        <Reveal delayMs={180} className="mt-5 sm:mt-6 w-full">
+          <ul
+            aria-label="팀원"
+            className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 lg:gap-5 max-w-5xl mx-auto"
+          >
+            {TEAM_MEMBERS.map((member, i) => {
+              const [potatoId] = OPENING_FRIENDS[i % OPENING_FRIENDS.length];
+              return (
+                <li
+                  key={member.studentId}
+                  className={`flex flex-col items-center ${i === TEAM_MEMBERS.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
+                >
+                  <img
+                    src={`/${potatoId}%20potato.png`}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    draggable={false}
+                    className="opening-wave relative z-10 -mb-3 w-12 h-12 sm:w-14 sm:h-14 lg:w-[clamp(3.5rem,7vh,4.5rem)] lg:h-[clamp(3.5rem,7vh,4.5rem)] object-contain select-none"
+                    style={{ animationDelay: `${i * 0.18}s` }}
+                  />
+                  <div className="w-full max-w-[12rem] rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-3 pt-4 pb-2.5">
+                    <p className="font-display text-2xl sm:text-[1.7rem] lg:text-[clamp(1.75rem,3.4vh,2.4rem)] leading-tight">
+                      {member.name}
+                    </p>
+                    <p className="mt-1 text-xs sm:text-sm lg:text-[clamp(0.85rem,1.5vh,1.05rem)] text-[#5B493E] leading-snug">
+                      {member.major}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
       </div>
