@@ -152,7 +152,7 @@ export function PersonaSlide() {
       aria-label="③-4 하늘"
       className={`${SECTION_CLASS} bg-[#FAF6EC]`}
     >
-      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6 short:space-y-4!">
+      <div className="max-w-7xl 2xl:max-w-[min(92vw,118rem)] w-full mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6 short:space-y-4!">
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">③-4 하늘</p>
@@ -163,39 +163,39 @@ export function PersonaSlide() {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:h-[calc(100vh-16.25rem)] lg:max-h-[56rem]">
           {/* 큰 얼굴 그림 */}
           <Reveal delayMs={60} className="lg:col-span-5 flex">
             <figure className={`${CARD_CLASS} w-full overflow-hidden flex items-center justify-center bg-[#FBF5E9]`}>
               <img
                 src="/persona/haneul.jpg"
                 alt="하늘 얼굴 그림: 갈색 단발에 크림색 후드티, 목에 이어폰을 건 대학생"
-                className="w-full aspect-square lg:aspect-auto lg:h-full lg:max-h-[29rem] object-cover"
+                className="w-full aspect-square lg:aspect-auto lg:h-full object-cover object-top"
               />
             </figure>
           </Reveal>
 
           {/* 오른쪽 정보 */}
           <Reveal delayMs={110} className="lg:col-span-7 flex">
-            <div className={`${CARD_CLASS} w-full px-5 py-4 space-y-1`}>
+            <div className={`${CARD_CLASS} w-full px-5 py-4 lg:px-7 lg:py-5 flex flex-col gap-1`}>
               <p className="flex items-baseline gap-3">
-                <span className="font-display text-4xl text-[#3A2A20]">하늘</span>
-                <span className="text-lg text-[#5B493E]">21살</span>
+                <span className="font-display text-4xl lg:text-[clamp(2.25rem,4.6vh,3.5rem)] text-[#3A2A20]">하늘</span>
+                <span className="text-lg lg:text-[clamp(1.125rem,2.2vh,1.6rem)] text-[#5B493E]">21살</span>
               </p>
-              <dl className="text-base lg:text-lg">
+              <dl className="flex-1 flex flex-col justify-around text-base lg:text-[clamp(1.05rem,calc(1.4vh+0.45rem),1.5rem)]">
                 {[
                   ...HANEUL_BASICS.filter(([label]) => label !== '나이').map(([label, value]) => ({ label, value })),
                   ...HANEUL_DETAILS.map((row) => ({ label: row.title, value: row.items.join(' · ') })),
                 ].map(({ label, value }) => (
                   <div
                     key={label}
-                    className="grid grid-cols-1 sm:grid-cols-[9.5rem_1fr] gap-x-4 py-1 border-b border-dashed border-[#3A2A20]/20"
+                    className="grid grid-cols-1 sm:grid-cols-[8.6em_1fr] gap-x-4 py-1 border-b border-dashed border-[#3A2A20]/20"
                   >
                     <dt className="font-display text-[#8A796D] whitespace-nowrap">{label}</dt>
                     <dd className="text-[#3A2A20] leading-snug">{value}</dd>
                   </div>
                 ))}
-                <div className="grid grid-cols-1 sm:grid-cols-[9.5rem_1fr] gap-x-4 pt-1.5">
+                <div className="grid grid-cols-1 sm:grid-cols-[8.6em_1fr] gap-x-4 pt-1.5">
                   <dt className="font-display text-[#1E6296] whitespace-nowrap">바라는 것</dt>
                   <dd className="text-[#3A2A20] leading-snug">졸업 전에 춘천에서 내 전공으로 할 수 있는 걸 미리 알고 싶다</dd>
                 </div>
@@ -242,7 +242,7 @@ export function EmpathyMapSlide() {
       aria-label="③-5 공감 지도"
       className={`${SECTION_CLASS} bg-[#FFFDF7]`}
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6 short:space-y-4!">
+      <div className="max-w-6xl 2xl:max-w-[min(90vw,112rem)] w-full mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6 short:space-y-4!">
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">③-5 공감 지도</p>
@@ -252,17 +252,17 @@ export function EmpathyMapSlide() {
         </Reveal>
 
         <Reveal delayMs={60}>
-          <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-28">
+          <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-28 lg:gap-x-[clamp(7rem,17vh,12rem)] lg:min-h-[calc(100vh-23.75rem)]">
             {EMPATHY_CELLS.map((cell) => (
               <article
                 key={cell.title}
-                className="rounded-[14px] bg-[#FAF6EC] border-2 border-[#3A2A20]/45 p-4 sm:p-5 space-y-2"
+                className="rounded-[14px] bg-[#FAF6EC] border-2 border-[#3A2A20]/45 p-4 sm:p-5 lg:p-[clamp(1.25rem,2.6vh,2rem)] flex flex-col gap-2 lg:justify-center"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-display text-2xl text-[#3A2A20]">{cell.title}</h3>
-                  <span className="text-xs sm:text-sm text-[#8A796D]">{cell.hint}</span>
+                  <h3 className="font-display text-2xl lg:text-[clamp(1.5rem,3.8vh,2.7rem)] text-[#3A2A20]">{cell.title}</h3>
+                  <span className="text-xs sm:text-sm lg:text-[clamp(0.875rem,1.6vh,1.1rem)] text-[#8A796D]">{cell.hint}</span>
                 </div>
-                <ul className="space-y-1 text-base sm:text-lg text-[#4A3B31] leading-snug">
+                <ul className="space-y-1 lg:space-y-[0.4em] text-base sm:text-lg lg:text-[clamp(1.125rem,calc(2vh+0.35rem),1.9rem)] text-[#4A3B31] leading-snug">
                   {cell.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -273,17 +273,17 @@ export function EmpathyMapSlide() {
               src="/persona/haneul.jpg"
               alt=""
               aria-hidden="true"
-              className="hidden sm:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full border-2 border-[#3A2A20] object-cover shadow-[0_3px_0_#3A2A20]"
+              className="hidden sm:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 lg:w-[clamp(6rem,15vh,11rem)] lg:h-[clamp(6rem,15vh,11rem)] rounded-full border-2 border-[#3A2A20] object-cover shadow-[0_3px_0_#3A2A20]"
             />
           </div>
         </Reveal>
 
         <Reveal delayMs={110} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <p className="rounded-[12px] bg-[#F3ECDD] px-4 py-3 text-base sm:text-lg text-[#3A2A20]">
+          <p className="rounded-[12px] bg-[#F3ECDD] px-4 py-3 lg:py-[clamp(0.75rem,1.6vh,1.25rem)] text-base sm:text-lg lg:text-[clamp(1.125rem,calc(1.6vh+0.45rem),1.6rem)] text-[#3A2A20]">
             <span className="font-display text-[#A85316]">불편 </span>
             정보가 흩어져 있고, 내 직무 공고가 안 보이고, 물어볼 선배가 없다
           </p>
-          <p className="rounded-[12px] bg-[#EBF6FD] px-4 py-3 text-base sm:text-lg text-[#3A2A20]">
+          <p className="rounded-[12px] bg-[#EBF6FD] px-4 py-3 lg:py-[clamp(0.75rem,1.6vh,1.25rem)] text-base sm:text-lg lg:text-[clamp(1.125rem,calc(1.6vh+0.45rem),1.6rem)] text-[#3A2A20]">
             <span className="font-display text-[#1E6296]">바람 </span>
             졸업 전에 춘천에서 내 전공으로 할 수 있는 걸 미리 알고 싶다
           </p>
