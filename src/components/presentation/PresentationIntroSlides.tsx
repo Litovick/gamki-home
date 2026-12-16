@@ -499,15 +499,15 @@ export function InterviewSlide() {
                 </span>
               </div>
 
-              {/* 3명: 회색 (글자 없음) */}
+              {/* 3명: 회색 아직 정하지 못함 */}
               <div className="flex flex-col items-center gap-2.5">
                 <div className="flex items-center gap-2 sm:gap-3">
                   {[0, 1, 2].map((i) => (
                     <PersonIcon key={`gray-${i}`} color="#C4BCB4" />
                   ))}
                 </div>
-                <span aria-hidden="true" className="text-sm sm:text-base invisible">
-                  기타
+                <span className="font-display text-sm sm:text-base text-[#8A796D]">
+                  아직 정하지 못했다
                 </span>
               </div>
             </div>

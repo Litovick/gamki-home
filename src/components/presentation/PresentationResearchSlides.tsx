@@ -7,7 +7,7 @@ const SECTION_CLASS =
 const CARD_CLASS =
   'rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20]';
 
-/** 잡코리아 '춘천 마케팅' 검색 결과를 좁혀 가는 줄 (2026.12.16 검색) */
+/** 잡코리아 '춘천 마케팅' 검색 결과를 좁혀 가는 줄 (10.12~10.27에 팀 카톡으로 공유했던 검색을 12.16에 다시 확인) */
 const JOBKOREA_FUNNEL = [
   { label: '검색 결과', count: 22, note: '서울·고성 공고도 섞여 나옴' },
   { label: '근무지가 춘천', count: 16, note: '' },
@@ -35,7 +35,7 @@ export function SafariSlide() {
             학생이 되어 춘천 공고를 찾아봤다
           </h2>
           <p className="text-base sm:text-xl text-[#5B493E]">
-            미디어·마케팅 전공 학생처럼 검색 · 2026.12.16 기준
+            미디어·마케팅 전공 학생처럼 검색 · 10.12~10.27
           </p>
         </Reveal>
 
