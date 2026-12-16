@@ -144,7 +144,7 @@ export function PersonaSlide() {
             <StageTrail stage="공감화" detail="공감 지도·페르소나" />
           </div>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
-            안녕하세요, 한림대 2학년 하늘이에요
+            한림대에 다니는 2학년, 하늘
           </h2>
         </Reveal>
 
