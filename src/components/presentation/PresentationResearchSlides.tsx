@@ -111,7 +111,7 @@ const HANEUL_BASICS = [
   ['나이', '21살'],
   ['학교', '한림대학교 디지털미디어콘텐츠 전공 2학년'],
   ['사는 곳', '학교 앞 원룸 자취 (본가는 경기도)'],
-  ['취향', '인스타 릴스·브이로그 보기, 육림고개 카페 다니기, 필름카메라'],
+  ['취향', '릴스·브이로그 보기, 육림고개 카페, 필름카메라'],
 ] as const;
 
 const HANEUL_DETAILS = [
@@ -137,7 +137,7 @@ const HANEUL_DETAILS = [
   },
   {
     title: '불편한 점',
-    items: ['정보가 흩어져 있음', '내 직무 공고가 안 보임', '물어볼 선배가 없음'],
+    items: ['정보가 흩어짐', '내 직무 공고가 안 보임', '물어볼 선배 없음'],
   },
 ] as const;
 
@@ -152,7 +152,7 @@ export function PersonaSlide() {
       aria-label="③-4 하늘"
       className={`${SECTION_CLASS} bg-[#FAF6EC]`}
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6 short:space-y-4!">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6 short:space-y-4!">
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">③-4 하늘</p>
@@ -170,7 +170,7 @@ export function PersonaSlide() {
               <img
                 src="/persona/haneul.jpg"
                 alt="하늘 얼굴 그림: 갈색 단발에 크림색 후드티, 목에 이어폰을 건 대학생"
-                className="w-full aspect-square lg:aspect-auto lg:h-full lg:max-h-[26rem] object-cover"
+                className="w-full aspect-square lg:aspect-auto lg:h-full lg:max-h-[29rem] object-cover"
               />
             </figure>
           </Reveal>
@@ -179,23 +179,23 @@ export function PersonaSlide() {
           <Reveal delayMs={110} className="lg:col-span-7 flex">
             <div className={`${CARD_CLASS} w-full px-5 py-4 space-y-1`}>
               <p className="flex items-baseline gap-3">
-                <span className="font-display text-3xl text-[#3A2A20]">하늘</span>
-                <span className="text-base text-[#5B493E]">21살</span>
+                <span className="font-display text-4xl text-[#3A2A20]">하늘</span>
+                <span className="text-lg text-[#5B493E]">21살</span>
               </p>
-              <dl className="text-base lg:text-[17px]">
+              <dl className="text-base lg:text-lg">
                 {[
                   ...HANEUL_BASICS.filter(([label]) => label !== '나이').map(([label, value]) => ({ label, value })),
                   ...HANEUL_DETAILS.map((row) => ({ label: row.title, value: row.items.join(' · ') })),
                 ].map(({ label, value }) => (
                   <div
                     key={label}
-                    className="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-x-4 py-1.5 border-b border-dashed border-[#3A2A20]/20"
+                    className="grid grid-cols-1 sm:grid-cols-[9.5rem_1fr] gap-x-4 py-1 border-b border-dashed border-[#3A2A20]/20"
                   >
                     <dt className="font-display text-[#8A796D] whitespace-nowrap">{label}</dt>
                     <dd className="text-[#3A2A20] leading-snug">{value}</dd>
                   </div>
                 ))}
-                <div className="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-x-4 pt-1.5">
+                <div className="grid grid-cols-1 sm:grid-cols-[9.5rem_1fr] gap-x-4 pt-1.5">
                   <dt className="font-display text-[#1E6296] whitespace-nowrap">바라는 것</dt>
                   <dd className="text-[#3A2A20] leading-snug">졸업 전에 춘천에서 내 전공으로 할 수 있는 걸 미리 알고 싶다</dd>
                 </div>
