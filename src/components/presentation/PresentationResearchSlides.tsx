@@ -110,22 +110,18 @@ export function SafariSlide() {
 const EMPATHY_CELLS = [
   {
     title: '말한다',
-    source: '실제로 나온 말',
-    items: ['“아직 준비 단계라서” (설문 1위)', '“어디서 봐야 할지 몰라서” (설문 2위)', '“정보가 너무 파편화돼 있다” (인터뷰)'],
+    items: ['“아직 준비 단계라서요”', '“어디서 봐야 할지 모르겠어요”', '“정보가 여기저기 흩어져 있어요”'],
   },
   {
     title: '한다',
-    source: '실제로 한 일',
-    items: ['6개월 동안 춘천 공고 검색 0번 (설문 73%)', '정보는 학교 공지·인스타·선배에게서', '서포터즈·대외활동은 해 봤다'],
+    items: ['춘천 공고는 한 번도 안 찾아봤다', '정보는 학교 공지·인스타·선배에게서', '서포터즈 활동은 해 봤다'],
   },
   {
     title: '생각한다',
-    source: '팀의 추론',
     items: ['공고는 4학년 때 봐도 된다', '마케팅 일은 서울에 있겠지'],
   },
   {
     title: '느낀다',
-    source: '팀의 추론',
     items: ['춘천은 조용해서 편하다', '졸업이 다가오면 막막하다'],
   },
 ] as const;
@@ -148,7 +144,7 @@ export function PersonaSlide() {
             <StageTrail stage="공감화" detail="공감 지도·페르소나" />
           </div>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
-            조사한 학생들을 한 명으로 모으면, 하늘
+            안녕하세요, 한림대 2학년 하늘이에요
           </h2>
         </Reveal>
 
@@ -156,9 +152,16 @@ export function PersonaSlide() {
           {/* 페르소나 카드 */}
           <Reveal delayMs={60} className="lg:col-span-4 flex">
             <article className={`${CARD_CLASS} w-full p-5 sm:p-6 flex flex-col gap-4`}>
-              <div className="space-y-1">
-                <p className="font-display text-4xl text-[#3A2A20]">하늘</p>
-                <p className="text-base sm:text-lg text-[#5B493E]">한림대 2학년 · 미디어·마케팅 전공</p>
+              <div className="flex items-center gap-4">
+                <img
+                  src="/persona/haneul.jpg"
+                  alt="하늘 얼굴 그림: 후드티에 이어폰을 건 대학생"
+                  className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full border-2 border-[#3A2A20] object-cover"
+                />
+                <div className="space-y-1">
+                  <p className="font-display text-4xl text-[#3A2A20]">하늘</p>
+                  <p className="text-base sm:text-lg text-[#5B493E]">한림대 2학년 · 미디어·마케팅 전공</p>
+                </div>
               </div>
               <dl className="space-y-2.5 text-base sm:text-lg">
                 <div>
@@ -167,7 +170,7 @@ export function PersonaSlide() {
                 </div>
                 <div>
                   <dt className="text-sm text-[#8A796D]">춘천에 남을 생각</dt>
-                  <dd className="text-[#3A2A20]">반반 (설문 평균 3.0/5)</dd>
+                  <dd className="text-[#3A2A20]">반반, 아직 못 정함</dd>
                 </div>
                 <div>
                   <dt className="text-sm text-[#8A796D]">지금 상황</dt>
@@ -186,10 +189,7 @@ export function PersonaSlide() {
                   key={cell.title}
                   className="rounded-[12px] bg-[#FFFDF7] border-2 border-[#3A2A20]/45 p-4 space-y-2"
                 >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl text-[#3A2A20]">{cell.title}</h3>
-                    <span className="text-xs sm:text-sm text-[#8A796D]">{cell.source}</span>
-                  </div>
+                  <h3 className="font-display text-xl text-[#3A2A20]">{cell.title}</h3>
                   <ul className="space-y-1 text-sm sm:text-base text-[#4A3B31] leading-snug">
                     {cell.items.map((item) => (
                       <li key={item}>{item}</li>
