@@ -64,6 +64,9 @@ export function IntroVideoSection() {
           <h2 className="font-display text-3xl sm:text-4xl text-[#3A2A20]">
             40초 소개 영상
           </h2>
+          <p className="text-base sm:text-lg text-[#5B493E]">
+            워킹 프로토타입: 웹과 아이폰에서 실제로 돌아가는 앱으로 만들어 바로 써 보게 했다
+          </p>
         </Reveal>
 
         <Reveal delayMs={80} className="lg:shrink-0">

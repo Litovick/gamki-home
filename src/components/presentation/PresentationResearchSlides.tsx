@@ -320,6 +320,12 @@ const DROPPED_FEATURES = [
 /**
  * ⑤-1 아이디어 내기 (#ideate) — 발산과 수렴
  */
+const THREE_LENSES = [
+  ['Desirable', '사람들이 원하나', '인터뷰·설문에서 나온 불편: 정보가 흩어져 있고 내 직무 공고가 안 보인다'],
+  ['Feasible', '만들 수 있나', '웹과 아이폰에서 실제로 돌아간다. 기회는 게시판에서 모아 사람이 확인해 올린다'],
+  ['Viable', '계속 갈 수 있나', '돈을 받는 대신 대학일자리플러스센터·춘천시 C-HUB와 연결해 이어 간다'],
+] as const;
+
 export function IdeateSlide() {
   return (
     <section
@@ -387,6 +393,20 @@ export function IdeateSlide() {
               <li key={name} className="rounded-[12px] bg-[#F3ECDD] px-4 py-3 text-sm sm:text-base">
                 <span className="block font-display text-[#3A2A20]">{name}</span>
                 <span className="text-[#5B493E]">{reason}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delayMs={260} className="space-y-2">
+          <p className="font-display text-lg sm:text-xl text-[#3A2A20]">남길 때 본 세 가지 기준 (3 Lenses)</p>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {THREE_LENSES.map(([name, question, answer]) => (
+              <li key={name} className="rounded-[12px] border-2 border-dashed border-[#3A2A20]/30 px-4 py-3 text-sm sm:text-base">
+                <span className="block font-display text-[#3A2A20]">
+                  {name} <span className="font-sans text-[#8A796D]">· {question}</span>
+                </span>
+                <span className="text-[#5B493E]">{answer}</span>
               </li>
             ))}
           </ul>

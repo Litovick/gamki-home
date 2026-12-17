@@ -348,31 +348,38 @@ export function NextSlide() {
 const TEST_FIXED = [
   {
     heard: '온보딩을 봐도 조금 헷갈린다. 더 구체적으로 설명해 달라',
+    back: '프로토타입',
     fix: '온보딩을 그림 5장으로 다시 짜고, 탭마다 처음 열 때 자세한 안내 3단계 (물·햇빛·거름, 기운이 줄어드는 이유)',
   },
   {
     heard: '로그인할 때 관심 직무가 여러 개 있었으면 좋겠다',
     note: '묻지 않았는데 나온 말',
+    back: '발상',
     fix: '모든 계열의 관심 직무를 3~4개로 늘림 (모두 40개, 직무마다 학년별 할 일·기회 연결)',
   },
   {
     heard: '기록이 메모처럼 한 줄이라 대충 쓰게 된다',
+    back: '발상',
     fix: '칸이 나뉜 기록 양식 11가지(공모전·서포터즈·인턴·상담 등), 칸마다 예시',
   },
   {
     heard: '활동을 많이 하면 기록을 여러 개 남기고 싶다',
+    back: '발상',
     fix: '할 일마다 "기록 추가", 로드맵 밖 활동은 "활동 추가하기"',
   },
   {
     heard: '기록장이 길어지고 화면이 깨진다',
+    back: '프로토타입',
     fix: '기록장은 한 화면 크기로 고정, 기록은 한 줄씩, 누르면 자세히 보기',
   },
   {
     heard: '모은 기록을 포트폴리오로 뽑고 싶다',
+    back: '발상',
     fix: 'PDF·워드 포트폴리오 저장 (표지 · 프로필 · 활동 표 · 활동별 상세)',
   },
   {
     heard: '버튼 말이 어색하다, 휴대폰에서 버튼이 작다',
+    back: '프로토타입',
     fix: '수정하기·삭제·추가 같은 익숙한 말로 통일, "활동 추가하기" 버튼 크게',
   },
 ] as const;
@@ -384,14 +391,17 @@ const TEST_PLAN = [
   { label: '좋았던 말', text: ['"감자 귀엽다"'] },
 ] as const;
 
-function FeedbackRow({ heard, fix, done, note }: { heard: string; fix: string; done: boolean; note?: string }) {
+function FeedbackRow({ heard, fix, done, note, back }: { heard: string; fix: string; done: boolean; note?: string; back?: string }) {
   return (
-    <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-x-4 gap-y-1 items-center py-3 lg:py-2.5 border-t border-dashed border-[#3A2A20]/20 first:border-t-0">
+    <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_4.75rem_minmax(0,1.2fr)] gap-x-3 gap-y-1 items-center py-3 lg:py-2 border-t border-dashed border-[#3A2A20]/20 first:border-t-0">
       <p className="text-base sm:text-lg leading-snug text-[#5B493E]">
         {heard}
         {note && <span className="block text-sm text-[#8A7565]">{note}</span>}
       </p>
       <ArrowRight aria-hidden="true" className={`hidden sm:block w-5 h-5 ${done ? 'text-[#3D7D47]' : 'text-[#B8893A]'}`} />
+      <span className="justify-self-start sm:justify-self-center whitespace-nowrap rounded-full border border-[#3D7D47]/50 px-2 py-px text-xs text-[#3D7D47]">
+        {back ? `${back}으로` : ''}
+      </span>
       <p className="font-display text-base sm:text-lg leading-snug text-[#3A2A20]">{fix}</p>
     </li>
   );
@@ -434,7 +444,10 @@ export function TestSlide() {
         <Reveal delayMs={40}>
           <article className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-5 py-4 sm:px-7 sm:py-5">
             <div className="flex items-center justify-between gap-3 pb-2">
-              <h3 className="font-display text-xl sm:text-2xl text-[#3A2A20]">들은 말 → 바로 바꾼 것</h3>
+              <h3 className="font-display text-xl sm:text-2xl text-[#3A2A20]">
+                들은 말 → 바로 바꾼 것
+                <span className="ml-3 font-sans text-sm text-[#8A7565]">초록 칸: 들은 말에 따라 되돌아간 단계</span>
+              </h3>
               <span className="rounded-full px-3 py-1 font-display text-sm bg-[#3D7D47] text-[#FFFDF7]">바꿨다</span>
             </div>
             <ul>
