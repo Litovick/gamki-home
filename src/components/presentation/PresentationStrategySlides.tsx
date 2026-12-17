@@ -347,11 +347,12 @@ export function NextSlide() {
 /** ⑦ 평가: 7명에게 앱을 써 보게 하고 들은 말 → 바꾼 것(12/17) */
 const TEST_FIXED = [
   {
-    heard: '설명이 이해가 안 되는 곳이 있다. 더 구체적으로 설명해 달라',
-    fix: '탭마다 처음 열 때 자세한 안내 3단계, 물·햇빛·거름 얻는 법과 기운이 줄어드는 이유까지 하나씩',
+    heard: '온보딩을 봐도 조금 헷갈린다. 더 구체적으로 설명해 달라',
+    fix: '온보딩을 그림 5장으로 다시 짜고, 탭마다 처음 열 때 자세한 안내 3단계 (물·햇빛·거름, 기운이 줄어드는 이유)',
   },
   {
-    heard: '처음에 관심 직무를 고를 때 고를 직무가 적다',
+    heard: '로그인할 때 관심 직무가 여러 개 있었으면 좋겠다',
+    note: '묻지 않았는데 나온 말',
     fix: '모든 계열의 관심 직무를 3~4개로 늘림 (모두 40개, 직무마다 학년별 할 일·기회 연결)',
   },
   {
@@ -376,11 +377,20 @@ const TEST_FIXED = [
   },
 ] as const;
 
+const TEST_PLAN = [
+  { label: '누가', text: ['강원대 3학년 2명', '한림대 2학년 1명 외 4명'] },
+  { label: '어떻게', text: ['설명 없이 온보딩부터', '처음 쓰는 것처럼 직접 써 보게 함'] },
+  { label: '보고 싶었던 것', text: ['① 설명만 보고 헷갈리지 않나', '② 기록·포트폴리오를 쌓는 데 도움이 되나'] },
+  { label: '좋았던 말', text: ['"감자 귀엽다"'] },
+] as const;
 
-function FeedbackRow({ heard, fix, done }: { heard: string; fix: string; done: boolean }) {
+function FeedbackRow({ heard, fix, done, note }: { heard: string; fix: string; done: boolean; note?: string }) {
   return (
     <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-x-4 gap-y-1 items-center py-3 lg:py-2.5 border-t border-dashed border-[#3A2A20]/20 first:border-t-0">
-      <p className="text-base sm:text-lg leading-snug text-[#5B493E]">{heard}</p>
+      <p className="text-base sm:text-lg leading-snug text-[#5B493E]">
+        {heard}
+        {note && <span className="block text-sm text-[#8A7565]">{note}</span>}
+      </p>
       <ArrowRight aria-hidden="true" className={`hidden sm:block w-5 h-5 ${done ? 'text-[#3D7D47]' : 'text-[#B8893A]'}`} />
       <p className="font-display text-base sm:text-lg leading-snug text-[#3A2A20]">{fix}</p>
     </li>
@@ -395,7 +405,7 @@ export function TestSlide() {
       aria-label="⑦ 평가"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-4!">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 lg:space-y-4 short:space-y-3!">
         <Reveal className="space-y-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">⑦ 평가</p>
@@ -404,6 +414,21 @@ export function TestSlide() {
           <h2 className="font-display text-3xl sm:text-5xl lg:text-[3rem] leading-[1.15] text-[#3A2A20]">
             7명에게 앱을 맡겨 보고 들은 말
           </h2>
+        </Reveal>
+
+        <Reveal delayMs={20}>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[0.9fr_1fr_1.4fr_0.6fr] gap-3">
+            {TEST_PLAN.map((item) => (
+              <div key={item.label} className="rounded-[12px] border-2 border-dashed border-[#3A2A20]/30 px-4 py-2.5">
+                <dt className="text-sm text-[#8A7565]">{item.label}</dt>
+                <dd className="font-display text-base sm:text-lg leading-snug text-[#3A2A20]">
+                  {item.text.map((line) => (
+                    <span key={line} className="block">{line}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
 
         <Reveal delayMs={40}>
