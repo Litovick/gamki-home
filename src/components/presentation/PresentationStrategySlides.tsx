@@ -344,27 +344,50 @@ export function NextSlide() {
   );
 }
 
-/** ⑦ 평가: 약 7명에게 앱을 써 보게 하고 들은 말 → 바꾼 것 / 다음에 고칠 것 */
-const TEST_FEEDBACK = [
-  {
-    heard: '설명이 이해가 안 되는 곳이 있다. 더 구체적으로 설명해 달라',
-    status: '다음에 고칠 것',
-    done: false,
-    answer: '안내 문구를 쉬운 말로만 줄이지 않고, 예시를 붙여 무엇을 하면 되는지 구체적으로 다시 쓴다',
-  },
+/** ⑦ 평가: 약 7명에게 앱을 써 보게 하고 들은 말 → 바꾼 것(12/17) / 다음에 고칠 것 */
+const TEST_FIXED = [
   {
     heard: '기록이 메모처럼 한 줄이라 대충 쓰게 된다',
-    status: '바꿨다',
-    done: true,
-    answer: '기록 양식 11가지(공모전·서포터즈·인턴·상담 등)를 만들고 칸마다 예시를 넣었다. 모은 기록은 PDF·워드 포트폴리오로 저장된다',
+    fix: '칸이 나뉜 기록 양식 11가지(공모전·서포터즈·인턴·상담 등), 칸마다 예시',
+  },
+  {
+    heard: '활동을 많이 하면 기록을 여러 개 남기고 싶다',
+    fix: '할 일마다 "기록 추가", 로드맵 밖 활동은 "활동 추가하기"',
+  },
+  {
+    heard: '기록장이 길어지고 화면이 깨진다',
+    fix: '기록장은 한 화면 크기로 고정, 기록은 한 줄씩, 누르면 자세히 보기',
+  },
+  {
+    heard: '모은 기록을 포트폴리오로 뽑고 싶다',
+    fix: 'PDF·워드 포트폴리오 저장 (표지 · 프로필 · 활동 표 · 활동별 상세)',
+  },
+  {
+    heard: '버튼 말이 어색하다, 휴대폰에서 버튼이 작다',
+    fix: '수정하기·삭제·추가 같은 익숙한 말로 통일, "활동 추가하기" 버튼 크게',
+  },
+] as const;
+
+const TEST_NEXT = [
+  {
+    heard: '설명이 이해가 안 되는 곳이 있다. 더 구체적으로 설명해 달라',
+    fix: '안내 문구에 예시를 붙여 무엇을 하면 되는지 구체적으로 다시 쓰기',
   },
   {
     heard: '처음에 관심 직무를 고를 때 고를 직무가 적다',
-    status: '다음에 고칠 것',
-    done: false,
-    answer: '지금은 계열마다 직무가 3~4개(모두 40개)다. 직무를 더 늘리고, 목록에 없으면 직접 적을 수 있게 한다',
+    fix: '계열마다 3~4개(모두 40개)인 직무를 늘리고, 없으면 직접 적게 하기',
   },
 ] as const;
+
+function FeedbackRow({ heard, fix, done }: { heard: string; fix: string; done: boolean }) {
+  return (
+    <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-x-4 gap-y-1 items-center py-3 lg:py-2.5 border-t border-dashed border-[#3A2A20]/20 first:border-t-0">
+      <p className="text-base sm:text-lg leading-snug text-[#5B493E]">{heard}</p>
+      <ArrowRight aria-hidden="true" className={`hidden sm:block w-5 h-5 ${done ? 'text-[#3D7D47]' : 'text-[#B8893A]'}`} />
+      <p className="font-display text-base sm:text-lg leading-snug text-[#3A2A20]">{fix}</p>
+    </li>
+  );
+}
 
 export function TestSlide() {
   return (
@@ -374,38 +397,44 @@ export function TestSlide() {
       aria-label="⑦ 평가"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-4!">
         <Reveal className="space-y-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">⑦ 평가</p>
             <StageTrail stage="평가" />
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.2rem] leading-[1.15] text-[#3A2A20]">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3rem] leading-[1.15] text-[#3A2A20]">
             약 7명에게 앱을 맡겨 보고 들은 말
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          {TEST_FEEDBACK.map((item, index) => (
-            <Reveal key={item.heard} delayMs={getRevealDelay(index)}>
-              <article className="h-full rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6 flex flex-col gap-4">
-                <p className="font-display text-xl sm:text-2xl leading-snug text-[#3A2A20]">
-                  &ldquo;{item.heard}&rdquo;
-                </p>
-                <div className="mt-auto border-t border-dashed border-[#3A2A20]/25 pt-4 space-y-2">
-                  <span
-                    className={`inline-block rounded-full px-3 py-1 font-display text-sm ${
-                      item.done ? 'bg-[#3D7D47] text-[#FFFDF7]' : 'bg-[#E8C284] text-[#3A2A20]'
-                    }`}
-                  >
-                    {item.status}
-                  </span>
-                  <p className="text-base sm:text-lg leading-snug text-[#5B493E]">{item.answer}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delayMs={40}>
+          <article className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-5 py-4 sm:px-7 sm:py-5">
+            <div className="flex items-center justify-between gap-3 pb-2">
+              <h3 className="font-display text-xl sm:text-2xl text-[#3A2A20]">들은 말 → 바로 바꾼 것</h3>
+              <span className="rounded-full px-3 py-1 font-display text-sm bg-[#3D7D47] text-[#FFFDF7]">바꿨다</span>
+            </div>
+            <ul>
+              {TEST_FIXED.map((item) => (
+                <FeedbackRow key={item.heard} {...item} done />
+              ))}
+            </ul>
+          </article>
+        </Reveal>
+
+        <Reveal delayMs={80}>
+          <article className="rounded-[14px] bg-[#FFFDF7]/70 border-2 border-dashed border-[#3A2A20]/45 px-5 py-4 sm:px-7 sm:py-5">
+            <div className="flex items-center justify-between gap-3 pb-2">
+              <h3 className="font-display text-xl sm:text-2xl text-[#3A2A20]">아직 못 바꾼 것</h3>
+              <span className="rounded-full px-3 py-1 font-display text-sm bg-[#E8C284] text-[#3A2A20]">다음에 고칠 것</span>
+            </div>
+            <ul>
+              {TEST_NEXT.map((item) => (
+                <FeedbackRow key={item.heard} {...item} done={false} />
+              ))}
+            </ul>
+          </article>
+        </Reveal>
       </div>
     </section>
   );
