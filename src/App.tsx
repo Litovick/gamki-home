@@ -16,6 +16,7 @@ import {
 import {
   IdeaSlide,
   NextSlide,
+  TestSlide,
   PovSlide,
 } from './components/presentation/PresentationStrategySlides';
 import {
@@ -245,7 +246,10 @@ export default function App() {
         <WidgetWatchSection />
         <DemoSlidesRange slides={DEMO_SLIDES_AFTER_WATCH} />
 
-        {/* 8. ⑦ 한계, 다음 단계, 마무리 (#next) */}
+        {/* 8. ⑦ 평가: 앱 테스트에서 들은 말 (#test) */}
+        <TestSlide />
+
+        {/* 9. ⑧ 한계, 다음 단계, 마무리 (#next) */}
         <NextSlide />
 
         {/* 10. 유형별 소품 감자 5종 */}

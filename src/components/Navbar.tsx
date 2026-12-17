@@ -92,7 +92,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
             aria-label="주요 메뉴"
             className="flex items-center gap-4 lg:gap-6 text-[16px] text-[#3A2A20]"
           >
-            {/* 발표 ①~⑦ 드롭다운 */}
+            {/* 발표 ①~⑧ 드롭다운 */}
             <div ref={dropdownRef} className="relative">
               <button
                 type="button"
@@ -197,7 +197,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
         >
           <div className="pb-2.5 mb-2.5 border-b border-dashed border-[#3A2A20]/18">
             <p className="px-3 pb-1.5 font-display text-xs text-[#5B493E]">
-              발표 목차 (①~⑦)
+              발표 목차 (①~⑧)
             </p>
             <div className="grid grid-cols-2 gap-1">
               {PRESENTATION_NAV_ITEMS.map((item) => (

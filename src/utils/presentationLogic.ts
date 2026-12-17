@@ -1,4 +1,4 @@
-/** 수업(d.school 5 Elements)의 다섯 모드. 평가(Test)는 아직 못 해서 어느 장에도 표시하지 않음 */
+/** 수업(d.school 5 Elements)의 다섯 모드. 평가(Test)는 ⑦ 평가 장(약 7명 앱 테스트)에 표시 */
 export const DESIGN_STAGES = ['공감화', '정의', '발상', '프로토타입', '평가'] as const;
 export type DesignStage = (typeof DESIGN_STAGES)[number];
 
@@ -39,16 +39,22 @@ export const PRESENTATION_NAV_ITEMS: readonly PresentationNavItem[] = [
   { id: 'ideate', badge: '⑤-1', label: '아이디어 내기', stage: '발상' },
   { id: 'idea', badge: '⑤-2', label: '다른 앱과 비교', stage: '발상' },
   { id: 'intro-video', badge: '⑥', label: '감자 키우기 (영상 · 시연)', stage: '프로토타입' },
-  { id: 'next', badge: '⑦', label: '한계 · 다음 단계 · 마무리' },
+  { id: 'test', badge: '⑦', label: '평가 (앱 테스트)', stage: '평가' },
+  { id: 'next', badge: '⑧', label: '한계 · 다음 단계 · 마무리' },
 ] as const;
 
 export const DEMO_SLIDES: readonly DemoSlideItem[] = [
   {
     number: 1,
     clip: '1-welcome',
-    title: '첫 화면',
+    title: '첫 화면 · 시작 설정',
     problem: '커리어 앱은 열기부터 부담스럽다',
-    solution: '감자가 먼저 인사하고, 누르면 하는 말이 바뀐다',
+    solution: '감자가 먼저 인사하고, 학교·학년·계열·관심 직무·이름만 고르면 바로 시작한다',
+    details: [
+      '처음 열면 앱 소개 다섯 장(로드맵, 기회, 감자가 챙겨 줌, 안 오면 화남)이 나와요',
+      '"나를 알려줘"에서 감자가 한 칸씩 물어보고, 이름을 알려 주면 이름을 불러 줘요',
+      '시작하면 홈 화면 둘러보기 안내가 이어져요',
+    ],
   },
   {
     number: 2,
@@ -76,11 +82,12 @@ export const DEMO_SLIDES: readonly DemoSlideItem[] = [
     title: '학년별 로드맵',
     problem: '뭘 해야 할지 몰라 미룬다',
     solution:
-      '학년마다 할 일 3개, 한 줄 기록이 감자 기록장에 쌓여 이력서 재료가 된다',
+      '학년마다 할 일 3개, 끝낸 일을 양식에 맞춰 기록하면 감자 기록장에 쌓여 포트폴리오가 된다',
     details: [
-      '12개 계열, 24개 직무 중에서 고른 직무에 맞춰 1학년부터 4학년까지 할 일이 정해져요',
-      '할 일은 학년마다 3개(내 직무 1개, 공통 2개)이고, 끝낸 만큼 길이 초록색으로 칠해져요',
-      '끝낸 일에 남긴 한 줄은 이력서 초안에 그대로 복사할 수 있어요',
+      '12개 계열, 40개 직무 중에서 고른 직무에 맞춰 1학년부터 4학년까지 할 일이 정해져요',
+      '기록 양식은 공모전·서포터즈·인턴·상담 등 11가지이고, 칸마다 무엇을 쓸지 예시가 있어요',
+      '할 일 하나에 기록을 여러 개 남기고, 로드맵 밖 활동도 "활동 추가하기"로 더할 수 있어요',
+      '모은 기록은 이력서 초안으로 복사하거나 PDF·워드 포트폴리오로 저장해요',
     ],
   },
   {
