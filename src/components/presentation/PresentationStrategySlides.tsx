@@ -344,8 +344,16 @@ export function NextSlide() {
   );
 }
 
-/** ⑦ 평가: 약 7명에게 앱을 써 보게 하고 들은 말 → 바꾼 것(12/17) / 다음에 고칠 것 */
+/** ⑦ 평가: 7명에게 앱을 써 보게 하고 들은 말 → 바꾼 것(12/17) */
 const TEST_FIXED = [
+  {
+    heard: '설명이 이해가 안 되는 곳이 있다. 더 구체적으로 설명해 달라',
+    fix: '탭마다 처음 열 때 자세한 안내 3단계, 물·햇빛·거름 얻는 법과 기운이 줄어드는 이유까지 하나씩',
+  },
+  {
+    heard: '처음에 관심 직무를 고를 때 고를 직무가 적다',
+    fix: '모든 계열의 관심 직무를 3~4개로 늘림 (모두 40개, 직무마다 학년별 할 일·기회 연결)',
+  },
   {
     heard: '기록이 메모처럼 한 줄이라 대충 쓰게 된다',
     fix: '칸이 나뉜 기록 양식 11가지(공모전·서포터즈·인턴·상담 등), 칸마다 예시',
@@ -368,16 +376,6 @@ const TEST_FIXED = [
   },
 ] as const;
 
-const TEST_NEXT = [
-  {
-    heard: '설명이 이해가 안 되는 곳이 있다. 더 구체적으로 설명해 달라',
-    fix: '안내 문구에 예시를 붙여 무엇을 하면 되는지 구체적으로 다시 쓰기',
-  },
-  {
-    heard: '처음에 관심 직무를 고를 때 고를 직무가 적다',
-    fix: '계열마다 3~4개(모두 40개)인 직무를 늘리고, 없으면 직접 적게 하기',
-  },
-] as const;
 
 function FeedbackRow({ heard, fix, done }: { heard: string; fix: string; done: boolean }) {
   return (
@@ -404,7 +402,7 @@ export function TestSlide() {
             <StageTrail stage="평가" />
           </div>
           <h2 className="font-display text-3xl sm:text-5xl lg:text-[3rem] leading-[1.15] text-[#3A2A20]">
-            약 7명에게 앱을 맡겨 보고 들은 말
+            7명에게 앱을 맡겨 보고 들은 말
           </h2>
         </Reveal>
 
@@ -422,19 +420,6 @@ export function TestSlide() {
           </article>
         </Reveal>
 
-        <Reveal delayMs={80}>
-          <article className="rounded-[14px] bg-[#FFFDF7]/70 border-2 border-dashed border-[#3A2A20]/45 px-5 py-4 sm:px-7 sm:py-5">
-            <div className="flex items-center justify-between gap-3 pb-2">
-              <h3 className="font-display text-xl sm:text-2xl text-[#3A2A20]">아직 못 바꾼 것</h3>
-              <span className="rounded-full px-3 py-1 font-display text-sm bg-[#E8C284] text-[#3A2A20]">다음에 고칠 것</span>
-            </div>
-            <ul>
-              {TEST_NEXT.map((item) => (
-                <FeedbackRow key={item.heard} {...item} done={false} />
-              ))}
-            </ul>
-          </article>
-        </Reveal>
       </div>
     </section>
   );

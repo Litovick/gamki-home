@@ -1,4 +1,4 @@
-/** 수업(d.school 5 Elements)의 다섯 모드. 평가(Test)는 ⑦ 평가 장(약 7명 앱 테스트)에 표시 */
+/** 수업(d.school 5 Elements)의 다섯 모드. 평가(Test)는 ⑦ 평가 장(7명 앱 테스트)에 표시 */
 export const DESIGN_STAGES = ['공감화', '정의', '발상', '프로토타입', '평가'] as const;
 export type DesignStage = (typeof DESIGN_STAGES)[number];
 
