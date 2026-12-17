@@ -79,6 +79,10 @@ export function PovSlide() {
               수도권&rsquo;으로 정해 버리기 때문이다.&rdquo;
             </p>
           </blockquote>
+          <p className="text-base sm:text-lg text-[#FFFDF7]/80 leading-snug">
+            청년이 춘천을 떠나는 건 학생·학교·춘천시·기업이 얽힌 난제(wicked problem)라 한 번에
+            풀 수 없다. 그래서 학생이 확인해 보기도 전에 정해 버리는 부분을 붙잡았다.
+          </p>
         </Reveal>
 
         <div className="space-y-3">
