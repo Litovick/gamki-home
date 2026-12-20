@@ -5,6 +5,7 @@ import { MALANG_HASH, parseAppRoute } from './utils/malangLogic';
 import { Navbar } from './components/Navbar';
 import { IntroVideoSection } from './components/IntroVideoSection';
 import { WidgetWatchSection } from './components/WidgetWatchSection';
+import { PortfolioSection } from './components/PortfolioSection';
 import { SiteFooter } from './components/ProjectInfoSection';
 import { useCurrentSection } from './hooks/useCurrentSection';
 import {
@@ -165,12 +166,14 @@ export default function App() {
         <IdeateSlide />
         <IdeaSlide />
 
-        {/* 7. ⑥ 감자 키우기: 40초 소개 영상 → 시연 1~7번 → #widget-watch → 8~11번 */}
+        {/* 7. ⑥ 감자 키우기: 40초 소개 영상 → 시연 1~4번 → #portfolio → 5~7번 → #widget-watch → 8~11번 */}
         <IntroVideoSection />
         <DemoSlidesRange
-          slides={DEMO_SLIDES_BEFORE_WATCH}
+          slides={DEMO_SLIDES_BEFORE_WATCH.slice(0, 4)}
           markFirstAsDemoAnchor
         />
+        <PortfolioSection />
+        <DemoSlidesRange slides={DEMO_SLIDES_BEFORE_WATCH.slice(4)} />
         <WidgetWatchSection />
         <DemoSlidesRange slides={DEMO_SLIDES_AFTER_WATCH} />
 
