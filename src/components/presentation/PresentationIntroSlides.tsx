@@ -518,7 +518,7 @@ export function InterviewSlide() {
                 </span>
               </div>
 
-              {/* 4명: 하늘색 안 보여서 못 남는다 */}
+              {/* 4명: 하늘색 어디서 찾을지 몰라서 못 남는다 */}
               <div className="flex flex-col items-center gap-2.5">
                 <div className="flex items-center gap-2 sm:gap-3">
                   {[0, 1, 2, 3].map((i) => (
@@ -526,7 +526,7 @@ export function InterviewSlide() {
                   ))}
                 </div>
                 <span className="font-display text-sm sm:text-base text-[#1E6296]">
-                  있어도 안 보여서 못 남는다
+                  어디서 찾을지 몰라서 못 남는다
                 </span>
               </div>
 
@@ -562,7 +562,7 @@ export function InterviewSlide() {
             </article>
           </Reveal>
 
-          {/* 오른쪽: 안 보여서 못 남는다 (진하게 강조) */}
+          {/* 오른쪽: 어디서 찾을지 몰라서 못 남는다 (진하게 강조) */}
           <Reveal delayMs={150} className="md:col-span-7 flex">
             <article
               data-testid="interview-highlight-card"
@@ -570,7 +570,7 @@ export function InterviewSlide() {
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-2xl sm:text-3xl text-[#1A4B73]">
-                  있어도 안 보여서 못 남는다 (4명)
+                  어디서 찾을지 몰라서 못 남는다 (4명)
                 </h3>
                 <span className="font-display text-sm sm:text-base text-[#5B493E]">
                   감자 키우기가 푸는 문제
