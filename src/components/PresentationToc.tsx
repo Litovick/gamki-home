@@ -1,6 +1,7 @@
 import {
   PRESENTATION_NAV_ITEMS,
   scrollToSectionById,
+  type DesignStage,
   type PresentationNavItem,
 } from '../utils/presentationLogic';
 
@@ -14,13 +15,26 @@ const GROUP_LABELS: Record<string, string> = {
   '⑤': '아이디어',
 };
 
+/** 5 Elements 영어 이름. 목차에서 단계가 바뀌는 곳 위에 붙인다 */
+const STAGE_EN: Record<DesignStage, string> = {
+  공감화: 'Empathize',
+  정의: 'Define',
+  발상: 'Ideate',
+  프로토타입: 'Prototype',
+  평가: 'Test',
+};
+
+type StageRow = { kind: 'stage'; stage: DesignStage | null };
 type GroupRow = { kind: 'group'; badge: string; label: string; first: PresentationNavItem; children: string[] };
-type TocRow = { kind: 'item'; item: PresentationNavItem; sub: boolean } | GroupRow;
+type TocRow = { kind: 'item'; item: PresentationNavItem; sub: boolean } | GroupRow | StageRow;
 
 function buildRows(): TocRow[] {
   const rows: TocRow[] = [];
   let group = null as GroupRow | null;
+  let stage: DesignStage | undefined;
   for (const item of PRESENTATION_NAV_ITEMS) {
+    if (item.stage !== stage && (item.stage || stage)) rows.push({ kind: 'stage', stage: item.stage ?? null });
+    stage = item.stage;
     const parent = item.badge.split('-')[0];
     const sub = item.badge.includes('-') && parent in GROUP_LABELS;
     if (!sub) {
@@ -49,6 +63,24 @@ export function PresentationToc({ current }: PresentationTocProps) {
       <p className="font-display text-sm text-[#8A796D] mb-3">목차</p>
       <ol className="border-l-2 border-[#3A2A20]/12">
         {ROWS.map((row) => {
+          if (row.kind === 'stage' && row.stage === null) {
+            return <li key="stage-end" aria-hidden="true" className="h-3" />;
+          }
+          if (row.kind === 'stage') {
+            if (!row.stage) return null;
+            const here = current?.stage === row.stage;
+            return (
+              <li key={`stage-${row.stage}`} className="pl-3.5 pt-3 pb-0.5 first:pt-0">
+                <span
+                  className={`inline-block rounded-md px-1.5 py-px font-display text-[11.5px] leading-tight transition-colors ${
+                    here ? 'bg-[#3D7D47] text-[#FFFDF7]' : 'bg-[#3D7D47]/10 text-[#3D7D47]'
+                  }`}
+                >
+                  {STAGE_EN[row.stage]} 단계
+                </span>
+              </li>
+            );
+          }
           if (row.kind === 'group') {
             const inGroup = !!current && row.children.includes(current.id);
             return (
