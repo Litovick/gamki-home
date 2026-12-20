@@ -6,15 +6,6 @@ import {
   type PresentationNavItem,
 } from '../utils/presentationLogic';
 
-const NAV_ITEMS = [
-  { id: 'intro', label: '소개' },
-  { id: 'stay', label: '문제' },
-  { id: 'idea', label: '아이디어' },
-  { id: 'intro-video', label: '시연' },
-  { id: 'next', label: '다음 단계' },
-  { id: 'project', label: '프로젝트 정보' },
-] as const;
-
 interface NavbarProps {
   onOpenQuiz: () => void;
   /** 지금 보고 있는 발표 장. 헤더 로고 옆에 고정 표시 */
@@ -104,7 +95,7 @@ export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
           )}
         </p>
 
-        {/* 우측 데스크톱 메뉴 + 발표 드롭다운 + 감자 유형 테스트 알약 버튼 */}
+        {/* 우측: 발표 드롭다운(좁은 화면) + 감자 유형 테스트 알약 버튼 */}
         <div className="hidden md:flex items-center gap-4 lg:gap-6">
           <nav
             aria-label="주요 메뉴"
@@ -159,19 +150,6 @@ export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
               )}
             </div>
 
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleJumpSection(item.id);
-                }}
-                className="whitespace-nowrap shrink-0 py-1.5 border-b-2 border-transparent hover:border-[#3D7D47] hover:text-[#3A2A20] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] rounded-sm"
-              >
-                {item.label}
-              </a>
-            ))}
           </nav>
 
           <button
@@ -213,7 +191,7 @@ export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
           aria-label="모바일 주요 메뉴"
           className="md:hidden border-t border-[#3A2A20]/10 bg-[#FFFDF7] px-4 py-3 shadow-md max-h-[80vh] overflow-y-auto"
         >
-          <div className="pb-2.5 mb-2.5 border-b border-dashed border-[#3A2A20]/18">
+          <div>
             <p className="px-3 pb-1.5 font-display text-xs text-[#5B493E]">
               발표 목차 (①~⑧)
             </p>
@@ -234,19 +212,6 @@ export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
             </div>
           </div>
 
-          <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  onClick={() => handleJumpSection(item.id)}
-                  className="w-full text-left block px-3 py-2.5 rounded-xl text-base text-[#3A2A20] hover:bg-[#F3ECDD] transition-colors cursor-pointer"
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
-          </ul>
         </nav>
       )}
     </header>

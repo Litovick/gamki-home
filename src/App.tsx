@@ -209,7 +209,7 @@ export default function App() {
       <Navbar onOpenQuiz={handleOpenQuiz} current={currentSection} />
       <PresentationToc current={currentSection} />
 
-      <main className="min-[1400px]:pl-56">
+      <main className="min-[1400px]:pl-60">
         {/* 0. 히어로 (#intro) */}
         <HeroSection
           savedPotatoType={savedPotatoType}

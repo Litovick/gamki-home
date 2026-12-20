@@ -53,49 +53,50 @@ function buildRows(): TocRow[] {
 
 const ROWS = buildRows();
 
-/** 넓은 화면(1400px~)에서 왼쪽에 고정되는 발표 목차. 지금 보는 장은 진하게 + 왼쪽 줄 */
+/** 넓은 화면(1400px~)에서 왼쪽에 고정되는 발표 목차. 단계별로 묶고, 지금 보는 장은 옅은 바탕으로 표시 */
 export function PresentationToc({ current }: PresentationTocProps) {
+  const jump = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    scrollToSectionById(id);
+  };
+  const base =
+    'flex items-baseline gap-2 rounded-lg px-2 leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]';
+
   return (
     <nav
       aria-label="발표 목차"
-      className="hidden min-[1400px]:flex flex-col fixed left-0 top-16 bottom-0 w-56 z-30 bg-[#FFFDF7] border-r-2 border-[#3A2A20]/15 px-5 pt-8 pb-6 overflow-y-auto"
+      className="hidden min-[1400px]:flex flex-col fixed left-0 top-16 bottom-0 w-60 z-30 bg-[#FFFDF7] border-r-2 border-[#3A2A20]/15 px-4 pt-7 pb-6 overflow-y-auto"
     >
-      <p className="font-display text-sm text-[#8A796D] mb-3">목차</p>
-      <ol className="border-l-2 border-[#3A2A20]/12">
+      <p className="px-2 font-display text-sm text-[#8A796D] mb-2">목차</p>
+      <ol className="flex flex-col gap-0.5">
         {ROWS.map((row) => {
-          if (row.kind === 'stage' && row.stage === null) {
-            return <li key="stage-end" aria-hidden="true" className="h-3" />;
-          }
           if (row.kind === 'stage') {
-            if (!row.stage) return null;
+            if (!row.stage) return <li key="stage-end" aria-hidden="true" className="h-3" />;
             const here = current?.stage === row.stage;
             return (
-              <li key={`stage-${row.stage}`} className="pl-3.5 pt-3 pb-0.5 first:pt-0">
-                <span
-                  className={`inline-block rounded-md px-1.5 py-px font-display text-[11.5px] leading-tight transition-colors ${
-                    here ? 'bg-[#3D7D47] text-[#FFFDF7]' : 'bg-[#3D7D47]/10 text-[#3D7D47]'
-                  }`}
-                >
-                  {STAGE_EN[row.stage]} 단계
-                </span>
+              <li
+                key={`stage-${row.stage}`}
+                className={`mt-3 mb-0.5 px-2 font-display text-xs transition-colors ${
+                  here ? 'text-[#3D7D47]' : 'text-[#3D7D47]/55'
+                }`}
+              >
+                {STAGE_EN[row.stage]} 단계
               </li>
             );
           }
+
           if (row.kind === 'group') {
             const inGroup = !!current && row.children.includes(current.id);
             return (
               <li key={`group-${row.badge}`}>
                 <a
                   href={`#${row.first.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSectionById(row.first.id);
-                  }}
-                  className={`-ml-0.5 flex items-baseline gap-2 border-l-2 border-transparent py-1.5 pl-3.5 text-[14.5px] leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] rounded-r-md ${
+                  onClick={jump(row.first.id)}
+                  className={`${base} py-1.5 text-[14.5px] ${
                     inGroup ? 'text-[#3A2A20] font-display' : 'text-[#8A796D] hover:text-[#3A2A20]'
                   }`}
                 >
-                  <span className="w-8 shrink-0 font-display text-xs tabular-nums">{row.badge}</span>
+                  <span className="w-6 shrink-0 font-display text-xs tabular-nums">{row.badge}</span>
                   <span>{row.label}</span>
                 </a>
               </li>
@@ -109,19 +110,14 @@ export function PresentationToc({ current }: PresentationTocProps) {
               <a
                 href={`#${item.id}`}
                 aria-current={on ? 'true' : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSectionById(item.id);
-                }}
-                className={`-ml-0.5 flex items-baseline gap-2 border-l-2 leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] rounded-r-md ${
-                  sub ? 'py-1 pl-8 text-[13.5px]' : 'py-1.5 pl-3.5 text-[14.5px]'
-                } ${
+                onClick={jump(item.id)}
+                className={`${base} ${sub ? 'ml-6 py-1 text-[13.5px]' : 'py-1.5 text-[14.5px]'} ${
                   on
-                    ? 'border-[#3A2A20] text-[#3A2A20] font-display'
-                    : 'border-transparent text-[#8A796D] hover:text-[#3A2A20]'
+                    ? 'bg-[#3A2A20]/[0.07] text-[#3A2A20] font-display'
+                    : 'text-[#8A796D] hover:text-[#3A2A20] hover:bg-[#3A2A20]/[0.03]'
                 }`}
               >
-                <span className={`shrink-0 font-display text-xs tabular-nums ${sub ? 'w-7' : 'w-8'}`}>
+                <span className={`shrink-0 font-display text-xs tabular-nums ${sub ? 'w-5' : 'w-6'}`}>
                   {sub ? `-${item.badge.split('-')[1]}` : item.badge}
                 </span>
                 <span>{item.label}</span>
