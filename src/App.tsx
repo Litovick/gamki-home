@@ -5,6 +5,8 @@ import { IntroVideoSection } from './components/IntroVideoSection';
 import { WidgetWatchSection } from './components/WidgetWatchSection';
 import { QuizPromoBanner } from './components/QuizPromoBanner';
 import { ProjectInfoSection } from './components/ProjectInfoSection';
+import { PresentationToc } from './components/PresentationToc';
+import { useCurrentSection } from './hooks/useCurrentSection';
 import { PotatoQuizView } from './components/PotatoQuizView';
 import { MalangPotatoView } from './components/MalangPotatoView';
 import {
@@ -59,6 +61,7 @@ export default function App() {
   );
 
   useEffect(() => applyCustomPotatoCursors(), []);
+  const currentSection = useCurrentSection();
 
   // 데스크톱 메인 발표 화면에서만 scroll-snap 활성화
   useEffect(() => {
@@ -203,9 +206,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FFFDF7] text-[#3A2A20]">
-      <Navbar onOpenQuiz={handleOpenQuiz} />
+      <Navbar onOpenQuiz={handleOpenQuiz} current={currentSection} />
+      <PresentationToc current={currentSection} />
 
-      <main>
+      <main className="min-[1400px]:pl-56">
         {/* 0. 히어로 (#intro) */}
         <HeroSection
           savedPotatoType={savedPotatoType}

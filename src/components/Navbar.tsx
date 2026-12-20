@@ -3,6 +3,7 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import {
   PRESENTATION_NAV_ITEMS,
   scrollToSectionById,
+  type PresentationNavItem,
 } from '../utils/presentationLogic';
 
 const NAV_ITEMS = [
@@ -16,9 +17,11 @@ const NAV_ITEMS = [
 
 interface NavbarProps {
   onOpenQuiz: () => void;
+  /** 지금 보고 있는 발표 장. 헤더 로고 옆에 고정 표시 */
+  current?: PresentationNavItem | null;
 }
 
-export function Navbar({ onOpenQuiz }: NavbarProps) {
+export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [presentationOpen, setPresentationOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -63,7 +66,7 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-[#FFFDF7]/92 backdrop-blur-md border-b-2 border-[#3A2A20]/15">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-5">
+      <div className="max-w-6xl min-[1400px]:max-w-none min-[1400px]:pl-6 min-[1400px]:pr-8 mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-5">
         {/* 좌측 로고 */}
         <a
           href="#intro"
@@ -86,14 +89,29 @@ export function Navbar({ onOpenQuiz }: NavbarProps) {
           </span>
         </a>
 
+        {/* 지금 보고 있는 장 */}
+        <p
+          aria-live="polite"
+          className={`mr-auto min-w-0 hidden lg:flex items-baseline gap-2 border-l-2 border-[#3A2A20]/15 pl-4 font-display text-lg text-[#3A2A20] transition-opacity duration-200 ${
+            current ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {current && (
+            <>
+              <span className="shrink-0 text-[#3D7D47]">{current.badge}</span>
+              <span className="truncate">{current.label}</span>
+            </>
+          )}
+        </p>
+
         {/* 우측 데스크톱 메뉴 + 발표 드롭다운 + 감자 유형 테스트 알약 버튼 */}
         <div className="hidden md:flex items-center gap-4 lg:gap-6">
           <nav
             aria-label="주요 메뉴"
             className="flex items-center gap-4 lg:gap-6 text-[16px] text-[#3A2A20]"
           >
-            {/* 발표 ①~⑧ 드롭다운 */}
-            <div ref={dropdownRef} className="relative">
+            {/* 발표 ①~⑧ 드롭다운: 왼쪽 목차가 나오는 1400px~에서는 숨김 */}
+            <div ref={dropdownRef} className="relative min-[1400px]:hidden">
               <button
                 type="button"
                 data-testid="presentation-dropdown-btn"

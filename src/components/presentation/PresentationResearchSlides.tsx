@@ -142,7 +142,7 @@ const HANEUL_DETAILS = [
 ] as const;
 
 /**
- * ③-4 하늘 (#persona) — 페르소나
+ * ③-4 하늘 (#persona) — 퍼소나
  */
 export function PersonaSlide() {
   return (
@@ -156,7 +156,7 @@ export function PersonaSlide() {
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">③-4 하늘</p>
-            <StageTrail stage="공감화" detail="페르소나" />
+            <StageTrail stage="공감화" detail="퍼소나" />
           </div>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
             한림대에 다니는 2학년, 하늘
