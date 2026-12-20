@@ -1,6 +1,8 @@
 import {
   PRESENTATION_NAV_ITEMS,
   scrollToSectionById,
+  STAGE_EASY,
+  STAGE_EN,
   type DesignStage,
   type PresentationNavItem,
 } from '../utils/presentationLogic';
@@ -13,15 +15,6 @@ interface PresentationTocProps {
 const GROUP_LABELS: Record<string, string> = {
   '③': '사용자 조사',
   '⑤': '아이디어',
-};
-
-/** 5 Elements 영어 이름. 목차에서 단계가 바뀌는 곳 위에 붙인다 */
-const STAGE_EN: Record<DesignStage, string> = {
-  공감화: 'Empathize',
-  정의: 'Define',
-  발상: 'Ideate',
-  프로토타입: 'Prototype',
-  평가: 'Test',
 };
 
 type StageRow = { kind: 'stage'; stage: DesignStage | null };
@@ -65,7 +58,7 @@ export function PresentationToc({ current }: PresentationTocProps) {
   return (
     <nav
       aria-label="발표 목차"
-      className="hidden min-[1400px]:flex flex-col fixed left-0 top-16 bottom-0 w-60 z-30 bg-[#FFFDF7] border-r-2 border-[#3A2A20]/15 px-4 pt-7 pb-6 overflow-y-auto"
+      className="hidden min-[1400px]:flex flex-col fixed left-0 top-16 bottom-0 w-60 z-30 bg-[#FFFDF7] border-r-2 border-[#3A2A20]/15 px-4 pt-5 pb-4 overflow-y-auto"
     >
       <p className="px-2 font-display text-sm text-[#8A796D] mb-2">목차</p>
       <ol className="flex flex-col gap-0.5">
@@ -81,6 +74,7 @@ export function PresentationToc({ current }: PresentationTocProps) {
                 }`}
               >
                 {STAGE_EN[row.stage]} 단계
+                <span className="block font-sans text-[11.5px] leading-tight">{STAGE_EASY[row.stage]}</span>
               </li>
             );
           }

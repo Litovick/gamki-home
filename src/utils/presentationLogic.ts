@@ -2,6 +2,22 @@
 export const DESIGN_STAGES = ['공감화', '정의', '발상', '프로토타입', '평가'] as const;
 export type DesignStage = (typeof DESIGN_STAGES)[number];
 
+/** 5 Elements 영어 이름과 쉬운 우리말 풀이 (목차·헤더에 "Empathize 단계 (사용자 이해하기)"로 표시) */
+export const STAGE_EN: Record<DesignStage, string> = {
+  공감화: 'Empathize',
+  정의: 'Define',
+  발상: 'Ideate',
+  프로토타입: 'Prototype',
+  평가: 'Test',
+};
+export const STAGE_EASY: Record<DesignStage, string> = {
+  공감화: '사용자 이해하기',
+  정의: '진짜 문제 찾기',
+  발상: '아이디어 내기',
+  프로토타입: '직접 만들어 보기',
+  평가: '써 보게 하고 듣기',
+};
+
 export interface PresentationNavItem {
   readonly id: string;
   readonly badge: string;

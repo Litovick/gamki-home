@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import {
   PRESENTATION_NAV_ITEMS,
+  STAGE_EASY,
+  STAGE_EN,
   scrollToSectionById,
   type PresentationNavItem,
 } from '../utils/presentationLogic';
@@ -87,12 +89,18 @@ export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
             current ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          {current && (
-            <>
-              <span className="shrink-0 text-[#3D7D47]">{current.badge}</span>
+          {/* 지금 장이 속한 단계(상위 목차). 단계가 없는 ①·⑧은 장 이름 */}
+          {current &&
+            (current.stage ? (
+              <>
+                <span className="shrink-0 text-[#3D7D47]">{STAGE_EN[current.stage]} 단계</span>
+                <span className="truncate font-sans text-base text-[#5B493E]">
+                  ({STAGE_EASY[current.stage]})
+                </span>
+              </>
+            ) : (
               <span className="truncate">{current.label}</span>
-            </>
-          )}
+            ))}
         </p>
 
         {/* 우측: 발표 드롭다운(좁은 화면) + 감자 유형 테스트 알약 버튼 */}
