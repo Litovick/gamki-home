@@ -1,4 +1,7 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { HeroSection } from './components/HeroSection';
+import { MalangPotatoView } from './components/MalangPotatoView';
+import { MALANG_HASH, parseAppRoute } from './utils/malangLogic';
 import { Navbar } from './components/Navbar';
 import { IntroVideoSection } from './components/IntroVideoSection';
 import { WidgetWatchSection } from './components/WidgetWatchSection';
@@ -32,7 +35,14 @@ import {
   resolveSlideKeyDirection,
 } from './utils/presentationLogic';
 
+/** 첫 화면 감자를 연달아 누르면 열리는 말랑 감자(#malang). 그 밖의 주소는 발표 화면 */
+function readIsMalang(): boolean {
+  if (typeof window === 'undefined') return false;
+  return parseAppRoute(window.location.hash, window.location.search).view === 'malang';
+}
+
 export default function App() {
+  const [malang, setMalang] = useState(readIsMalang);
 
   useEffect(() => applyCustomPotatoCursors(), []);
   const currentSection = useCurrentSection();
@@ -98,12 +108,41 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const sync = () => setMalang(readIsMalang());
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
+  }, []);
+
+  const handleOpenMalang = useCallback(() => {
+    window.history.pushState(null, '', `${window.location.pathname}${MALANG_HASH}`);
+    setMalang(true);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handleGoHome = useCallback(() => {
+    window.history.pushState(null, '', window.location.pathname);
+    setMalang(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  if (malang) {
+    return <MalangPotatoView onGoHome={handleGoHome} />;
+  }
+
   return (
     <div className="min-h-screen bg-[#FFFDF7] text-[#3A2A20]">
       <Navbar current={currentSection} />
       <PresentationToc current={currentSection} />
 
       <main className="min-[1400px]:pl-60">
+        {/* 0. 첫 화면 (#intro) */}
+        <HeroSection onOpenMalang={handleOpenMalang} />
+
         {/* 1. ① 오프닝 (#stay) */}
         <StaySlide />
 
