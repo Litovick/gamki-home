@@ -52,7 +52,7 @@ export function IntroVideoSection() {
     >
       <div
         data-testid="intro-video-content"
-        className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:flex lg:items-center lg:justify-center lg:gap-20"
+        className="w-full max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] mx-auto px-4 sm:px-6 lg:flex lg:items-center lg:justify-center lg:gap-20"
       >
         <Reveal className="max-w-2xl space-y-2.5 mb-6 sm:mb-7 lg:mb-0 lg:shrink-0">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">

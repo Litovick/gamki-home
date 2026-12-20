@@ -64,7 +64,7 @@ export function PovSlide() {
       aria-label="④ 문제 정의"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#1A2747] text-[#FFFDF7] border-t-2 border-[#3A2A20]/20"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
         <Reveal className="space-y-4">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">
@@ -143,7 +143,7 @@ export function IdeaSlide() {
       aria-label="⑤-2 다른 앱과 비교"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-5">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-5">
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">
@@ -264,7 +264,7 @@ export function NextSlide() {
       aria-label="⑧ 한계, 다음 단계, 마무리"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#1F2D52] text-[#FFFDF7] border-t-2 border-[#3A2A20]/25"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-3.5">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-7 sm:space-y-8 lg:space-y-3.5">
         <Reveal className="space-y-1.5">
           <p className="tape-label">
             ⑧ 한계 · 다음 단계 · 마무리
@@ -432,7 +432,7 @@ export function TestSlide() {
       aria-label="⑦ 평가"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 lg:space-y-3 short:space-y-3!">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-6 lg:space-y-3 short:space-y-3!">
         <Reveal className="space-y-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">⑦ 평가</p>

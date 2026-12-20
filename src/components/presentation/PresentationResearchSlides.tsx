@@ -25,7 +25,7 @@ export function SafariSlide() {
       aria-label="③-3 직접 찾아보기"
       className={`${SECTION_CLASS} bg-[#FFFDF7]`}
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8 short:space-y-4!">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8 short:space-y-4!">
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">③-3 직접 찾아보기</p>
@@ -334,7 +334,7 @@ export function IdeateSlide() {
       aria-label="⑤-1 아이디어 내기"
       className={`${SECTION_CLASS} bg-[#FFFDF7]`}
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-4!">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-4!">
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">⑤-1 아이디어 내기</p>

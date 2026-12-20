@@ -67,7 +67,7 @@ function DemoSlideCard({ slide, isFirstDemo = false }: DemoSlideCardProps) {
         isAltSurface ? 'bg-[#FAF6EC]' : 'bg-[#FFFDF7]'
       }`}
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* 왼쪽: 휴대폰 모양 틀 속 9:16 시연 클립 (데스크톱 화면 높이 70%) */}
         <Reveal className="lg:col-span-5 flex justify-center">
           <div className="relative rounded-[38px] bg-[#3A2A20] p-2.5 sm:p-3 border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20]">

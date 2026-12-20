@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { PresentationToc } from './PresentationToc';
 import {
   PRESENTATION_NAV_ITEMS,
   STAGE_EASY,
@@ -15,44 +16,14 @@ interface NavbarProps {
 
 export function Navbar({ current = null }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [presentationOpen, setPresentationOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (!presentationOpen) return;
-
-    const handlePointerDown = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setPresentationOpen(false);
-      }
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setPresentationOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [presentationOpen]);
-
   const handleJumpSection = (sectionId: string) => {
     setMenuOpen(false);
-    setPresentationOpen(false);
     scrollToSectionById(sectionId);
   };
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-[#FFFDF7]/92 backdrop-blur-md border-b-2 border-[#3A2A20]/15">
-      <div className="max-w-6xl min-[1400px]:max-w-none min-[1400px]:pl-6 min-[1400px]:pr-8 mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-5">
+      <div className="mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-5">
         {/* 좌측 로고 */}
         <a
           href="#intro"
@@ -75,6 +46,9 @@ export function Navbar({ current = null }: NavbarProps) {
           </span>
         </a>
 
+        {/* 접이식 발표 목차: 버튼에 지금 장 이름 */}
+        <PresentationToc current={current} />
+
         {/* 지금 보고 있는 장 */}
         <p
           aria-live="polite"
@@ -95,65 +69,6 @@ export function Navbar({ current = null }: NavbarProps) {
               <span className="truncate">{current.label}</span>
             ))}
         </p>
-
-        {/* 우측: 발표 드롭다운(좁은 화면) + 감자 유형 테스트 알약 버튼 */}
-        <div className="hidden md:flex items-center gap-4 lg:gap-6">
-          <nav
-            aria-label="주요 메뉴"
-            className="flex items-center gap-4 lg:gap-6 text-[16px] text-[#3A2A20]"
-          >
-            {/* 발표 ①~⑧ 드롭다운: 왼쪽 목차가 나오는 1400px~에서는 숨김 */}
-            <div ref={dropdownRef} className="relative min-[1400px]:hidden">
-              <button
-                type="button"
-                data-testid="presentation-dropdown-btn"
-                aria-expanded={presentationOpen}
-                aria-haspopup="menu"
-                onClick={() => setPresentationOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1.5 px-2.5 rounded-xl bg-[#E9F3DF] hover:bg-[#DCECCB] border-2 border-[#3A2A20]/25 hover:border-[#3A2A20] font-display text-[15.5px] text-[#3A2A20] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
-              >
-                <span>발표</span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`w-4 h-4 text-[#3D7D47] transition-transform duration-150 ${
-                    presentationOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {presentationOpen && (
-                <div
-                  role="menu"
-                  data-testid="presentation-dropdown-menu"
-                  aria-label="발표 목차 바로가기"
-                  className="absolute right-0 lg:left-0 mt-2 w-80 rounded-2xl bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-2 z-50"
-                >
-                  {PRESENTATION_NAV_ITEMS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="menuitem"
-                      onClick={() => handleJumpSection(item.id)}
-                      className="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#3A2A20] hover:bg-[#F3ECDD] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
-                    >
-                      <span className="font-display text-[#8A796D] w-9 shrink-0 whitespace-nowrap">
-                        {item.badge}
-                      </span>
-                      <span className="font-display truncate">{item.label}</span>
-                      {item.stage && (
-                        <span className="ml-auto shrink-0 text-xs text-[#8A796D]">
-                          {item.stage}
-                        </span>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-          </nav>
-
-        </div>
 
         {/* 모바일 우측: 짧은 알약 버튼 + 메뉴 버튼 */}
         <div className="md:hidden flex items-center gap-2 shrink-0">

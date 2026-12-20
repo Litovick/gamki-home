@@ -201,7 +201,7 @@ export function HeroSection({
       />
 
       {/* 히어로 콘텐츠 */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="relative z-10 max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* 좌측 소개 영역 */}
           <Reveal

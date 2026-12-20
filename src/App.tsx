@@ -6,7 +6,6 @@ import { Navbar } from './components/Navbar';
 import { IntroVideoSection } from './components/IntroVideoSection';
 import { WidgetWatchSection } from './components/WidgetWatchSection';
 import { SiteFooter } from './components/ProjectInfoSection';
-import { PresentationToc } from './components/PresentationToc';
 import { useCurrentSection } from './hooks/useCurrentSection';
 import {
   InterviewSlide,
@@ -137,9 +136,8 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FFFDF7] text-[#3A2A20]">
       <Navbar current={currentSection} />
-      <PresentationToc current={currentSection} />
 
-      <main className="min-[1400px]:pl-60">
+      <main>
         {/* 0. 첫 화면 (#intro) */}
         <HeroSection onOpenMalang={handleOpenMalang} />
 

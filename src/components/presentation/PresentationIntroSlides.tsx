@@ -45,7 +45,7 @@ export function StaySlide() {
         ))}
       </div>
 
-      <div className="relative max-w-6xl w-full mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
+      <div className="relative max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
         <Reveal>
           <p className="tape-label">① 오프닝</p>
         </Reveal>
@@ -159,7 +159,7 @@ export function RevolvingSlide() {
       aria-label="② 춘천 회전문"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6">
         <Reveal className="space-y-2 mb-8 sm:mb-10 short:mb-5!">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">
@@ -486,7 +486,7 @@ export function InterviewSlide() {
       aria-label="③-1 인터뷰"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FFFDF7] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10 short:space-y-5!">
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">
@@ -608,7 +608,7 @@ export function SurveySlide() {
       aria-label="③-2 설문"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-3!">
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-3!">
         <Reveal className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">

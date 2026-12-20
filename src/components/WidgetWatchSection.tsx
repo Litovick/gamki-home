@@ -113,7 +113,7 @@ export function WidgetWatchSection() {
       data-slide-section="true"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-6 bg-[#FAF6EC] border-t-2 border-[#3A2A20]/10"
     >
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] mx-auto px-4 sm:px-6">
         <Reveal className="flex flex-wrap lg:flex-nowrap items-end justify-between gap-4 mb-5">
           <div className="min-w-0 lg:flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
