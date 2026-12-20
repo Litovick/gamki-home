@@ -107,42 +107,50 @@ export function SafariSlide() {
   );
 }
 
-const HANEUL_BASICS = [
-  ['나이', '21살'],
-  ['학교', '한림대학교 디지털미디어콘텐츠 전공 2학년'],
-  ['사는 곳', '학교 앞 원룸 자취 (본가는 경기도)'],
-  ['취향', '릴스·브이로그 보기, 육림고개 카페, 필름카메라'],
+const HANEUL_TAGS = ['#디미콘2학년', '#마케팅지망', '#아직준비단계', '#육림고개카페'] as const;
+
+const HANEUL_INFO = [
+  { label: '학교', main: '한림대 2학년', sub: '디지털미디어콘텐츠 전공' },
+  { label: '사는 곳', main: '원룸 자취', sub: '학교 앞 · 본가는 경기도' },
+  { label: '관심 있는 일', main: '브랜드 마케팅', sub: 'SNS 콘텐츠 만들기' },
+  { label: '정보 얻는 곳', main: '학교 공지 · 에타', sub: '인스타 대외활동 계정' },
 ] as const;
 
-const HANEUL_DETAILS = [
-  {
-    title: '관심 있는 일',
-    items: ['브랜드 마케팅, SNS 콘텐츠 만들기'],
-  },
-  {
-    title: '해 본 것',
-    items: ['교내 홍보 서포터즈 한 번', '영상 편집 혼자 배우는 중'],
-  },
-  {
-    title: '정보 얻는 곳',
-    items: ['학교 공지, 에브리타임, 인스타 대외활동 계정, 아는 선배'],
-  },
-  {
-    title: '춘천 공고 찾아봤나',
-    items: ['한 번도 안 찾아봄', '“아직 준비 단계라서요”'],
-  },
-  {
-    title: '춘천에 남을 생각',
-    items: ['반반', '춘천은 좋지만 마케팅 일은 서울에 있을 듯'],
-  },
-  {
-    title: '불편한 점',
-    items: ['정보가 흩어짐', '내 직무 공고가 안 보임', '물어볼 선배 없음'],
-  },
+const HANEUL_PERSONALITY = [
+  '좋아하는 건 일단 해 본다 (영상 편집 독학)',
+  '정보는 릴스·브이로그·인스타로 접한다',
+  '큰 결정은 "아직 준비 단계"라며 미룬다',
+  '춘천은 조용해서 편하다고 느낀다',
 ] as const;
+
+/** 왼쪽 끝(0)~오른쪽 끝(100) 사이 하늘의 위치 */
+const HANEUL_BEHAVIOR = [
+  { left: '공고는 필요할 때 찾는다', right: '미리 꾸준히 찾아본다', at: 12 },
+  { left: '인스타·에타로 본다', right: '채용 사이트로 본다', at: 18 },
+  { left: '혼자 알아본다', right: '선배에게 묻는다', at: 22 },
+  { left: '서울을 먼저 떠올린다', right: '춘천을 먼저 찾아본다', at: 35 },
+  { left: '활동은 한 번 해 봤다', right: '활동을 꾸준히 한다', at: 30 },
+] as const;
+
+const HANEUL_PAINS = [
+  { title: '정보가 흩어져 있다', sub: '학교 공지, 에타, 인스타를 따로따로 봐야 한다' },
+  { title: '내 직무 공고가 안 보인다', sub: '춘천 마케팅 공고는 서울 공고와 경력직 사이에 묻혀 있다' },
+  { title: '물어볼 선배가 없다', sub: '2학년인 지금 뭘 먼저 해야 할지 혼자 정해야 한다' },
+] as const;
+
+const HANEUL_NEEDS = [
+  { title: '춘천 기회를 한곳에서', sub: '흩어진 공고를 내 학년·직무에 맞춰 모아 보고 싶다' },
+  { title: '학년마다 할 일', sub: '지금 학년에 무엇을 하면 되는지 알고 싶다' },
+  { title: '졸업 전에 미리 확인', sub: '춘천에서 내 전공으로 할 수 있는 걸 미리 알고 싶다' },
+] as const;
+
+const PILL_CLASS =
+  'inline-block rounded-full bg-[#3D7D47] px-3 py-0.5 font-display text-sm lg:text-[clamp(0.875rem,1.5vh,1.15rem)] text-[#FFFDF7]';
+const BODY_TEXT = 'text-[15px] lg:text-[clamp(1.05rem,calc(1.45vh+0.4rem),1.6rem)] leading-snug';
+const SUB_TEXT = 'text-[13px] lg:text-[clamp(0.9rem,calc(1.15vh+0.35rem),1.3rem)] leading-snug text-[#7A6A5E]';
 
 /**
- * ③-4 하늘 (#persona) — 퍼소나
+ * ③-4 하늘 (#persona) — 퍼소나. 한 줄 요약, 왼쪽 프로필, 오른쪽 성격·행동 패턴·이야기·불편·바람
  */
 export function PersonaSlide() {
   return (
@@ -152,54 +160,114 @@ export function PersonaSlide() {
       aria-label="③-4 하늘"
       className={`${SECTION_CLASS} bg-[#FAF6EC]`}
     >
-      <div className="max-w-7xl 2xl:max-w-[min(92vw,118rem)] w-full mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6 short:space-y-4!">
+      <div className="max-w-7xl 2xl:max-w-[min(92vw,118rem)] w-full mx-auto px-4 sm:px-6 space-y-4 lg:space-y-[clamp(0.75rem,2.2vh,1.75rem)]">
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">③-4 하늘</p>
             <StageTrail stage="공감화" detail="퍼소나" />
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
-            한림대에 다니는 2학년, 하늘
+          <h2 className="font-display text-2xl sm:text-4xl lg:text-[clamp(2rem,4.4vh,3.4rem)] text-[#3A2A20] leading-tight">
+            하늘은 춘천에 남을지 반반인데,{' '}
+            <span className="text-[#3D7D47]">춘천 공고는 한 번도 찾아본 적이 없어요</span>
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:h-[calc(100vh-16.25rem)] lg:max-h-[56rem]">
-          {/* 큰 얼굴 그림 */}
-          <Reveal delayMs={60} className="lg:col-span-5 flex">
-            <figure className={`${CARD_CLASS} w-full overflow-hidden flex items-center justify-center bg-[#FBF5E9]`}>
-              <img
-                src="/persona/haneul.jpg"
-                alt="하늘 얼굴 그림: 갈색 단발에 크림색 후드티, 목에 이어폰을 건 대학생"
-                className="w-full aspect-square lg:aspect-auto lg:h-full object-cover object-top"
-              />
-            </figure>
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3.3fr)_minmax(0,8.7fr)] gap-5 lg:gap-[clamp(1.25rem,3vw,3.5rem)]">
+          {/* 왼쪽: 프로필 */}
+          <Reveal delayMs={60} className="space-y-3 lg:space-y-[clamp(0.6rem,1.6vh,1.25rem)]">
+            <img
+              src="/persona/haneul.jpg"
+              alt="하늘 얼굴 그림: 갈색 단발에 크림색 후드티, 목에 이어폰을 건 대학생"
+              className={`${CARD_CLASS} w-40 sm:w-52 lg:w-full lg:max-h-[33vh] aspect-square object-cover object-top`}
+            />
+            <div>
+              <p className="flex items-baseline gap-2">
+                <span className="font-display text-4xl lg:text-[clamp(2rem,4.2vh,3.2rem)] text-[#3A2A20]">하늘</span>
+                <span className="text-base lg:text-[clamp(1rem,1.9vh,1.4rem)] text-[#5B493E]">21살</span>
+              </p>
+              <p className="mt-1 flex flex-wrap gap-x-2 font-display text-sm lg:text-[clamp(0.85rem,1.5vh,1.1rem)] text-[#3D7D47]">
+                {HANEUL_TAGS.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </p>
+            </div>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 lg:gap-y-[clamp(0.5rem,1.3vh,1rem)]">
+              {HANEUL_INFO.map((row) => (
+                <div key={row.label}>
+                  <dt className="font-display text-xs lg:text-[clamp(0.78rem,1.3vh,1rem)] text-[#3D7D47]">{row.label}</dt>
+                  <dd className="text-[15px] lg:text-[clamp(0.95rem,calc(1.25vh+0.35rem),1.45rem)] leading-snug text-[#3A2A20]">{row.main}</dd>
+                  <dd className={SUB_TEXT}>{row.sub}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="font-display text-lg lg:text-[clamp(1.05rem,2.1vh,1.6rem)] text-[#3A2A20] leading-snug">
+              “춘천은 좋은데, 어디서 봐야 할지 모르겠어요.”
+            </p>
           </Reveal>
 
-          {/* 오른쪽 정보 */}
-          <Reveal delayMs={110} className="lg:col-span-7 flex">
-            <div className={`${CARD_CLASS} w-full px-5 py-4 lg:px-7 lg:py-5 flex flex-col gap-1`}>
-              <p className="flex items-baseline gap-3">
-                <span className="font-display text-4xl lg:text-[clamp(2.25rem,4.6vh,3.5rem)] text-[#3A2A20]">하늘</span>
-                <span className="text-lg lg:text-[clamp(1.125rem,2.2vh,1.6rem)] text-[#5B493E]">21살</span>
+          {/* 오른쪽: 성격 · 행동 패턴 · 이야기 · 불편 · 바람 */}
+          <Reveal delayMs={110} className="space-y-4 lg:space-y-0 lg:flex lg:flex-col lg:justify-between lg:gap-[clamp(0.75rem,2vh,1.75rem)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-[clamp(1.25rem,2.5vw,3rem)]">
+              <div className="space-y-2">
+                <p className={PILL_CLASS}>성격</p>
+                <ul className={`${BODY_TEXT} space-y-1 lg:space-y-[0.35em] text-[#3A2A20] list-disc pl-5`}>
+                  {HANEUL_PERSONALITY.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="space-y-2">
+                <p className="flex items-baseline gap-3">
+                  <span className={PILL_CLASS}>행동 패턴</span>
+                  <span className="font-display text-base lg:text-[clamp(1rem,1.9vh,1.4rem)] text-[#3A2A20]">미루는 탐색형</span>
+                </p>
+                <ul className="space-y-1.5 lg:space-y-[clamp(0.3rem,0.9vh,0.75rem)]">
+                  {HANEUL_BEHAVIOR.map((row) => (
+                    <li
+                      key={row.left}
+                      className="grid grid-cols-[minmax(0,1fr)_minmax(4rem,0.8fr)_minmax(0,1fr)] items-center gap-2 text-[12px] lg:text-[clamp(0.85rem,calc(1.1vh+0.35rem),1.25rem)]"
+                    >
+                      <span className="text-right font-display text-[#3A2A20] leading-tight">{row.left}</span>
+                      <span className="relative h-2.5" aria-label={`하늘은 왼쪽에서 ${row.at}% 쯤`}>
+                        <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rounded bg-[#3A2A20]/15" />
+                        <span
+                          className="absolute top-1/2 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3D7D47] ring-2 ring-[#FAF6EC]"
+                          style={{ left: `${row.at}%` }}
+                        />
+                      </span>
+                      <span className="text-[#8A796D] leading-tight">{row.right}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <p className={PILL_CLASS}>하늘의 이야기</p>
+              <p className={`${BODY_TEXT} text-[#3A2A20]`}>
+                하늘은 2학년이 되면서 브랜드 마케팅 일을 해 보고 싶어졌다. 교내 홍보 서포터즈를 한 번 해 봤고 영상 편집도
+                혼자 배우고 있지만, 춘천 공고는 한 번도 찾아보지 않았다. 정보는 학교 공지, 에타, 인스타에 흩어져 있고 물어볼
+                선배도 없어서, &lsquo;마케팅 일은 서울에 있겠지&rsquo; 하고 공고 찾기를 4학년 때로 미룬다.
               </p>
-              <dl className="flex-1 flex flex-col justify-around text-base lg:text-[clamp(1.05rem,calc(1.4vh+0.45rem),1.5rem)]">
-                {[
-                  ...HANEUL_BASICS.filter(([label]) => label !== '나이').map(([label, value]) => ({ label, value })),
-                  ...HANEUL_DETAILS.map((row) => ({ label: row.title, value: row.items.join(' · ') })),
-                ].map(({ label, value }) => (
-                  <div
-                    key={label}
-                    className="grid grid-cols-1 sm:grid-cols-[8.6em_1fr] gap-x-4 py-1 border-b border-dashed border-[#3A2A20]/20"
-                  >
-                    <dt className="font-display text-[#8A796D] whitespace-nowrap">{label}</dt>
-                    <dd className="text-[#3A2A20] leading-snug">{value}</dd>
-                  </div>
-                ))}
-                <div className="grid grid-cols-1 sm:grid-cols-[8.6em_1fr] gap-x-4 pt-1.5">
-                  <dt className="font-display text-[#1E6296] whitespace-nowrap">바라는 것</dt>
-                  <dd className="text-[#3A2A20] leading-snug">졸업 전에 춘천에서 내 전공으로 할 수 있는 걸 미리 알고 싶다</dd>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-[clamp(1.25rem,2.5vw,3rem)]">
+              {[
+                { name: '불편한 점', rows: HANEUL_PAINS, color: 'bg-[#A85316]' },
+                { name: '바라는 것', rows: HANEUL_NEEDS, color: 'bg-[#1E6296]' },
+              ].map((block) => (
+                <div key={block.name} className="space-y-2">
+                  <p className={PILL_CLASS.replace('bg-[#3D7D47]', block.color)}>{block.name}</p>
+                  <ul className="space-y-2 lg:space-y-[clamp(0.4rem,1.2vh,0.9rem)]">
+                    {block.rows.map((row) => (
+                      <li key={row.title}>
+                        <p className={`${BODY_TEXT} font-display text-[#3A2A20]`}>{row.title}</p>
+                        <p className={SUB_TEXT}>{row.sub}</p>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </dl>
+              ))}
             </div>
           </Reveal>
         </div>
