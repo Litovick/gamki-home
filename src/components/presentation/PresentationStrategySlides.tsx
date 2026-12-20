@@ -72,7 +72,7 @@ export function PovSlide() {
             </p>
             <StageTrail stage="정의" tone="dark" />
           </div>
-          <blockquote className="m-0 rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9 lg:py-6 short:py-5!">
+          <blockquote className="rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9 lg:py-6 short:py-5!">
             <p className="font-display text-xl sm:text-3xl lg:text-[1.8rem] leading-[1.45]">
               &ldquo;졸업 후 진로를 고민하는 춘천 대학생은 졸업하기 전에 춘천에서 내 전공으로
               일할 수 있는지 직접 확인해 볼 수 있어야 한다. 왜냐하면 춘천이 싫어서가 아니라,
@@ -406,7 +406,7 @@ const TEST_PLAN = [
 
 function FeedbackRow({ heard, fix, done, note, back }: { heard: string; fix: string; done: boolean; note?: string; back?: string }) {
   return (
-    <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_4.75rem_minmax(0,1.2fr)] gap-x-3 gap-y-1 items-center py-3 lg:py-1.5 border-t border-dashed border-[#3A2A20]/20 first:border-t-0">
+    <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_7.25rem_minmax(0,1.2fr)] gap-x-3 gap-y-1 items-center py-3 lg:py-1.5 border-t border-dashed border-[#3A2A20]/20 first:border-t-0">
       <p className="text-base sm:text-lg leading-snug text-[#5B493E]">
         {heard}
         {note && <span className="block text-sm leading-tight text-[#8A7565]">{note}</span>}

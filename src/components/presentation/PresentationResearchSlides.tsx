@@ -172,7 +172,7 @@ export function PersonaSlide() {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3.3fr)_minmax(0,8.7fr)] gap-5 lg:gap-[clamp(1.25rem,3vw,3.5rem)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3.3fr)_minmax(0,8.7fr)] gap-5 lg:gap-[clamp(0.6rem,1.5vw,1.75rem)]">
           {/* 왼쪽: 프로필 */}
           <Reveal delayMs={60} className="space-y-3 lg:space-y-[clamp(0.6rem,1.6vh,1.25rem)]">
             <img
@@ -206,8 +206,8 @@ export function PersonaSlide() {
           </Reveal>
 
           {/* 오른쪽: 성격 · 행동 패턴 · 이야기 · 불편 · 바람 */}
-          <Reveal delayMs={110} className="space-y-4 lg:space-y-0 lg:flex lg:flex-col lg:justify-between lg:gap-[clamp(0.75rem,2vh,1.75rem)]">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-[clamp(1.25rem,2.5vw,3rem)]">
+          <Reveal delayMs={110} className="space-y-4 lg:space-y-0 lg:flex lg:flex-col lg:justify-between lg:gap-[clamp(0.4rem,1vh,0.9rem)] border-t border-[#3A2A20]/15 pt-5 lg:border-t-0 lg:pt-0 lg:border-l lg:pl-[clamp(0.6rem,1.5vw,1.75rem)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-0 [&>*:nth-child(2)]:border-t [&>*:nth-child(2)]:pt-4 md:[&>*:nth-child(2)]:border-t-0 md:[&>*:nth-child(2)]:pt-0 md:[&>*:nth-child(2)]:border-l [&>*:nth-child(2)]:border-[#3A2A20]/15 md:[&>*:nth-child(2)]:pl-[clamp(1rem,1.5vw,1.75rem)] md:[&>*:first-child]:pr-[clamp(1rem,1.5vw,1.75rem)]">
               <div className="space-y-2">
                 <p className={PILL_CLASS}>성격</p>
                 <ul className={`${BODY_TEXT} space-y-1 lg:space-y-[0.35em] text-[#3A2A20] list-disc pl-5`}>
@@ -225,7 +225,7 @@ export function PersonaSlide() {
                   {HANEUL_BEHAVIOR.map((row) => (
                     <li
                       key={row.left}
-                      className="grid grid-cols-[minmax(0,1fr)_minmax(4rem,0.8fr)_minmax(0,1fr)] items-center gap-2 text-[12px] lg:text-[clamp(0.85rem,calc(1.1vh+0.35rem),1.25rem)]"
+                      className="grid grid-cols-[minmax(0,1.3fr)_minmax(2.5rem,0.5fr)_minmax(0,1fr)] items-center gap-2 text-[12px] lg:text-[clamp(0.85rem,calc(1.1vh+0.35rem),1.25rem)]"
                     >
                       <span className="text-right font-display text-[#3A2A20] leading-tight">{row.left}</span>
                       <span className="relative h-2.5" aria-label={`하늘은 왼쪽에서 ${row.at}% 쯤`}>
@@ -242,7 +242,7 @@ export function PersonaSlide() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 border-y border-[#3A2A20]/15 py-4 lg:py-[clamp(0.4rem,1vh,0.9rem)]">
               <p className={PILL_CLASS}>하늘의 이야기</p>
               <p className={`${BODY_TEXT} text-[#3A2A20]`}>
                 하늘은 2학년이 되면서 브랜드 마케팅 일을 해 보고 싶어졌다. 교내 홍보 서포터즈를 한 번 해 봤고 영상 편집도
@@ -251,7 +251,7 @@ export function PersonaSlide() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-[clamp(1.25rem,2.5vw,3rem)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-0 [&>*:nth-child(2)]:border-t [&>*:nth-child(2)]:pt-4 md:[&>*:nth-child(2)]:border-t-0 md:[&>*:nth-child(2)]:pt-0 md:[&>*:nth-child(2)]:border-l [&>*:nth-child(2)]:border-[#3A2A20]/15 md:[&>*:nth-child(2)]:pl-[clamp(1rem,1.5vw,1.75rem)] md:[&>*:first-child]:pr-[clamp(1rem,1.5vw,1.75rem)]">
               {[
                 { name: '불편한 점', rows: HANEUL_PAINS, color: 'bg-[#A85316]' },
                 { name: '바라는 것', rows: HANEUL_NEEDS, color: 'bg-[#1E6296]' },
