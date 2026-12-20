@@ -1,7 +1,7 @@
 import { Reveal } from '../Reveal';
 import { getRevealDelay } from '../../utils/revealLogic';
 import StageTrail from './StageTrail';
-import { TEAM_MEMBERS } from '../ProjectInfoSection';
+import { SproutPotatoBadge, TEAM_MEMBERS } from '../ProjectInfoSection';
 
 /** 오프닝 하늘에 흩어 둔 반짝이 별 (x%, y%, 크기px, 늦게 시작 s) */
 const OPENING_STARS = [
@@ -13,15 +13,6 @@ const OPENING_STARS = [
   [92, 34, 9, 1.4],
   [64, 78, 8, 1.9],
   [36, 84, 10, 2.3],
-] as const;
-
-/** 팀원 이름표 위에서 하나씩 인사하는 유형 감자 다섯 (팀원 순서대로) */
-const OPENING_FRIENDS = [
-  ['calm', '차분한 감자'],
-  ['cheerful', '활발한 감자'],
-  ['searching', '탐구하는 감자'],
-  ['creative', '창의적인 감자'],
-  ['dependable', '든든한 감자'],
 ] as const;
 
 /**
@@ -109,21 +100,30 @@ export function StaySlide() {
             className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 lg:gap-5 max-w-5xl mx-auto"
           >
             {TEAM_MEMBERS.map((member, i) => {
-              const [potatoId] = OPENING_FRIENDS[i % OPENING_FRIENDS.length];
+              const iconSize =
+                'w-12 h-12 sm:w-14 sm:h-14 lg:w-[clamp(3.5rem,7vh,4.5rem)] lg:h-[clamp(3.5rem,7vh,4.5rem)]';
               return (
                 <li
                   key={member.studentId}
                   className={`flex flex-col items-center ${i === TEAM_MEMBERS.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
                 >
-                  <img
-                    src={`/${potatoId}%20potato.png`}
-                    alt=""
+                  {/* 22학번은 썩은 감자 픽셀 아트, 나머지는 새싹 감자 */}
+                  <span
                     aria-hidden="true"
-                    loading="lazy"
-                    draggable={false}
-                    className="opening-wave relative z-10 -mb-3 w-12 h-12 sm:w-14 sm:h-14 lg:w-[clamp(3.5rem,7vh,4.5rem)] lg:h-[clamp(3.5rem,7vh,4.5rem)] object-contain select-none"
+                    className={`opening-wave relative z-10 -mb-3 flex items-center justify-center ${iconSize}`}
                     style={{ animationDelay: `${i * 0.18}s` }}
-                  />
+                  >
+                    {member.isClass22 ? (
+                      <img
+                        src="/rotten_potato.png"
+                        alt=""
+                        draggable={false}
+                        className="w-full h-full object-contain select-none pixel-art"
+                      />
+                    ) : (
+                      <SproutPotatoBadge className="w-full h-full" />
+                    )}
+                  </span>
                   <div className="w-full max-w-[12rem] rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-3 pt-4 pb-2.5">
                     <p className="font-display text-2xl sm:text-[1.7rem] lg:text-[clamp(1.75rem,3.4vh,2.4rem)] leading-tight">
                       {member.name}

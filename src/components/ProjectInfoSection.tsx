@@ -20,7 +20,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
   { studentId: '20269110', major: '자율전공학부', name: '김서진' },
 ];
 
-function SproutPotatoBadge() {
+export function SproutPotatoBadge({ className = 'w-12 h-12 shrink-0' }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -28,7 +28,7 @@ function SproutPotatoBadge() {
       height="48"
       viewBox="0 0 100 100"
       aria-hidden="true"
-      className="w-12 h-12 shrink-0"
+      className={className}
     >
       <path
         d="M48 32 C66 32 82 48 84 65 C85 78 74 88 52 88 C30 88 17 83 17 67 C17 48 30 32 48 32 Z"
@@ -128,87 +128,14 @@ export function ProjectInfoSection() {
             </article>
           </Reveal>
 
-          {/* [2] 02 · 만든 사람들 / 팀원 소개 — 감자밭 이름표 5열 카드 */}
-          <div className="space-y-5">
-            <Reveal delayMs={getRevealDelay(0)}>
-              <div className="text-xs font-medium text-[#5B493E] mb-1">
-                02
-              </div>
-              <h3 className="font-display text-2xl sm:text-3xl text-[#3A2A20]">
-                팀원 소개
-              </h3>
-            </Reveal>
-
-            <ul
-              aria-label="팀원 이름표 목록"
-              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 items-stretch"
-            >
-              {TEAM_MEMBERS.map((member, index) => (
-                <li key={member.studentId} className="flex">
-                  <Reveal
-                    delayMs={getRevealDelay(index)}
-                    className="flex w-full h-full"
-                  >
-                    <article
-                      data-testid="team-member-card"
-                      className="w-full h-full rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-4 sm:p-5 shadow-[0_3px_0_#3A2A20] flex flex-col items-center text-center"
-                    >
-                      {/* 감자밭 이름표 상단 구멍 포인트 */}
-
-                      {/* 48x48 감자 아이콘 (22학번 팀원은 썩은 감자 픽셀 아트) */}
-                      <div className="mb-2.5 w-12 h-12 flex items-center justify-center shrink-0">
-                        {member.isClass22 ? (
-                          <img
-                            src="/rotten_potato.png"
-                            alt=""
-                            aria-hidden="true"
-                            draggable={false}
-                            className="w-12 h-12 object-contain shrink-0 select-none pixel-art"
-                          />
-                        ) : (
-                          <SproutPotatoBadge />
-                        )}
-                      </div>
-
-                      {/* 이름 */}
-                      <h4 className="font-display text-xl sm:text-2xl text-[#3A2A20] leading-tight">
-                        {member.name}
-                      </h4>
-
-                      {/* 전공명 (긴 전공명이어도 전체 카드 높이 동일 유지) */}
-                      <p className="mt-1.5 mb-3 text-xs sm:text-sm text-[#3A2A20] leading-snug flex-1 flex items-center justify-center">
-                        {member.major}
-                      </p>
-
-                      {/* 학번 */}
-                      <div className="mt-auto pt-2.5 w-full border-t border-dashed border-[#3A2A20]/18 text-xs text-[#5B493E] tabular-nums">
-                        {member.isClass22 ? (
-                          <>
-                            {member.studentId.slice(0, 2)}
-                            <span className="gungseo-22">
-                              {member.studentId.slice(2, 4)}
-                            </span>
-                            {member.studentId.slice(4)}
-                          </>
-                        ) : (
-                          member.studentId
-                        )}
-                      </div>
-                    </article>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* [3] 03 · 체험 연결 / 실제 앱 바로가기 — 중앙 콤팩트 카드 */}
+          {/* [2] 02 · 체험 연결 / 실제 앱 바로가기 — 중앙 콤팩트 카드 */}
           <Reveal delayMs={getRevealDelay(1)} className="flex justify-center">
             <article
               data-testid="compact-app-card"
               className="w-full max-w-[300px] rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] p-4 sm:p-5 shadow-[0_3px_0_#3A2A20] flex flex-col items-center text-center"
             >
               <div className="text-xs font-medium text-[#5B493E] mb-0.5">
-                03
+                02
               </div>
               <h3 className="font-display text-xl text-[#3A2A20] mb-3">
                 실제 앱 바로가기
