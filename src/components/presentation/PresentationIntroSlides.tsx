@@ -600,6 +600,19 @@ export function InterviewSlide() {
 /**
  * ③-2 설문 (#survey)
  */
+const SURVEY_CARD =
+  'rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6';
+const SURVEY_Q = 'inline-block rounded-full bg-[#3A2A20] px-2.5 py-0.5 mr-2 font-display text-xs sm:text-sm text-[#FFFDF7] align-middle';
+
+/** 찾기 어렵다고 답한 학생 수 (41명 중) */
+const SURVEY_HARD = [
+  { label: '정보가 흩어져 있어 찾기 어렵다', count: 25, color: 'bg-[#E8C284]', text: 'text-[#3A2A20]' },
+  { label: '내 직무에 맞는 춘천 공고를 찾기 어렵다', count: 26, color: 'bg-[#3D7D47]', text: 'text-[#3D7D47]' },
+] as const;
+
+/**
+ * ③-2 설문 (#survey). 대본 순서대로: 질문 1(남을 생각) → 질문 2(공고를 찾아봤나, 30명) → 안 찾은 이유 → 찾기 어려운 점
+ */
 export function SurveySlide() {
   return (
     <section
@@ -608,122 +621,86 @@ export function SurveySlide() {
       aria-label="③-2 설문"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-7 short:space-y-3!">
-        <Reveal className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              <p className="tape-label">
-                ③-2 설문
-              </p>
-              <StageTrail stage="공감화" />
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
-              설문 41명
-            </h2>
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6 short:space-y-3!">
+        <Reveal>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <p className="tape-label">③-2 설문</p>
+            <StageTrail stage="공감화" />
           </div>
+          <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">설문 41명</h2>
         </Reveal>
 
-        {/* 위: 반반 막대 (17명 / 7명 / 17명) */}
+        {/* 질문 1: 졸업 후 춘천에 남을 생각 */}
         <Reveal delayMs={50}>
-          <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6 space-y-3">
-            <p className="font-display text-base sm:text-lg text-[#3A2A20]">졸업 후 춘천에 남을 생각이 있나</p>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm sm:text-base font-display">
-              <span className="text-[#3D7D47]">그렇다 17명</span>
-              <span className="text-[#5B493E]">보통 7명</span>
-              <span className="text-[#C45C3B]">아니다 17명</span>
-            </div>
-            <div className="flex h-9 sm:h-10 w-full rounded-2xl overflow-hidden border-2 border-[#3A2A20] tabular-nums font-display text-sm sm:text-base">
-              <div
-                className="bg-[#3D7D47] text-[#FFFDF7] flex items-center justify-center"
-                style={{ width: '41.5%' }}
-              >
-                17명
+          <div className={`${SURVEY_CARD} space-y-3`}>
+            <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">
+              <span className={SURVEY_Q}>질문 1</span>
+              졸업 후 춘천에 남을 생각이 있나?
+            </p>
+            <div className="flex h-11 sm:h-12 w-full rounded-2xl overflow-hidden border-2 border-[#3A2A20] tabular-nums font-display text-sm sm:text-lg">
+              <div className="bg-[#3D7D47] text-[#FFFDF7] flex items-center justify-center" style={{ width: '41.5%' }}>
+                그렇다 17명
               </div>
-              <div
-                className="bg-[#CFC9C0] text-[#3A2A20] flex items-center justify-center text-xs sm:text-sm"
-                style={{ width: '17%' }}
-              >
-                7명
+              <div className="bg-[#CFC9C0] text-[#3A2A20] flex items-center justify-center text-xs sm:text-base text-center leading-tight" style={{ width: '17%' }}>
+                잘 모르겠다 7명
               </div>
-              <div
-                className="bg-[#C45C3B] text-[#FFFDF7] flex items-center justify-center"
-                style={{ width: '41.5%' }}
-              >
-                17명
+              <div className="bg-[#C45C3B] text-[#FFFDF7] flex items-center justify-center" style={{ width: '41.5%' }}>
+                아니다 17명
               </div>
             </div>
           </div>
         </Reveal>
 
-        {/* 가운데 가장 크게: 41명 중 30명 */}
-        <Reveal delayMs={90}>
-          <div className="px-2 py-1 sm:py-2 flex flex-col md:flex-row items-center gap-5 sm:gap-9 text-center md:text-left">
-            <div className="stamp stamp-in text-6xl sm:text-7xl tabular-nums leading-none shrink-0 px-4 py-2">
-              30명
-            </div>
-            <div className="space-y-1.5">
-              <p className="font-display text-2xl sm:text-3xl lg:text-4xl leading-snug text-[#3A2A20]">
-                최근 6개월 동안 춘천·강원 공고를 한 번도 찾아본 적 없다
-              </p>
-              <p className="text-base sm:text-lg text-[#5B493E]">
-                41명 중 30명
+        {/* 질문 2: 공고를 찾아봤나 + 안 찾은 이유 */}
+        <Reveal delayMs={90} className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className={`${SURVEY_CARD} lg:col-span-7 space-y-3`}>
+            <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">
+              <span className={SURVEY_Q}>질문 2</span>
+              최근 6개월 동안 춘천·강원 공고를 찾아본 적 있나?
+            </p>
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-7">
+              <div className="stamp stamp-in text-6xl sm:text-7xl tabular-nums leading-none shrink-0 px-4 py-2">30명</div>
+              <p className="font-display text-2xl sm:text-3xl leading-snug text-[#3A2A20]">
+                한 번도 없다
+                <span className="block font-sans text-base sm:text-lg text-[#5B493E]">41명 중 30명</span>
               </p>
             </div>
           </div>
-        </Reveal>
 
-        {/* 가로 막대 2개 + 안 찾은 이유 순위 */}
-        <Reveal
-          delayMs={130}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
-        >
-          <div className="lg:col-span-7 rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6 space-y-4 flex flex-col justify-center">
-            <div>
-              <div className="flex items-baseline justify-between gap-2 font-display text-base sm:text-lg">
-                <span>정보가 흩어져 찾기 어렵다</span>
-                <span className="text-2xl text-[#3A2A20] tabular-nums">25명</span>
-              </div>
-              <div className="mt-1.5 h-4 rounded-full bg-[#EFE7D5] border border-[#3A2A20]/25 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#E8C284]"
-                  style={{ width: '61%' }}
-                />
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-baseline justify-between gap-2 font-display text-base sm:text-lg">
-                <span>내 직무에 맞는 춘천 공고를 찾기 어렵다</span>
-                <span className="text-2xl text-[#3D7D47] tabular-nums">26명</span>
-              </div>
-              <div className="mt-1.5 h-4 rounded-full bg-[#EFE7D5] border border-[#3A2A20]/25 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#3D7D47]"
-                  style={{ width: '63%' }}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6 flex flex-col justify-center gap-3">
-            <p className="text-sm font-medium text-[#5B493E]">안 찾은 이유 순위</p>
-            <ol className="space-y-2.5 font-display text-lg sm:text-xl text-[#3A2A20]">
+          <div className={`${SURVEY_CARD} lg:col-span-5 flex flex-col justify-center gap-3`}>
+            <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">안 찾아본 이유</p>
+            <ol className="space-y-2.5 font-display text-lg sm:text-2xl text-[#3A2A20]">
               <li className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-[#3D7D47] text-[#FFFDF7] border-2 border-[#3A2A20] flex items-center justify-center text-sm shrink-0">
-                  1위
-                </span>
-                <span>&ldquo;아직 준비 단계&rdquo;</span>
+                <span className="w-9 h-9 rounded-xl bg-[#3D7D47] text-[#FFFDF7] border-2 border-[#3A2A20] flex items-center justify-center text-sm shrink-0">1위</span>
+                <span>&ldquo;아직 준비 단계라서&rdquo;</span>
               </li>
               <li className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-[#E8C284] text-[#3A2A20] border-2 border-[#3A2A20] flex items-center justify-center text-sm shrink-0">
-                  2위
-                </span>
+                <span className="w-9 h-9 rounded-xl bg-[#E8C284] text-[#3A2A20] border-2 border-[#3A2A20] flex items-center justify-center text-sm shrink-0">2위</span>
                 <span>&ldquo;어디서 봐야 할지 몰라서&rdquo;</span>
               </li>
             </ol>
           </div>
         </Reveal>
 
+        {/* 찾기 어렵다고 답한 학생 수 */}
+        <Reveal delayMs={130}>
+          <div className={`${SURVEY_CARD} space-y-3`}>
+            <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">찾기 어렵다고 답한 학생</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+              {SURVEY_HARD.map((row) => (
+                <div key={row.label}>
+                  <div className="flex items-baseline justify-between gap-2 font-display text-base sm:text-lg">
+                    <span>{row.label}</span>
+                    <span className={`text-2xl tabular-nums ${row.text}`}>{row.count}명</span>
+                  </div>
+                  <div className="mt-1.5 h-4 rounded-full bg-[#EFE7D5] border border-[#3A2A20]/25 overflow-hidden">
+                    <div className={`h-full rounded-full ${row.color}`} style={{ width: `${(row.count / 41) * 100}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
