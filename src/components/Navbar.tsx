@@ -60,10 +60,10 @@ export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
       <div className="max-w-6xl min-[1400px]:max-w-none min-[1400px]:pl-6 min-[1400px]:pr-8 mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-5">
         {/* 좌측 로고 */}
         <a
-          href="#intro"
+          href="#stay"
           onClick={(e) => {
             e.preventDefault();
-            handleJumpSection('intro');
+            handleJumpSection('stay');
           }}
           className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-xl py-1 pr-1 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
         >

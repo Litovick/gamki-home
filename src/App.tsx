@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
 import { IntroVideoSection } from './components/IntroVideoSection';
 import { WidgetWatchSection } from './components/WidgetWatchSection';
-import { QuizPromoBanner } from './components/QuizPromoBanner';
-import { ProjectInfoSection } from './components/ProjectInfoSection';
+import { SiteFooter } from './components/ProjectInfoSection';
 import { PresentationToc } from './components/PresentationToc';
 import { useCurrentSection } from './hooks/useCurrentSection';
 import { PotatoQuizView } from './components/PotatoQuizView';
@@ -32,11 +30,9 @@ import { applyCustomPotatoCursors } from './utils/customCursor';
 import { PotatoTypeId, buildQuizHash } from './utils/potatoQuizLogic';
 import {
   AppRouteState,
-  MALANG_HASH,
   parseAppRoute,
 } from './utils/malangLogic';
 import {
-  clearSavedPotatoType,
   readSavedPotatoType,
   savePotatoType,
 } from './utils/potatoPropsSprite';
@@ -56,7 +52,7 @@ function readCurrentRoute(): AppRouteState {
 
 export default function App() {
   const [route, setRoute] = useState<AppRouteState>(readCurrentRoute);
-  const [savedPotatoType, setSavedPotatoType] = useState<PotatoTypeId | null>(
+  const [, setSavedPotatoType] = useState<PotatoTypeId | null>(
     () => readSavedPotatoType()
   );
 
@@ -155,13 +151,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  const handleOpenMalang = useCallback(() => {
-    const cleanUrl = `${window.location.pathname}${MALANG_HASH}`;
-    window.history.pushState(null, '', cleanUrl);
-    setRoute({ view: 'malang' });
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
-
   const handleSyncResultRoute = useCallback(
     (resultType: PotatoTypeId | null) => {
       const nextHash = buildQuizHash(resultType);
@@ -175,11 +164,6 @@ export default function App() {
   const handleSavePotatoType = useCallback((resultType: PotatoTypeId) => {
     savePotatoType(resultType);
     setSavedPotatoType(resultType);
-  }, []);
-
-  const handleResetPotatoType = useCallback(() => {
-    clearSavedPotatoType();
-    setSavedPotatoType(null);
   }, []);
 
   const handleGoHome = useCallback(() => {
@@ -210,13 +194,6 @@ export default function App() {
       <PresentationToc current={currentSection} />
 
       <main className="min-[1400px]:pl-60">
-        {/* 0. 히어로 (#intro) */}
-        <HeroSection
-          savedPotatoType={savedPotatoType}
-          onResetPotatoType={handleResetPotatoType}
-          onOpenMalang={handleOpenMalang}
-        />
-
         {/* 1. ① 오프닝 (#stay) */}
         <StaySlide />
 
@@ -256,11 +233,7 @@ export default function App() {
         {/* 9. ⑧ 한계, 다음 단계, 마무리 (#next) */}
         <NextSlide />
 
-        {/* 10. 유형별 소품 감자 5종 */}
-        <QuizPromoBanner onStartQuiz={handleOpenQuiz} />
-
-        {/* 11. 프로젝트 정보 (#project) */}
-        <ProjectInfoSection />
+        <SiteFooter />
       </main>
     </div>
   );
