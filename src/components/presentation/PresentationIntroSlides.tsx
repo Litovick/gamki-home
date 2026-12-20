@@ -492,7 +492,7 @@ export function InterviewSlide() {
             <p className="tape-label">
               ③-1 인터뷰
             </p>
-            <StageTrail stage="공감화" detail="사용자 조사" />
+            <StageTrail stage="공감화" />
           </div>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
             춘천이 싫어서 떠나는 사람은 없었다
@@ -615,7 +615,7 @@ export function SurveySlide() {
               <p className="tape-label">
                 ③-2 설문
               </p>
-              <StageTrail stage="공감화" detail="사용자 조사" />
+              <StageTrail stage="공감화" />
             </div>
             <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">
               설문 41명

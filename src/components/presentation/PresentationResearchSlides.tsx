@@ -246,7 +246,7 @@ export function EmpathyMapSlide() {
         <Reveal className="space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">③-5 공감 지도</p>
-            <StageTrail stage="공감화" detail="공감 지도" />
+            <StageTrail stage="공감화" />
           </div>
           <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">하늘의 공감 지도</h2>
         </Reveal>

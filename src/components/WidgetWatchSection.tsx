@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Reveal } from './Reveal';
 import StageTrail from './presentation/StageTrail';
 
@@ -118,7 +118,7 @@ export function WidgetWatchSection() {
           <div className="min-w-0 lg:flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <p className="tape-label">
-                위젯 · 워치 연동
+                ⑥ 감자 키우기 시연 · 07 / 11 · 위젯·워치
               </p>
               <StageTrail stage="프로토타입" />
             </div>
@@ -169,10 +169,6 @@ export function WidgetWatchSection() {
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
-          <p className="hidden lg:flex items-center gap-1 text-sm text-[#5B493E]">
-            <ZoomIn className="w-4 h-4" aria-hidden="true" />
-            그림에 마우스를 올리면 크게 보여요
-          </p>
           </div>
         </Reveal>
 

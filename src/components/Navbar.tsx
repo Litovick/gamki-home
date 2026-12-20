@@ -9,12 +9,11 @@ import {
 } from '../utils/presentationLogic';
 
 interface NavbarProps {
-  onOpenQuiz: () => void;
   /** 지금 보고 있는 발표 장. 헤더 로고 옆에 고정 표시 */
   current?: PresentationNavItem | null;
 }
 
-export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
+export function Navbar({ current = null }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [presentationOpen, setPresentationOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -49,12 +48,6 @@ export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
     setMenuOpen(false);
     setPresentationOpen(false);
     scrollToSectionById(sectionId);
-  };
-
-  const handleQuizClick = () => {
-    setMenuOpen(false);
-    setPresentationOpen(false);
-    onOpenQuiz();
   };
 
   return (
@@ -160,24 +153,10 @@ export function Navbar({ onOpenQuiz, current = null }: NavbarProps) {
 
           </nav>
 
-          <button
-            type="button"
-            onClick={handleQuizClick}
-            className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#3D7D47] hover:bg-[#32693B] active:translate-y-0.5 text-[#FFFDF7] font-display text-sm border-2 border-[#3A2A20] shadow-[0_2px_0_#3A2A20] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47] focus-visible:ring-offset-1"
-          >
-            감자 테스트
-          </button>
         </div>
 
         {/* 모바일 우측: 짧은 알약 버튼 + 메뉴 버튼 */}
         <div className="md:hidden flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={handleQuizClick}
-            className="inline-flex items-center justify-center px-3 py-1.5 rounded-full bg-[#3D7D47] hover:bg-[#32693B] text-[#FFFDF7] font-display text-xs border-2 border-[#3A2A20] shadow-[0_2px_0_#3A2A20] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7D47]"
-          >
-            감자 테스트
-          </button>
 
           <button
             type="button"

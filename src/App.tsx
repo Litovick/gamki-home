@@ -1,12 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { IntroVideoSection } from './components/IntroVideoSection';
 import { WidgetWatchSection } from './components/WidgetWatchSection';
 import { SiteFooter } from './components/ProjectInfoSection';
 import { PresentationToc } from './components/PresentationToc';
 import { useCurrentSection } from './hooks/useCurrentSection';
-import { PotatoQuizView } from './components/PotatoQuizView';
-import { MalangPotatoView } from './components/MalangPotatoView';
 import {
   InterviewSlide,
   RevolvingSlide,
@@ -27,15 +25,6 @@ import {
 } from './components/presentation/PresentationResearchSlides';
 import { DemoSlidesRange } from './components/presentation/DemoSlides';
 import { applyCustomPotatoCursors } from './utils/customCursor';
-import { PotatoTypeId, buildQuizHash } from './utils/potatoQuizLogic';
-import {
-  AppRouteState,
-  parseAppRoute,
-} from './utils/malangLogic';
-import {
-  readSavedPotatoType,
-  savePotatoType,
-} from './utils/potatoPropsSprite';
 import {
   DEMO_SLIDES_AFTER_WATCH,
   DEMO_SLIDES_BEFORE_WATCH,
@@ -43,39 +32,22 @@ import {
   resolveSlideKeyDirection,
 } from './utils/presentationLogic';
 
-function readCurrentRoute(): AppRouteState {
-  if (typeof window === 'undefined') {
-    return { view: 'home' };
-  }
-  return parseAppRoute(window.location.hash, window.location.search);
-}
-
 export default function App() {
-  const [route, setRoute] = useState<AppRouteState>(readCurrentRoute);
-  const [, setSavedPotatoType] = useState<PotatoTypeId | null>(
-    () => readSavedPotatoType()
-  );
 
   useEffect(() => applyCustomPotatoCursors(), []);
   const currentSection = useCurrentSection();
 
-  // 데스크톱 메인 발표 화면에서만 scroll-snap 활성화
+  // 데스크톱 발표 화면 scroll-snap
   useEffect(() => {
     const root = document.documentElement;
-    if (route.view === 'home') {
-      root.classList.add('presentation-snap');
-    } else {
-      root.classList.remove('presentation-snap');
-    }
+    root.classList.add('presentation-snap');
     return () => {
       root.classList.remove('presentation-snap');
     };
-  }, [route.view]);
+  }, []);
 
   // 메인 발표 화면 전용 키보드 단축키 (↓·PageDown·Space / ↑·PageUp)
   useEffect(() => {
-    if (route.view !== 'home') return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const direction = resolveSlideKeyDirection({
@@ -124,73 +96,11 @@ export default function App() {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [route.view]);
-
-  useEffect(() => {
-    const syncFromUrl = () => {
-      const next = readCurrentRoute();
-      setRoute(next);
-      if (next.view === 'quiz' || next.view === 'malang') {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
-    };
-
-    window.addEventListener('hashchange', syncFromUrl);
-    window.addEventListener('popstate', syncFromUrl);
-    return () => {
-      window.removeEventListener('hashchange', syncFromUrl);
-      window.removeEventListener('popstate', syncFromUrl);
-    };
   }, []);
-
-  const handleOpenQuiz = useCallback(() => {
-    const nextHash = buildQuizHash(null);
-    const cleanUrl = `${window.location.pathname}${nextHash}`;
-    window.history.pushState(null, '', cleanUrl);
-    setRoute({ view: 'quiz', resultType: null });
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
-
-  const handleSyncResultRoute = useCallback(
-    (resultType: PotatoTypeId | null) => {
-      const nextHash = buildQuizHash(resultType);
-      const cleanUrl = `${window.location.pathname}${nextHash}`;
-      window.history.replaceState(null, '', cleanUrl);
-      setRoute({ view: 'quiz', resultType });
-    },
-    []
-  );
-
-  const handleSavePotatoType = useCallback((resultType: PotatoTypeId) => {
-    savePotatoType(resultType);
-    setSavedPotatoType(resultType);
-  }, []);
-
-  const handleGoHome = useCallback(() => {
-    window.history.pushState(null, '', window.location.pathname);
-    setRoute({ view: 'home' });
-    setSavedPotatoType(readSavedPotatoType());
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
-
-  if (route.view === 'quiz') {
-    return (
-      <PotatoQuizView
-        initialResultType={route.resultType}
-        onSyncResultRoute={handleSyncResultRoute}
-        onResultSaved={handleSavePotatoType}
-        onGoHome={handleGoHome}
-      />
-    );
-  }
-
-  if (route.view === 'malang') {
-    return <MalangPotatoView onGoHome={handleGoHome} />;
-  }
 
   return (
     <div className="min-h-screen bg-[#FFFDF7] text-[#3A2A20]">
-      <Navbar onOpenQuiz={handleOpenQuiz} current={currentSection} />
+      <Navbar current={currentSection} />
       <PresentationToc current={currentSection} />
 
       <main className="min-[1400px]:pl-60">
