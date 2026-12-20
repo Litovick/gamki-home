@@ -287,7 +287,7 @@ export function NextSlide() {
               </article>
               <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-3 flex items-center">
                 <p className="font-display text-lg sm:text-xl text-[#FFFDF7] leading-snug">
-                  설문이 한림대·1~3학년 중심이고, 현장 관찰 없이 인터뷰·설문·직접 찾아보기로만 조사했다
+                  설문이 한림대·1~3학년 중심이다
                 </p>
               </article>
             </div>
@@ -404,7 +404,7 @@ const TEST_FIXED = [
 const TEST_PLAN = [
   { label: '누가', text: ['강원대 3학년 2명', '한림대 1·2·4학년 3명', '한림성심대 3학년 2명'] },
   { label: '어떻게', text: ['설명 없이 온보딩부터', '처음 쓰는 것처럼 직접 써 보게 함'] },
-  { label: '보고 싶었던 것', text: ['① 설명만 보고 헷갈리지 않나', '② 기록·포트폴리오를 쌓는 데 도움이 되나'] },
+  { label: '확인하려던 가설', text: ['① 설명만 보고 헷갈리지 않나', '② 기록·포트폴리오를 쌓는 데 도움이 되나'] },
   { label: '좋았던 말', text: ['"감자 귀엽다"', '고친 뒤 다시: "포트폴리오로 남길 수 있어 확실히 좋아졌다"'] },
 ] as const;
 
