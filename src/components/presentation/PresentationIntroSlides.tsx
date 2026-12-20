@@ -124,12 +124,18 @@ export function StaySlide() {
                       <SproutPotatoBadge className="w-full h-full" />
                     )}
                   </span>
-                  <div className="w-full max-w-[12rem] rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-3 pt-4 pb-2.5">
+                  <div className="w-full max-w-[14rem] rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] px-3 pt-4 pb-2.5">
                     <p className="font-display text-2xl sm:text-[1.7rem] lg:text-[clamp(1.75rem,3.4vh,2.4rem)] leading-tight">
                       {member.name}
                     </p>
                     <p className="mt-1 text-xs sm:text-sm lg:text-[clamp(0.85rem,1.5vh,1.05rem)] text-[#5B493E] leading-snug">
                       {member.major}
+                      {/* 입학 학번만: 22학번(고학번)은 굵게 */}
+                      <span
+                        className={`block tabular-nums ${member.isClass22 ? 'font-bold text-[#2E1D14]' : ''}`}
+                      >
+                        {member.studentId.slice(2, 4)}학번
+                      </span>
                     </p>
                   </div>
                 </li>
