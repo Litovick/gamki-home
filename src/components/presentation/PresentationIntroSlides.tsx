@@ -627,7 +627,12 @@ export function SurveySlide() {
             <p className="tape-label">③-2 설문</p>
             <StageTrail stage="공감화" />
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">설문 41명</h2>
+          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+            <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">설문 41명</h2>
+            <p className="text-base sm:text-lg text-[#5B493E]">
+              졸업생 응답이 거의 없어, 졸업 전 재학생으로 초점을 좁혔다
+            </p>
+          </div>
         </Reveal>
 
         {/* 질문 1: 졸업 후 춘천에 남을 생각 */}
