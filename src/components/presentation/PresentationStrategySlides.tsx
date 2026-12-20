@@ -72,13 +72,24 @@ export function PovSlide() {
             </p>
             <StageTrail stage="정의" tone="dark" />
           </div>
-          <blockquote className="m-0 rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9 short:py-5!">
-            <p className="font-display text-xl sm:text-3xl lg:text-[2.1rem] leading-[1.45]">
-              &ldquo;춘천 대학생은 졸업 전에, 춘천에서 내 전공으로 일할 수 있는지
-              직접 확인해 볼 수 있어야 한다. 지금은 확인해 보기도 전에 &lsquo;취업은
-              수도권&rsquo;으로 정해 버리기 때문이다.&rdquo;
+          <blockquote className="m-0 rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9 lg:py-6 short:py-5!">
+            <p className="font-display text-xl sm:text-3xl lg:text-[1.8rem] leading-[1.45]">
+              &ldquo;졸업 후 진로를 고민하는 춘천 대학생은 졸업하기 전에 춘천에서 내 전공으로
+              일할 수 있는지 직접 확인해 볼 수 있어야 한다. 왜냐하면 춘천이 싫어서가 아니라,
+              확인해 보기 전에 수도권이 기본 선택지가 되어 버리기 때문이다.&rdquo;
             </p>
           </blockquote>
+          <dl className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-stretch gap-2 sm:gap-3 text-[#FFFDF7]">
+            <div className="rounded-[12px] border-2 border-dashed border-[#FFFDF7]/45 px-4 py-2.5 lg:py-1.5">
+              <dt className="text-sm text-[#FFFDF7]/65">겉으로 들린 문제</dt>
+              <dd className="font-display text-lg sm:text-xl line-through decoration-[#FFFDF7]/50">&ldquo;춘천엔 일자리가 없다&rdquo;</dd>
+            </div>
+            <span aria-hidden="true" className="hidden sm:flex items-center font-display text-2xl text-[#E8C284]">→</span>
+            <div className="rounded-[12px] border-2 border-[#E8C284] bg-[#E8C284]/10 px-4 py-2.5 lg:py-1.5">
+              <dt className="text-sm text-[#E8C284]">진짜 문제 <span className="text-[#FFFDF7]/65">· 41명 중 30명이 춘천 공고를 본 적 없음</span></dt>
+              <dd className="font-display text-lg sm:text-xl">찾아보기도 전에 수도권으로 정해 버린다</dd>
+            </div>
+          </dl>
           <p className="text-base sm:text-lg text-[#FFFDF7]/80 leading-snug">
             청년이 춘천을 떠나는 건 학생·학교·춘천시·기업이 얽힌 난제(wicked problem)라 한 번에
             풀 수 없다. 그래서 학생이 확인해 보기도 전에 정해 버리는 부분을 붙잡았다.
@@ -93,7 +104,7 @@ export function PovSlide() {
             {HMW_CARDS.map((card, index) => (
               <Reveal key={card.text} delayMs={getRevealDelay(index)}>
                 <article
-                  className={`relative h-full rounded-[14px] p-5 sm:p-6 flex flex-col justify-center gap-3 ${
+                  className={`relative h-full rounded-[14px] p-5 sm:p-6 lg:py-4 flex flex-col justify-center gap-3 ${
                     card.highlighted
                       ? 'bg-[#FFFDF7] text-[#3A2A20] border-2 border-[#3A2A20] shadow-[0_3px_0_#0F172D] pr-24 sm:pr-28'
                       : 'bg-[#FFFDF7]/[0.06] text-[#FFFDF7]/85 border-2 border-dashed border-[#FFFDF7]/50'

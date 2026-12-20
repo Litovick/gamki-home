@@ -620,49 +620,49 @@ export function SurveySlide() {
           </p>
         </Reveal>
 
-        {/* 위: 반반 막대 (41% / 17% / 41%) */}
+        {/* 위: 반반 막대 (17명 / 7명 / 17명) */}
         <Reveal delayMs={50}>
           <div className="rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6 space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm sm:text-base font-display">
-              <span className="text-[#3D7D47]">그렇다 41%</span>
-              <span className="text-[#5B493E]">보통 17% (평균 3.0/5)</span>
-              <span className="text-[#C45C3B]">아니다 41%</span>
+              <span className="text-[#3D7D47]">그렇다 17명 (41%)</span>
+              <span className="text-[#5B493E]">보통 7명 (17%)</span>
+              <span className="text-[#C45C3B]">아니다 17명 (41%)</span>
             </div>
             <div className="flex h-9 sm:h-10 w-full rounded-2xl overflow-hidden border-2 border-[#3A2A20] tabular-nums font-display text-sm sm:text-base">
               <div
                 className="bg-[#3D7D47] text-[#FFFDF7] flex items-center justify-center"
                 style={{ width: '41.5%' }}
               >
-                그렇다 41%
+                17명
               </div>
               <div
                 className="bg-[#CFC9C0] text-[#3A2A20] flex items-center justify-center text-xs sm:text-sm"
                 style={{ width: '17%' }}
               >
-                보통 17%
+                7명
               </div>
               <div
                 className="bg-[#C45C3B] text-[#FFFDF7] flex items-center justify-center"
                 style={{ width: '41.5%' }}
               >
-                아니다 41%
+                17명
               </div>
             </div>
           </div>
         </Reveal>
 
-        {/* 가운데 가장 크게: 73% */}
+        {/* 가운데 가장 크게: 41명 중 30명 */}
         <Reveal delayMs={90}>
           <div className="px-2 py-1 sm:py-2 flex flex-col md:flex-row items-center gap-5 sm:gap-9 text-center md:text-left">
             <div className="stamp stamp-in text-6xl sm:text-7xl tabular-nums leading-none shrink-0 px-4 py-2">
-              73%
+              30명
             </div>
             <div className="space-y-1.5">
               <p className="font-display text-2xl sm:text-3xl lg:text-4xl leading-snug text-[#3A2A20]">
                 최근 6개월 동안 춘천·강원 공고를 한 번도 찾아본 적 없다
               </p>
               <p className="text-base sm:text-lg text-[#5B493E]">
-                (41명 중 30명)
+                (41명 중 30명, 73%)
               </p>
             </div>
           </div>
@@ -677,7 +677,7 @@ export function SurveySlide() {
             <div>
               <div className="flex items-baseline justify-between gap-2 font-display text-base sm:text-lg">
                 <span>정보가 흩어져 찾기 어렵다</span>
-                <span className="text-2xl text-[#3A2A20] tabular-nums">61%</span>
+                <span className="text-2xl text-[#3A2A20] tabular-nums">25명 <span className="text-base text-[#5B493E]">(61%)</span></span>
               </div>
               <div className="mt-1.5 h-4 rounded-full bg-[#EFE7D5] border border-[#3A2A20]/25 overflow-hidden">
                 <div
@@ -690,7 +690,7 @@ export function SurveySlide() {
             <div>
               <div className="flex items-baseline justify-between gap-2 font-display text-base sm:text-lg">
                 <span>내 직무에 맞는 춘천 공고를 찾기 어렵다</span>
-                <span className="text-2xl text-[#3D7D47] tabular-nums">63%</span>
+                <span className="text-2xl text-[#3D7D47] tabular-nums">26명 <span className="text-base text-[#5B493E]">(63%)</span></span>
               </div>
               <div className="mt-1.5 h-4 rounded-full bg-[#EFE7D5] border border-[#3A2A20]/25 overflow-hidden">
                 <div
