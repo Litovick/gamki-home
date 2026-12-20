@@ -287,7 +287,7 @@ export function NextSlide() {
               </article>
               <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-3 flex items-center">
                 <p className="font-display text-lg sm:text-xl text-[#FFFDF7] leading-snug">
-                  설문이 한림대·1~3학년 중심이다
+                  설문이 한림대·1~3학년 중심이고, 현장 관찰 없이 인터뷰·설문·직접 찾아보기로만 조사했다
                 </p>
               </article>
             </div>
@@ -363,6 +363,7 @@ export function NextSlide() {
 const TEST_FIXED = [
   {
     heard: '온보딩을 봐도 조금 헷갈린다. 더 구체적으로 설명해 달라',
+    note: '지켜보니 온보딩에서 멈춤',
     back: '프로토타입',
     fix: '온보딩을 그림 5장으로 다시 짜고, 탭마다 처음 열 때 자세한 안내 3단계 (물·햇빛·거름, 기운이 줄어드는 이유)',
   },
@@ -374,6 +375,7 @@ const TEST_FIXED = [
   },
   {
     heard: '기록이 메모처럼 한 줄이라 대충 쓰게 된다',
+    note: '지켜보니 메모 칸에서 멈춤 ("이게 뭔 기능이지")',
     back: '발상',
     fix: '칸이 나뉜 기록 양식 11가지(공모전·서포터즈·인턴·상담 등), 칸마다 예시',
   },
@@ -403,15 +405,15 @@ const TEST_PLAN = [
   { label: '누가', text: ['강원대 3학년 2명', '한림대 1·2·4학년 3명', '한림성심대 3학년 2명'] },
   { label: '어떻게', text: ['설명 없이 온보딩부터', '처음 쓰는 것처럼 직접 써 보게 함'] },
   { label: '보고 싶었던 것', text: ['① 설명만 보고 헷갈리지 않나', '② 기록·포트폴리오를 쌓는 데 도움이 되나'] },
-  { label: '좋았던 말', text: ['"감자 귀엽다"'] },
+  { label: '좋았던 말', text: ['"감자 귀엽다"', '고친 뒤 다시: "포트폴리오로 남길 수 있어 확실히 좋아졌다"'] },
 ] as const;
 
 function FeedbackRow({ heard, fix, done, note, back }: { heard: string; fix: string; done: boolean; note?: string; back?: string }) {
   return (
-    <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_4.75rem_minmax(0,1.2fr)] gap-x-3 gap-y-1 items-center py-3 lg:py-2 border-t border-dashed border-[#3A2A20]/20 first:border-t-0">
+    <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_4.75rem_minmax(0,1.2fr)] gap-x-3 gap-y-1 items-center py-3 lg:py-1.5 border-t border-dashed border-[#3A2A20]/20 first:border-t-0">
       <p className="text-base sm:text-lg leading-snug text-[#5B493E]">
         {heard}
-        {note && <span className="block text-sm text-[#8A7565]">{note}</span>}
+        {note && <span className="block text-sm leading-tight text-[#8A7565]">{note}</span>}
       </p>
       <ArrowRight aria-hidden="true" className={`hidden sm:block w-5 h-5 ${done ? 'text-[#3D7D47]' : 'text-[#B8893A]'}`} />
       <span className="justify-self-start sm:justify-self-center whitespace-nowrap rounded-full border border-[#3D7D47]/50 px-2 py-px text-xs text-[#3D7D47]">
@@ -430,7 +432,7 @@ export function TestSlide() {
       aria-label="⑦ 평가"
       className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] border-t-2 border-[#3A2A20]/12"
     >
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 lg:space-y-4 short:space-y-3!">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 space-y-6 lg:space-y-3 short:space-y-3!">
         <Reveal className="space-y-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <p className="tape-label">⑦ 평가</p>
@@ -442,9 +444,9 @@ export function TestSlide() {
         </Reveal>
 
         <Reveal delayMs={20}>
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[0.9fr_1fr_1.4fr_0.6fr] gap-3">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[0.85fr_0.95fr_1.25fr_1.25fr] gap-3">
             {TEST_PLAN.map((item) => (
-              <div key={item.label} className="rounded-[12px] border-2 border-dashed border-[#3A2A20]/30 px-4 py-2.5">
+              <div key={item.label} className="rounded-[12px] border-2 border-dashed border-[#3A2A20]/30 px-4 py-2.5 lg:py-1.5">
                 <dt className="text-sm text-[#8A7565]">{item.label}</dt>
                 <dd className="font-display text-base sm:text-lg leading-snug text-[#3A2A20]">
                   {item.text.map((line) => (

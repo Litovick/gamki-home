@@ -348,7 +348,7 @@ export function IdeateSlide() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
           <Reveal delayMs={60} className="flex">
             <article className="w-full rounded-[14px] bg-[#FAF6EC] border-2 border-[#3A2A20]/45 p-5 space-y-3">
-              <p className="font-display text-lg text-[#8A796D]">1. 처음 낸 것</p>
+              <p className="font-display text-lg text-[#8A796D]">1. 브레인스토밍 <span className="font-sans text-sm">(비판 없이 일단 다 내기)</span></p>
               <ul className="space-y-1.5 text-base sm:text-lg text-[#3A2A20] leading-snug">
                 {FIRST_IDEAS.map((idea) => (
                   <li key={idea}>{idea}</li>
