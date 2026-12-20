@@ -307,9 +307,14 @@ export function NextSlide() {
           <div className="rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] p-6 sm:p-8 lg:px-10 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-5 items-center">
             <div className="lg:col-span-7 space-y-5 lg:space-y-3 text-center lg:text-left">
               <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.3rem] leading-[1.28] text-[#3A2A20]">
-                떠나더라도, 춘천에서 뭘 할 수 있는지 한 번은 보고 정했으면
-                좋겠습니다.
+                떠나더라도, 춘천에서 할 수 있는 걸 알고 나서 정했으면
+                합니다.
               </h2>
+              <p className="text-base sm:text-lg text-[#4A3B31] leading-relaxed">
+                춘천의 기회를 직접 보고 경험할수록 내 직무에 대한 관심이
+                커지고, 그 관심이 모이면 춘천시와 강원도에 경각심을 주는
+                계기가 됩니다.
+              </p>
 
               <div className="flex justify-center lg:justify-start">
                 <Mascot mood="happy" grow={4} size={84} animate />
