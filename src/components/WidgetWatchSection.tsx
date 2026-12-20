@@ -123,11 +123,11 @@ export function WidgetWatchSection() {
               <StageTrail stage="프로토타입" />
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] text-[#3A2A20] leading-[1.15]">
-              앱을 안 열어도 위젯과 워치에서 감자가 보여요.
+              앱을 안 열어도 위젯과 워치에서 감자가 보인다
             </h2>
             <p className="text-base lg:text-lg text-[#3A2A20] leading-relaxed">
               iPhone 홈 화면 위젯과 Apple Watch에서도 감자 표정이 마지막
-              접속일에 따라 바뀝니다.
+              접속일에 따라 바뀐다
             </p>
           </div>
 

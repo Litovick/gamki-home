@@ -168,7 +168,7 @@ export function PersonaSlide() {
           </div>
           <h2 className="font-display text-2xl sm:text-4xl lg:text-[clamp(2rem,4.4vh,3.4rem)] text-[#3A2A20] leading-tight">
             하늘은 춘천에 남을지 반반인데,{' '}
-            <span className="text-[#3D7D47]">춘천 공고는 한 번도 찾아본 적이 없어요</span>
+            <span className="text-[#3D7D47]">춘천 공고는 한 번도 찾아본 적이 없다</span>
           </h2>
         </Reveal>
 
@@ -320,7 +320,7 @@ export function EmpathyMapSlide() {
         </Reveal>
 
         <Reveal delayMs={60}>
-          <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-28 lg:gap-x-[clamp(7rem,17vh,12rem)] lg:min-h-[calc(100vh-23.75rem)]">
+          <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-28 lg:gap-x-[clamp(7rem,17vh,12rem)] lg:min-h-[calc(100vh-17.5rem)]">
             {EMPATHY_CELLS.map((cell) => (
               <article
                 key={cell.title}
@@ -346,16 +346,6 @@ export function EmpathyMapSlide() {
           </div>
         </Reveal>
 
-        <Reveal delayMs={110} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <p className="rounded-[12px] bg-[#F3ECDD] px-4 py-3 lg:py-[clamp(0.75rem,1.6vh,1.25rem)] text-base sm:text-lg lg:text-[clamp(1.125rem,calc(1.6vh+0.45rem),1.6rem)] text-[#3A2A20]">
-            <span className="font-display text-[#A85316]">불편 </span>
-            정보가 흩어져 있고, 내 직무 공고가 안 보이고, 물어볼 선배가 없다
-          </p>
-          <p className="rounded-[12px] bg-[#EBF6FD] px-4 py-3 lg:py-[clamp(0.75rem,1.6vh,1.25rem)] text-base sm:text-lg lg:text-[clamp(1.125rem,calc(1.6vh+0.45rem),1.6rem)] text-[#3A2A20]">
-            <span className="font-display text-[#1E6296]">바람 </span>
-            졸업 전에 춘천에서 내 전공으로 할 수 있는 걸 미리 알고 싶다
-          </p>
-        </Reveal>
       </div>
     </section>
   );

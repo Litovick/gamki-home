@@ -17,11 +17,11 @@ const HMW_CARDS = [
     highlighted: false,
   },
   {
-    text: '어떻게 하면 "아직 준비 단계"라며 미루는 학생이 춘천 공고를 한 번이라도 찾아보게 할까?',
+    text: '어떻게 하면 “아직 준비 단계”라며 미루는 학생이 춘천 공고를 한 번이라도 찾아보게 할까?',
     highlighted: true,
   },
   {
-    text: '어떻게 하면 "춘천엔 원하는 일자리도 대학원도 없다"는 학생도 남을 길을 찾게 할까?',
+    text: '어떻게 하면 “춘천엔 원하는 일자리도 대학원도 없다”는 학생도 남을 길을 찾게 할까?',
     highlighted: false,
   },
 ] as const;
@@ -35,7 +35,7 @@ const COMPARISON_ROWS = [
   {
     aspect: '누가 여나',
     existing: '이미 찾을 마음이 있는 사람',
-    ours: '"아직 준비 단계"인 1~4학년',
+    ours: '“아직 준비 단계”인 1~4학년',
   },
   {
     aspect: '다시 여는 이유',
@@ -166,10 +166,7 @@ export function IdeaSlide() {
                     구분
                   </th>
                   <th className="py-3 px-4 sm:px-6 text-[#5B493E] w-[36%]">
-                    링커리어·잡코리아{' '}
-                    <span className="text-sm sm:text-base whitespace-nowrap">
-                      (대외활동·채용 앱)
-                    </span>
+                    링커리어·잡코리아
                   </th>
                   <th className="py-3 px-4 sm:px-6 text-[#3A2A20] w-[42%]">
                     <span className="marker">감자 키우기</span>
@@ -298,8 +295,7 @@ export function NextSlide() {
             <ul className="rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 p-5 space-y-2.5 flex-1 flex flex-col justify-center font-display text-lg sm:text-xl text-[#FFFDF7]">
               <li>1. 기회 데이터 매주 새로 모으기</li>
               <li>
-                2. 비어 있는 직무를 C-HUB(춘천시 공고 플랫폼)·대학일자리플러스센터(학교
-                취업 지원 센터)에 전하기
+                2. 비어 있는 직무를 C-HUB·대학일자리플러스센터에 전하기
               </li>
               <li>3. 앱스토어 정식 출시</li>
             </ul>
@@ -375,14 +371,14 @@ const TEST_FIXED = [
   },
   {
     heard: '기록이 메모처럼 한 줄이라 대충 쓰게 된다',
-    note: '지켜보니 메모 칸에서 멈춤 ("이게 뭔 기능이지")',
+    note: '지켜보니 메모 칸에서 멈춤 (“이게 뭔 기능이지”)',
     back: '발상',
     fix: '칸이 나뉜 기록 양식 11가지(공모전·서포터즈·인턴·상담 등), 칸마다 예시',
   },
   {
     heard: '활동을 많이 하면 기록을 여러 개 남기고 싶다',
     back: '발상',
-    fix: '할 일마다 "기록 추가", 로드맵 밖 활동은 "활동 추가하기"',
+    fix: '할 일마다 “기록 추가”, 로드맵 밖 활동은 “활동 추가하기”',
   },
   {
     heard: '기록장이 길어지고 화면이 깨진다',
@@ -397,7 +393,7 @@ const TEST_FIXED = [
   {
     heard: '버튼 말이 어색하다, 휴대폰에서 버튼이 작다',
     back: '프로토타입',
-    fix: '수정하기·삭제·추가 같은 익숙한 말로 통일, "활동 추가하기" 버튼 크게',
+    fix: '수정하기·삭제·추가 같은 익숙한 말로 통일, “활동 추가하기” 버튼 크게',
   },
 ] as const;
 
@@ -405,7 +401,7 @@ const TEST_PLAN = [
   { label: '누가', text: ['강원대 3학년 2명', '한림대 1·2·4학년 3명', '한림성심대 3학년 2명'] },
   { label: '어떻게', text: ['설명 없이 온보딩부터', '처음 쓰는 것처럼 직접 써 보게 함'] },
   { label: '확인하려던 가설', text: ['① 설명만 보고 헷갈리지 않나', '② 기록·포트폴리오를 쌓는 데 도움이 되나'] },
-  { label: '좋았던 말', text: ['"감자 귀엽다"', '고친 뒤 다시: "포트폴리오로 남길 수 있어 확실히 좋아졌다"'] },
+  { label: '좋았던 말', text: ['“감자 귀엽다”', '고친 뒤 다시: “포트폴리오로 남길 수 있어 확실히 좋아졌다”'] },
 ] as const;
 
 function FeedbackRow({ heard, fix, done, note, back }: { heard: string; fix: string; done: boolean; note?: string; back?: string }) {
