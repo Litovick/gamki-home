@@ -642,7 +642,7 @@ export function SurveySlide() {
                 그렇다 17명
               </div>
               <div className="bg-[#CFC9C0] text-[#3A2A20] flex items-center justify-center text-xs sm:text-base text-center leading-tight" style={{ width: '17%' }}>
-                잘 모르겠다 7명
+                모르겠다 7명
               </div>
               <div className="bg-[#C45C3B] text-[#FFFDF7] flex items-center justify-center" style={{ width: '41.5%' }}>
                 아니다 17명
