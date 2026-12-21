@@ -189,7 +189,7 @@ export function IdeaSlide() {
         {/* 듀오링고에서 가져온 것 + 웃는 감자 */}
         <Reveal delayMs={120} className="space-y-3">
           <p className="font-display text-lg sm:text-xl text-[#3A2A20]">
-            듀오링고(외국어 학습 앱)에서 가져온 것
+            듀오링고(외국어 학습 앱)에서 가져온 게이미피케이션
           </p>
 
           <div className="flex flex-col lg:flex-row items-stretch gap-3">
