@@ -9,7 +9,7 @@ import StageTrail from './StageTrail';
 
 const HMW_CARDS = [
   {
-    text: '춘천에서도 내 전공으로 일할 수 있는지 알아보게 할까?',
+    text: '내 전공에 맞는 춘천 공고를 쉽게 접하게 할까?',
     highlighted: true,
   },
   {
@@ -74,7 +74,8 @@ export function PovSlide() {
           </div>
           <blockquote className="rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] px-6 py-7 sm:px-10 sm:py-9 lg:py-6 short:py-5!">
             <p className="font-display text-2xl sm:text-4xl leading-[1.45] break-keep">
-              춘천 대학생은 졸업 전에, 춘천에도 내 일이 있는지 알아볼 수 있어야 한다.
+              춘천 대학생에게는 졸업 전에,{' '}
+              <span className="sm:block">내 전공에 맞는 춘천 공고를 접할 기회가 필요하다.</span>
             </p>
             <p className="mt-3 text-lg sm:text-2xl text-[#5B493E] leading-snug break-keep">
               찾아보기도 전에 수도권으로 정해 버리기 때문이다.
