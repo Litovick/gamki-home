@@ -1,3 +1,5 @@
+import { DEV_STACK, PLAN_STACK, type StackIcon } from './stackIcons';
+
 
 export interface TeamMember {
   readonly studentId: string;
@@ -72,18 +74,44 @@ export function SproutPotatoBadge({ className = 'w-12 h-12 shrink-0' }: { classN
   );
 }
 
-/** 맨 아래 한 줄: 만든 도구 */
+function StackGroup({ title, items }: { title: string; items: readonly StackIcon[] }) {
+  return (
+    <div>
+      <h3 className="font-display text-2xl sm:text-3xl text-[#3A2A20] text-center">
+        {title}
+      </h3>
+      <ul className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-6 sm:gap-x-6">
+        {items.map((item) => (
+          <li key={item.name} className="w-24 sm:w-32 flex flex-col items-center gap-3 text-center">
+            <span className="size-20 sm:size-24 rounded-[14px] bg-white border-3 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] grid place-items-center">
+              <svg viewBox="0 0 24 24" fillRule="evenodd" aria-hidden="true" className="size-11 sm:size-14">
+                {item.paths.map((path) => (
+                  <path key={path.d} d={path.d} fill={path.fill} />
+                ))}
+              </svg>
+            </span>
+            <span className="font-display text-base sm:text-lg leading-snug text-[#3A2A20] break-keep">
+              {item.name}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** 맨 아래: 만든 도구 (개발·기획) */
 export function SiteFooter() {
   return (
-    <footer className="bg-[#FFFDF7] border-t-2 border-[#3A2A20]/15 py-9">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-        <div className="font-display text-lg text-[#3A2A20]">
+    <footer className="bg-[#FFFDF7] border-t-2 border-[#3A2A20]/15 py-12 sm:py-14">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-12 lg:gap-16">
+          <StackGroup title="개발" items={DEV_STACK} />
+          <StackGroup title="기획" items={PLAN_STACK} />
+        </div>
+        <p className="mt-12 font-display text-lg text-center text-[#3A2A20]">
           감자 키우기 · 프로젝트 홈페이지
-        </div>
-        <div className="text-xs sm:text-sm text-[#3A2A20] leading-relaxed text-center sm:text-right">
-          <p>개발 : Claude Code, GitHub, Vercel, Xcode, Google AI Studio</p>
-          <p>기획 : Figma</p>
-        </div>
+        </p>
       </div>
     </footer>
   );
