@@ -10,6 +10,7 @@ import { SiteFooter } from './components/ProjectInfoSection';
 import { useCurrentSection } from './hooks/useCurrentSection';
 import {
   InterviewSlide,
+  QuestionsSlide,
   RevolvingSlide,
   StaySlide,
   SurveySlide,
@@ -147,6 +148,9 @@ export default function App() {
 
         {/* 2. ② 춘천 회전문 (#revolving) */}
         <RevolvingSlide />
+
+        {/* ③ 인터뷰·설문에서 물은 질문 (#questions) */}
+        <QuestionsSlide />
 
         {/* 3. ③-1 인터뷰 (#interview) */}
         <InterviewSlide />

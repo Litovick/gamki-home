@@ -475,6 +475,102 @@ function PersonIcon({ color }: { color: string }) {
   );
 }
 
+const QUESTION_CARD =
+  'rounded-[14px] bg-[#FFFDF7] border-2 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] p-5 sm:p-6 short:p-4!';
+
+/** 인터뷰에서 물은 것 (팀 FigJam '인터뷰 질문' 그대로, 말투만 정리) */
+const INTERVIEW_QUESTIONS = [
+  { topic: '하고 싶은 일', text: '전공과 학년이 어떻게 되시고, 졸업하면 무슨 일을 하고 싶으신가요?' },
+  { topic: '취업 준비 경험', text: '취업 준비하면서 어떤 걸 해 보셨고, 정보는 주로 어디서 찾아보셨나요? 춘천 공고도 찾아보셨나요?' },
+  { topic: '막막했던 순간', text: '가장 최근에 지원했던 곳에서 가장 막막했던 순간은 언제였나요?' },
+  { topic: '춘천에 대한 생각', text: '졸업 후 춘천이나 강원도에 계속 머물 생각이 있으신가요? 그 이유는 무엇인가요?' },
+  { topic: '하고 싶은 말', text: '춘천에서 취업을 준비하면서 느꼈던 점이나 바라는 점이 있나요?' },
+] as const;
+
+/** 설문 20문항을 주제별로 묶은 것. key: 다음 장 설문 결과에서 보여 주는 문항 */
+const SURVEY_QUESTIONS: readonly { no: string; topic: string; text: string; key?: boolean }[] = [
+  { no: '1~4', topic: '기본 정보', text: '학교, 학년, 전공 계열, 출신 지역' },
+  { no: '5~7', topic: '졸업 후 계획', text: '계획, 일하고 싶은 지역, 고른 이유' },
+  { no: '8~10', topic: '정보 탐색', text: '정보를 얻는 곳, 찾기 어려운 정도, 막막했던 순간', key: true },
+  { no: '11~13', topic: '춘천 공고', text: '최근 6개월 안에 춘천·강원 소재 기업의 채용공고를 찾아본 적 있으신가요? (있다면 어디서, 없다면 이유)', key: true },
+  { no: '14~15', topic: '춘천 취업 의향', text: '졸업 후 춘천에서 일할 의향이 있으신가요? 결정하는 데 중요한 조건은 무엇인가요?', key: true },
+  { no: '16~19', topic: '춘천 일자리 평가', text: '원하는 직무, 정규직, 급여, 경력 쌓기' },
+  { no: '20', topic: '자유 의견', text: '진로·구직을 준비하며 가장 불편했던 점' },
+];
+
+/**
+ * ③ 조사 질문 (#questions): 인터뷰 5가지, 설문 20문항
+ */
+export function QuestionsSlide() {
+  return (
+    <section
+      id="questions"
+      data-slide-section="true"
+      aria-label="③ 조사 질문"
+      className="slide-snap scroll-mt-16 lg:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-16 lg:py-8 short:py-4! bg-[#FAF6EC] text-[#3A2A20] border-t-2 border-[#3A2A20]/12"
+    >
+      <div className="max-w-6xl min-[1400px]:max-w-[min(calc(100vw-12rem),90rem)] w-full mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8 lg:space-y-6 short:space-y-3!">
+        <Reveal className="space-y-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <p className="tape-label">③ 조사 질문</p>
+            <StageTrail stage="공감화" />
+          </div>
+          <h2 className="font-display text-3xl sm:text-5xl short:text-4xl! text-[#3A2A20]">
+            인터뷰와 설문에서 물은 것
+          </h2>
+        </Reveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
+          <Reveal delayMs={50} className="flex">
+            <div className={`${QUESTION_CARD} w-full flex flex-col gap-4 short:gap-2!`}>
+              <h3 className="font-display text-2xl sm:text-3xl short:text-2xl!">
+                인터뷰 <span className="text-lg sm:text-xl text-[#5B493E]">11명 · 질문 5개</span>
+              </h3>
+              <ol className="flex-1 flex flex-col justify-between gap-3.5 short:gap-1.5!">
+                {INTERVIEW_QUESTIONS.map((q, i) => (
+                  <li key={q.topic} className="flex gap-3.5">
+                    <span className="mt-0.5 size-8 rounded-xl bg-[#4A9AD4] text-[#FFFDF7] border-2 border-[#3A2A20] grid place-items-center font-display text-base shrink-0">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <p className="font-display text-lg sm:text-xl leading-snug">{q.topic}</p>
+                      <p className="text-base sm:text-lg short:text-base! leading-snug text-[#4A3B31] break-keep">{q.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={100} className="flex">
+            <div className={`${QUESTION_CARD} w-full flex flex-col gap-4 short:gap-2!`}>
+              <h3 className="font-display text-2xl sm:text-3xl short:text-2xl!">
+                설문 <span className="text-lg sm:text-xl text-[#5B493E]">41명 · 20문항</span>
+              </h3>
+              <ul className="flex-1 flex flex-col justify-between gap-1.5 short:gap-0!">
+                {SURVEY_QUESTIONS.map((q) => (
+                  <li
+                    key={q.no}
+                    className={`flex gap-3.5 rounded-xl px-2.5 py-1.5 short:py-1! ${q.key ? 'bg-[#E8C284]/35' : ''}`}
+                  >
+                    <span className="w-16 shrink-0 whitespace-nowrap font-display text-lg sm:text-xl leading-snug tabular-nums text-[#3D7D47]">
+                      {q.no}
+                    </span>
+                    <div className={q.key ? '' : 'sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-3'}>
+                      <p className="font-display text-lg sm:text-xl leading-snug">{q.topic}</p>
+                      <p className="text-base sm:text-lg short:text-base! leading-snug text-[#4A3B31] break-keep">{q.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /**
  * ③-1 인터뷰 (#interview)
  */
@@ -639,8 +735,8 @@ export function SurveySlide() {
         <Reveal delayMs={50}>
           <div className={`${SURVEY_CARD} space-y-3`}>
             <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">
-              <span className={SURVEY_Q}>질문 1</span>
-              졸업 후 춘천에 남을 생각이 있나?
+              <span className={SURVEY_Q}>14번</span>
+              졸업 후 춘천에서 일할 의향이 있으신가요?
             </p>
             <div className="flex h-11 sm:h-12 w-full rounded-2xl overflow-hidden border-2 border-[#3A2A20] tabular-nums font-display text-sm sm:text-lg">
               <div className="bg-[#3D7D47] text-[#FFFDF7] flex items-center justify-center" style={{ width: '41.5%' }}>
@@ -660,8 +756,8 @@ export function SurveySlide() {
         <Reveal delayMs={90} className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <div className={`${SURVEY_CARD} lg:col-span-7 space-y-3`}>
             <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">
-              <span className={SURVEY_Q}>질문 2</span>
-              최근 6개월 동안 춘천·강원 공고를 찾아본 적 있나?
+              <span className={SURVEY_Q}>11번</span>
+              최근 6개월 안에 춘천·강원 공고를 찾아본 적 있으신가요?
             </p>
             <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-7">
               <div className="stamp stamp-in text-6xl sm:text-7xl tabular-nums leading-none shrink-0 px-4 py-2">30명</div>

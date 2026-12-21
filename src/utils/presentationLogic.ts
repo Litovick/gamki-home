@@ -46,6 +46,7 @@ export interface DemoSlideFace {
 export const PRESENTATION_NAV_ITEMS: readonly PresentationNavItem[] = [
   { id: 'stay', badge: '①', label: '오프닝' },
   { id: 'revolving', badge: '②', label: '춘천 회전문', stage: '공감화' },
+  { id: 'questions', badge: '③', label: '조사 질문', stage: '공감화' },
   { id: 'interview', badge: '③-1', label: '인터뷰', stage: '공감화' },
   { id: 'survey', badge: '③-2', label: '설문', stage: '공감화' },
   { id: 'safari', badge: '③-3', label: '직접 찾아보기', stage: '공감화' },

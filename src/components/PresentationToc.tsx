@@ -31,7 +31,7 @@ function buildRows(): TocRow[] {
     if (item.stage !== stage && (item.stage || stage)) rows.push({ kind: 'stage', stage: item.stage ?? null });
     stage = item.stage;
     const parent = item.badge.split('-')[0];
-    const sub = item.badge.includes('-') && parent in GROUP_LABELS;
+    const sub = parent in GROUP_LABELS;
     if (!sub) {
       group = null;
     } else if (group && group.badge === parent) {
@@ -164,7 +164,7 @@ export function PresentationToc({ current }: PresentationTocProps) {
                     }`}
                   >
                     <span className={`shrink-0 font-display text-xs tabular-nums ${sub ? 'w-5' : 'w-6'}`}>
-                      {sub ? `-${item.badge.split('-')[1]}` : item.badge}
+                      {sub ? (item.badge.includes('-') ? `-${item.badge.split('-')[1]}` : '·') : item.badge}
                     </span>
                     <span>{item.label}</span>
                   </a>
