@@ -726,7 +726,7 @@ export function SurveySlide() {
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <h2 className="font-display text-3xl sm:text-5xl text-[#3A2A20]">설문 41명</h2>
             <p className="text-base sm:text-lg text-[#5B493E]">
-              졸업생 응답이 거의 없어, 졸업 전 재학생으로 초점을 좁혔다
+              응답자 41명 중 36명이 1~3학년이라, 졸업 전 재학생으로 초점을 좁혔다
             </p>
           </div>
         </Reveal>
@@ -734,7 +734,7 @@ export function SurveySlide() {
         {/* 질문 1: 졸업 후 춘천에 남을 생각 */}
         <Reveal delayMs={50}>
           <div className={`${SURVEY_CARD} space-y-3`}>
-            <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">
+            <p className="font-display text-lg sm:text-2xl short:text-xl! text-[#3A2A20]">
               <span className={SURVEY_Q}>14번</span>
               졸업 후 춘천에서 일할 의향이 있으신가요?
             </p>
@@ -755,7 +755,7 @@ export function SurveySlide() {
         {/* 질문 2: 공고를 찾아봤나 + 안 찾은 이유 */}
         <Reveal delayMs={90} className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <div className={`${SURVEY_CARD} lg:col-span-7 space-y-3`}>
-            <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">
+            <p className="font-display text-lg sm:text-2xl short:text-xl! text-[#3A2A20]">
               <span className={SURVEY_Q}>11번</span>
               최근 6개월 안에 춘천·강원 공고를 찾아본 적 있으신가요?
             </p>
@@ -769,8 +769,8 @@ export function SurveySlide() {
           </div>
 
           <div className={`${SURVEY_CARD} lg:col-span-5 flex flex-col justify-center gap-3`}>
-            <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">안 찾아본 이유</p>
-            <ol className="space-y-2.5 font-display text-lg sm:text-2xl text-[#3A2A20]">
+            <p className="font-display text-lg sm:text-2xl short:text-xl! text-[#3A2A20]">안 찾아본 이유</p>
+            <ol className="space-y-2.5 font-display text-lg sm:text-2xl short:text-xl! text-[#3A2A20]">
               <li className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-xl bg-[#3D7D47] text-[#FFFDF7] border-2 border-[#3A2A20] flex items-center justify-center text-sm shrink-0">1위</span>
                 <span>&ldquo;아직 준비 단계라서&rdquo;</span>
@@ -786,7 +786,7 @@ export function SurveySlide() {
         {/* 찾기 어렵다고 답한 학생 수 */}
         <Reveal delayMs={130}>
           <div className={`${SURVEY_CARD} space-y-3`}>
-            <p className="font-display text-lg sm:text-2xl text-[#3A2A20]">찾기 어렵다고 답한 학생</p>
+            <p className="font-display text-lg sm:text-2xl short:text-xl! text-[#3A2A20]">찾기 어렵다고 답한 학생</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
               {SURVEY_HARD.map((row) => (
                 <div key={row.label}>
