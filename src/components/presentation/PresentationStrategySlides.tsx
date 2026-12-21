@@ -283,7 +283,7 @@ export function NextSlide() {
           <Reveal delayMs={80} className="lg:col-span-6 flex flex-col gap-3">
             <h3 className="font-display text-xl text-[#9BE09E]">다음 단계</h3>
             <ul className="rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 p-5 space-y-2.5 flex-1 flex flex-col justify-center font-display text-lg sm:text-xl text-[#FFFDF7]">
-              <li>1. 기회 데이터 매주 업데이트</li>
+              <li>1. 기회 수집처를 다른 대학·기관까지 확대</li>
               <li>2. 다른 학교 학생·졸업생까지 조사 대상 확대</li>
             </ul>
           </Reveal>
