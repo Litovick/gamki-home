@@ -80,9 +80,9 @@ function StackGroup({ title, items }: { title: string; items: readonly StackIcon
       <h3 className="font-display text-2xl sm:text-3xl text-[#3A2A20] text-center">
         {title}
       </h3>
-      <ul className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-6 sm:gap-x-6">
+      <ul className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-8">
         {items.map((item) => (
-          <li key={item.name} className="w-24 sm:w-32 flex flex-col items-center gap-3 text-center">
+          <li key={item.name} className="w-36 flex flex-col items-center gap-3 text-center">
             <span className="size-20 sm:size-24 rounded-[14px] bg-white border-3 border-[#3A2A20] shadow-[0_3px_0_#3A2A20] grid place-items-center">
               <svg viewBox="0 0 24 24" fillRule="evenodd" aria-hidden="true" className="size-11 sm:size-14">
                 {item.paths.map((path) => (
@@ -90,9 +90,10 @@ function StackGroup({ title, items }: { title: string; items: readonly StackIcon
                 ))}
               </svg>
             </span>
-            <span className="font-display text-base sm:text-lg leading-snug text-[#3A2A20] break-keep">
-              {item.name}
-            </span>
+            <div className="space-y-1 break-keep">
+              <p className="font-display text-lg leading-snug text-[#3A2A20]">{item.name}</p>
+              <p className="text-base leading-snug text-[#4A3B31] whitespace-pre-line">{item.use}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -105,7 +106,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-[#FFFDF7] border-t-2 border-[#3A2A20]/15 py-12 sm:py-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-12 lg:gap-16">
+        <div className="flex flex-col xl:flex-row items-center xl:items-start justify-center gap-12 xl:gap-16">
           <StackGroup title="개발" items={DEV_STACK} />
           <StackGroup title="기획" items={PLAN_STACK} />
         </div>
