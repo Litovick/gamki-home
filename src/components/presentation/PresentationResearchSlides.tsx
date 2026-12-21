@@ -99,7 +99,7 @@ export function SafariSlide() {
 
         <Reveal delayMs={160}>
           <p className="font-display text-xl sm:text-2xl text-[#3A2A20] leading-snug">
-            일자리는 있었다. 학생이 자주 보는 곳에는 없고, 있는 곳에서는 서울 공고와 경력직 사이에 묻혀 있었다.
+            일자리는 적었고, 그마저 서울 공고와 경력직 공고 사이에 묻혀 있었다.
           </p>
         </Reveal>
       </div>
