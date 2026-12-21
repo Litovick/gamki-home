@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Mascot } from '../Mascot';
@@ -49,9 +48,6 @@ const DUOLINGO_STEPS = [
   '안 오면 조른다',
   '앱 아이콘 표정이 바뀐다',
 ] as const;
-
-const QR_IMAGE_URL =
-  'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://gamja-kiugi.vercel.app/';
 
 /**
  * ④ 문제 정의 (#pov)
@@ -242,8 +238,6 @@ export function IdeaSlide() {
  * ⑧ 한계, 다음 단계, 마무리 (#next)
  */
 export function NextSlide() {
-  const [qrImgFailed, setQrImgFailed] = useState(false);
-
   return (
     <section
       id="next"
@@ -260,19 +254,19 @@ export function NextSlide() {
 
         {/* 한계 2장 + 다음 단계 3줄 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <Reveal delayMs={40} className="lg:col-span-6 flex flex-col gap-3">
+          <Reveal delayMs={40} className="lg:col-span-6 flex flex-col gap-3 short:gap-1!">
             <h3 className="font-display text-xl text-[#E8C284]">한계</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
-              <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-4 space-y-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 short:gap-2! flex-1">
+              <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-4 short:py-2! space-y-2 short:space-y-1!">
                 <p className="font-display text-lg sm:text-xl text-[#FFFDF7] leading-snug">
                   없어서 못 남는 문제(일자리 자체)는 풀지 못한다
                 </p>
-                <p className="text-base sm:text-lg text-[#FFFDF7]/85 leading-snug border-t border-dashed border-[#FFFDF7]/25 pt-2.5">
+                <p className="text-base sm:text-lg text-[#FFFDF7]/85 leading-snug border-t border-dashed border-[#FFFDF7]/25 pt-2.5 short:pt-1!">
                   대신 학생들이 고른 직무와 춘천 기회 수를 나란히 두면 빈 곳이
                   보인다. 강원도·춘천시에 내밀 근거는 될 수 있다.
                 </p>
               </article>
-              <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-3 flex items-center">
+              <article className="sm:col-span-2 rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 px-5 py-3 short:py-1.5! flex items-center">
                 <p className="font-display text-lg sm:text-xl text-[#FFFDF7] leading-snug">
                   설문이 한림대·1~3학년 중심이다
                 </p>
@@ -280,7 +274,7 @@ export function NextSlide() {
             </div>
           </Reveal>
 
-          <Reveal delayMs={80} className="lg:col-span-6 flex flex-col gap-3">
+          <Reveal delayMs={80} className="lg:col-span-6 flex flex-col gap-3 short:gap-1!">
             <h3 className="font-display text-xl text-[#9BE09E]">다음 단계</h3>
             <ul className="rounded-[14px] bg-[#FFFDF7]/10 border-2 border-[#FFFDF7]/22 p-5 space-y-2.5 flex-1 flex flex-col justify-center font-display text-lg sm:text-xl text-[#FFFDF7]">
               <li>1. 기회 수집처를 다른 대학·기관까지 확대</li>
@@ -289,56 +283,44 @@ export function NextSlide() {
           </Reveal>
         </div>
 
-        {/* 마무리 문장 + QR + 꽃 핀 감자 */}
+        {/* 마무리 문장 → 가운데 큰 QR (왼쪽 설명, 오른쪽 꽃 핀 감자) */}
         <Reveal delayMs={120}>
-          <div className="rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] p-6 sm:p-8 lg:px-10 lg:py-4 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-5 items-center">
-            <div className="lg:col-span-7 space-y-5 lg:space-y-3 text-center lg:text-left">
-              <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.3rem] leading-[1.28] text-[#3A2A20]">
-                떠나더라도, 춘천에서 할 수 있는 걸 알고 나서 정했으면
-                합니다.
-              </h2>
-              <p className="text-base sm:text-lg text-[#4A3B31] leading-relaxed">
+          <div className="rounded-[14px] bg-[#FFFDF7] text-[#3A2A20] border-3 border-[#3A2A20] shadow-[0_3px_0_#0F172D] p-6 sm:p-8 lg:px-10 lg:py-5 short:py-3! space-y-6 lg:space-y-4 short:space-y-2.5!">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.1rem] short:text-[1.7rem]! leading-[1.28] text-center text-balance text-[#3A2A20]">
+              떠나더라도, 춘천에서 할 수 있는 걸 알고 나서 정했으면 합니다.
+            </h2>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-6 lg:gap-10 items-center">
+              <p className="order-2 lg:order-1 text-base sm:text-lg text-[#4A3B31] leading-relaxed text-center lg:text-left break-keep text-balance">
                 춘천의 기회를 직접 보고 경험할수록 내 직무에 대한 관심이
                 커지고, 그 관심이 모이면 춘천시와 강원도에 경각심을 주는
                 계기가 됩니다.
               </p>
 
-              <div className="flex justify-center lg:justify-start">
-                <Mascot mood="happy" grow={4} size={84} animate />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col items-center text-center gap-2">
-              <div className="p-3.5 rounded-[14px] bg-[#FFFDF7] border-3 border-[#3A2A20] shadow-[0_3px_0_#3A2A20]">
-                {!qrImgFailed ? (
-                  <img
-                    src={QR_IMAGE_URL}
-                    alt="감자 키우기 앱 QR 코드"
-                    width={216}
-                    height={216}
-                    referrerPolicy="no-referrer"
-                    onError={() => setQrImgFailed(true)}
-                    className="w-44 h-44 sm:w-52 sm:h-52 lg:w-40 lg:h-40 object-contain block"
-                  />
-                ) : (
+              <div className="order-1 lg:order-2 flex flex-col items-center text-center gap-2.5">
+                <div className="p-3.5 short:p-2! rounded-[14px] bg-[#FFFDF7] border-3 border-[#3A2A20] shadow-[0_3px_0_#3A2A20]">
                   <QRCodeSVG
                     value={APP_LIVE_URL}
-                    size={160}
                     bgColor="#FFFDF7"
                     fgColor="#3A2A20"
                     level="M"
                     title="감자 키우기 앱 QR 코드"
+                    className="size-60 sm:size-72 lg:size-[min(24rem,30vh)] short:size-[28vh]! block"
                   />
-                )}
+                </div>
+                <a
+                  href={APP_LIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-display text-base sm:text-lg text-[#3D7D47] hover:underline underline-offset-4 break-all"
+                >
+                  {APP_LIVE_URL}
+                </a>
               </div>
-              <a
-                href={APP_LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-display text-base sm:text-lg text-[#3D7D47] hover:underline underline-offset-4 break-all"
-              >
-                {APP_LIVE_URL}
-              </a>
+
+              <div className="order-3 flex justify-center">
+                <Mascot mood="happy" grow={4} size={140} animate />
+              </div>
             </div>
           </div>
         </Reveal>
