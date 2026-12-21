@@ -9,19 +9,19 @@ import StageTrail from './StageTrail';
 
 const HMW_CARDS = [
   {
-    text: '내 전공에 맞는 춘천 공고를 쉽게 접하게 할까?',
+    text: '내 전공에 맞는 춘천 공고를 어떻게 쉽게 접하게 할까?',
     highlighted: true,
   },
   {
-    text: '진로를 고를 때 춘천도 후보에 넣게 할까?',
+    text: '진로를 고를 때 어떻게 춘천도 후보에 넣게 할까?',
     highlighted: false,
   },
   {
-    text: '“아직 준비 단계”라며 미루는 학생도 찾아보게 할까?',
+    text: '“아직 준비 단계”라며 미루는 학생도 어떻게 찾아보게 할까?',
     highlighted: true,
   },
   {
-    text: '원하는 일자리가 없다는 학생도 남을 길을 찾게 할까?',
+    text: '원하는 일자리가 없다는 학생도 어떻게 남을 길을 찾게 할까?',
     highlighted: false,
   },
 ] as const;
@@ -88,7 +88,7 @@ export function PovSlide() {
 
         <div className="space-y-3">
           <p className="hand-note text-[#E8C284]">
-            어떻게 하면…
+            HMW
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {HMW_CARDS.map((card, index) => (
